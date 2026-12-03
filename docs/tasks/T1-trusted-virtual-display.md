@@ -1,0 +1,37 @@
+# T1 · Shizuku 创建 TRUSTED 非投影虚拟屏（objective 主线）
+
+> 状态：**Proposed · 待 Lead 批准**（需改 `hidden-api-stub`，AGENTS 红线：跨模块/需确认）
+> 关联 ADR-0011（显示源）/ADR-0012。参考实现：`reference/android-display-extend/.../job/CreateVirtualDisplay.java`。
+
+## 目标
+用 Shizuku（shell uid + hidden API）创建 **TRUSTED、非投影（projection=null）** 的虚拟屏，使其可 `canHostTasks`（承载独立任务/单应用），分辨率/DPI 可调，作为『自建虚拟屏』的系统级正解；MediaProjection 路线保留为无 Shizuku/被拒时的兜底。
+
+## 参考实现要点（已验证于 Android 13/14 同类设备）
+- 取服务：`ServiceUtils.getDisplayManager()`（display service binder → `IDisplayManager`）。
+- flags = `PUBLIC|SUPPORTS_TOUCH`(+可选 OWN_CONTENT_ONLY|ROTATES_WITH_CONTENT) 且 SDK≥33 追加 `TRUSTED|OWN_DISPLAY_GROUP|ALWAYS_UNLOCKED|TOUCH_FEEDBACK_DISABLED`；SDK≥34 再加 `DEVICE_DISPLAY_GROUP`。
+- 调 `IDisplayManager.createVirtualDisplay(VirtualDisplayConfig, IVirtualDisplayCallback, IMediaProjection=null, "com.android.shell")` → displayId。
+- `DisplayManagerGlobal.getInstance().createVirtualDisplayWrapper(config, callback, displayId)` 取 `VirtualDisplay`；若 null 抛错。
+- 失败( RuntimeException ) 时回退：二次尝试 OWN_CONTENT_ONLY；再失败且无投影 → 用 MediaProjection 创建（现有路线 C）。
+
+## 需要新增的 hidden 桩（从 reference 复制并改包名）
+- `lumen/hidden-api-stub/.../android/hardware/display/DisplayManagerGlobal.java`
+- `.../IDisplayManager.java`
+- `.../IVirtualDisplayCallback.java` / `VirtualDisplayConfig.java` / `VirtualDisplayCallback`（同 reference）
+- 目标 SDK 注明 37；改完须附 dumpsys/javap/logcat 证据（AGENTS §4）。
+
+## Write scope
+- `lumen/hidden-api-stub/**`（新增桩，**红线：需批准**）
+- `lumen/core/src/main/java/dev/lumen/core/shizuku/ShizukuBridge.java`（新增 `createTrustedVirtualDisplay(...)` 与 `getDisplayManagerBinder()`）
+- `lumen/app/.../mirror/VirtualDisplayFactory.kt`（新增，Shizuku→兜底 MediaProjection 的封装）
+- `lumen/app/.../mirror/MirrorService.kt`（改用 factory，优先 trusted）
+- 不改 AIDL 事务号、`gradle/libs.versions.toml`。
+
+## 验证（E4 真机）
+- logcat 出现 `virtual display created, displayId=N, uniqueId=virtual:...`；`dumpsys display` 中该 display 为 Virtual 且非 projection 来源。
+- 用 Shizuku `IActivityTaskManager.startActivity(setLaunchDisplayId(N))` 把一个 Activity 投到该屏成功（证明 canHostTasks=true）。
+- 分辨率/DPI 改变后 `dumpsys display` 反映新尺寸；截图 external 呈现。
+- 失败路径：撤销 Shizuku 授权后自动回退 MediaProjection（现有已验收）。
+
+## 风险
+- HyperOS（Android 17）可能拒绝 shell 建 TRUSTED VD（SecurityException/被拦）→ 若如此，明确记录并保持 MediaProjection 路线；不伪造。
+- 修改 hidden-api-stub 属红线改动，**未获 Lead 批准不得动手**。

@@ -75,12 +75,14 @@ lumen/
 
 ## 7. 关键技术与坑（避免幻觉）
 
-- 主链路是**真实外接屏 `displayId=1`**（可承载 Activity），**不是**虚拟屏。HyperOS 对虚拟屏 `displayId≥2` 有限制（`Extend.log:177/6657`）；注意**证据分级**：`cannot host tasks` 目前只观察到发生在 MediaProjection(mirror-only) 路径，"trusted 虚屏也被拦"**未验证**（见 `docs/review/00-架构复盘与评审.md` §1.2）。对真实 `displayId=1` 主路径无影响。
+- 显示源与模式（2026-12-03 由 ADR-0011 修订 ADR-0001）：外接屏 displayId **动态枚举、因机/因模式而异**，禁止硬编码 1 或 2。**canHostTasks 取决于系统『镜像/扩展(桌面)模式』**：镜像模式实测 false（2026-12-03），扩展模式历史实测 true（G1 2026-11-06）。cannot host tasks 会连 uid=0 一起拒，属 display 属性而非权限。虚拟屏承载独立 Activity 在 HyperOS 大概率被拦（投影路径已证 E2；trusted 非投影路径待 E2 实测 E4）；真正改 canHostTasks / DisplayModeDirector 白名单需 root+hook。所有结论须附 E1–E4 证据，详见 docs/adr/ADR-0011。
 - **前置闸门**：G1 硬件真相（扩展坞须 DP Alt Mode，非 DisplayLink）/ G2 构建骨架 / G3 真机行为，未过不得进 feature（ADR-0010）。
 - F2 经 Shizuku 用 `IActivityTaskManager.startActivity(ActivityOptions.setLaunchDisplayId(1))`。
 - F3 键鼠绑定用 `IInputManager.addUniqueIdAssociationByDescriptor`，失败退 `addPortAssociation`。
 - Shizuku 授权流用 Extend 的 `Job / YieldException` 状态机，勿一次性重写。
 - 详细 API 清单见 `docs/技术架构设计.md` §9；开发步骤与任务卡见 `docs/开发计划与任务拆分.md`。
+
+- 真机联调：经 皎月连 natpierce P2P 的无线 adb（ip:port 以实际为准）可远程安装/截图/抓 logcat；系统层改动必须附真机 logcat 或截图证据，禁止空口称验证。
 
 ## 8. 不确定时
 

@@ -27,6 +27,13 @@
 - 镜像投屏成功显示在外接屏；改画布分辨率/刷新后画面尺寸变化且不崩溃；关闭/断连恢复；错误态有明确提示。
 - 构建：lumen 下 ./gradlew.bat :app:assembleDebug 成功。
 
+## 验证记录（2026-12-03 真机）
+- 环境：Mi Monitor displayId=2、mirror 模式、canHostTasks=false。
+- 操作：镜像页选『镜像同屏 / 画布=跟随外接屏』→ 系统录屏授权（整屏=分享 23046RP50C）→ 开始。
+- 结果：UI 变『停止镜像』；dumpsys display 设备数 2→3，新增逻辑 id=7；logcat：Content Recording notifying MediaProjection of successful VirtualDisplay creation；display[name:lumen-canvas] layerStack=7；physicalDisp=lumen-canvas(virtual:dev.lumen.screen,10316,...) logicalId=7 newWidth=2560 newHeight=1440。
+- 结论：路线 C（自建虚拟画布 → Presentation 投外接屏）在镜像模式下**可用**。截图 builds/lumen_r3_mirror_state.png。
+- 待验证：画布切 1920×1080 后重启镜像是否按新尺寸创建（需再次授权）。
+
 ## 非目标
 - 不实现『真独立单应用（外接屏跑独立 App）』（需 canHostTasks=true，走 E2/root hook）。
 - 不做无线（P3）。

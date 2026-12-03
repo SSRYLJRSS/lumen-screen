@@ -116,6 +116,7 @@ fun HomeScreen(context: Context) {
     var canvasW by remember { mutableStateOf(0) }
     var canvasH by remember { mutableStateOf(0) }
     var canvasDpi by remember { mutableStateOf(0) }
+    var captureMode by remember { mutableStateOf(0) } // 0 整屏 · 1 单应用
     var pending by remember { mutableStateOf<Pending?>(null) }
     var remaining by remember { mutableStateOf(0) }
 
@@ -293,8 +294,10 @@ fun HomeScreen(context: Context) {
                     canvasW = canvasW,
                     canvasH = canvasH,
                     canvasDpi = canvasDpi,
+                    captureMode = captureMode,
                     onCanvasPreset = { w, h -> canvasW = w; canvasH = h },
-                    onCanvasDpi = { canvasDpi = it }
+                    onCanvasDpi = { canvasDpi = it },
+                    onCaptureMode = { captureMode = it }
                 )
                 1 -> if (sel != null) DisplayTab(
                     d = sel, active = active, displays = displays,
@@ -558,8 +561,10 @@ private fun HomeTab(
     canvasW: Int,
     canvasH: Int,
     canvasDpi: Int,
+    captureMode: Int,
     onCanvasPreset: (Int, Int) -> Unit,
-    onCanvasDpi: (Int) -> Unit
+    onCanvasDpi: (Int) -> Unit,
+    onCaptureMode: (Int) -> Unit
 ) {
     val ext = displays.firstOrNull { it.external && !it.virtual }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
@@ -593,6 +598,14 @@ private fun HomeTab(
             Spacer(Modifier.height(18.dp))
             Segmented(listOf("扩展桌面", "镜像同屏"), mode, Modifier.fillMaxWidth()) { onModeChange(it) }
             if (mode == 1) {
+                Spacer(Modifier.height(12.dp))
+                Text("内容模式", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(6.dp))
+                Segmented(listOf("整屏投屏", "单应用"), captureMode, Modifier.fillMaxWidth()) { onCaptureMode(it) }
+                if (captureMode == 1) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("开始后在系统弹窗选『共享一个应用』并挑选目标应用；平板可继续独立使用。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 Spacer(Modifier.height(12.dp))
                 Text("画布分辨率", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))

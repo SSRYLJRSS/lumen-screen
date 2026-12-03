@@ -304,11 +304,17 @@ fun HomeScreen(context: Context) {
 
     Scaffold(
         containerColor = bg,
-        bottomBar = { BottomBar(tab) { tab = it; if (it != 2) myPage = 0 } }
+        bottomBar = { BottomBar(tab) { tab = it; myPage = 0 } }
     ) { pad ->
         Box(Modifier.padding(pad).fillMaxSize().background(bg)) {
             when (tab) {
-                0 -> HomeTab(
+                0 -> if (myPage == 1) SubPage(title = "选择应用", onBack = { myPage = 0 }) {
+                    AppsTab(
+                        apps = apps, extId = ext?.id, lastLabel = lastLabel,
+                        onLaunch = { app -> val e = ext; if (e != null) launchTo(e.id, app) else log = "未连接外接显示器" },
+                        onRelaunch = { val e = ext; if (e != null && lastPkg.isNotEmpty()) launchTo(e.id, AppRepository.App().also { it.pkg = lastPkg; it.cls = lastCls; it.label = lastLabel }) }
+                    )
+                } else HomeTab(
                     displays = displays, loading = loading, hasRoot = hasRoot, shizukuOk = shizukuOk,
                     inputDevs = inputDevs, mode = mode, mirrorOn = mirrorOn, ballOn = ballOn,
                     onModeChange = { m -> mode = m; if (m == 0 && mirrorOn) stopMirror() },
@@ -316,7 +322,7 @@ fun HomeScreen(context: Context) {
                         if (mode == 1) {
                             val e = ext
                             if (e != null) { if (mirrorOn) stopMirror() else startMirror(e.id) }
-                        } else { tab = 2; myPage = 1 }
+                        } else { myPage = 1 }
                     },
                     onRefresh = { refresh() },
                     onBindInput = {
@@ -329,7 +335,7 @@ fun HomeScreen(context: Context) {
                     },
                     onRestoreInput = { runCmd { InputRouter.restoreAll(context) } },
                     onToggleBall = { val e = ext; if (e != null) toggleBall(e.id) },
-                    onGoApps = { tab = 2; myPage = 1 },
+                    onGoApps = { myPage = 1 },
                     onGoDisplay = { tab = 1 },
                     canvasW = canvasW,
                     canvasH = canvasH,
@@ -346,52 +352,30 @@ fun HomeScreen(context: Context) {
                     onWirelessStop = {
                         runCatching { context.stopService(Intent(context, WirelessService::class.java)) }
                         wirelessOn = false
-                    }
-                )
-                1 -> if (sel != null) DisplayTab(
-                    d = sel, active = active, displays = displays,
-                    onSelectDisplay = { selId = it },
-                    onPickMode = { m -> applyArm("mode", sel.id) { DisplayConfig.setModePref(context, sel.id, m.modeId, m.width, m.height, m.refresh) } },
-                    onResetMode = { runCmd { DisplayConfig.resetModePref(context, sel.id) } },
-                    onApplyDpi = { v -> applyArm("density", sel.id) { DisplayConfig.setDensity(context, sel.id, v) } },
-                    onResetDpi = { runCmd { DisplayConfig.resetDensity(context, sel.id) } },
-                    onRotate = { deg -> applyArm("rotation", sel.id) { DisplayConfig.setRotation(context, sel.id, deg) } },
-                    onResetRotation = { runCmd { DisplayConfig.resetRotation(context, sel.id) } },
-                    onSetCustomSize = { w, h -> applyArm("size", sel.id) { DisplayConfig.setSize(context, sel.id, w, h) } },
+                    },
                     onAudioExternal = { runCmd { AudioRoute.toExternal(context) } },
                     onAudioBuiltin = { runCmd { AudioRoute.toBuiltin(context) } }
-                ) else EmptyTab("未检测到可配置的显示")
-                2 -> when (myPage) {
-                    0 -> MeTab(hasRoot = hasRoot, shizukuOk = shizukuOk, onApps = { myPage = 1 }, onSettings = { myPage = 2 })
-                    1 -> SubPage(title = "应用投屏", onBack = { myPage = 0 }) {
-                        AppsTab(
-                            apps = apps, extId = ext?.id, lastLabel = lastLabel,
-                            onLaunch = { app -> val e = ext; if (e != null) launchTo(e.id, app) else log = "未连接外接显示器" },
-                            onRelaunch = { val e = ext; if (e != null && lastPkg.isNotEmpty()) launchTo(e.id, AppRepository.App().also { it.pkg = lastPkg; it.cls = lastCls; it.label = lastLabel }) }
-                        )
-                    }
-                    else -> SubPage(title = "设置与诊断", onBack = { myPage = 0 }) {
-                        SettingsTab(
-                            context = context, hasRoot = hasRoot, shizukuOk = shizukuOk, log = log,
-                            onRequestShizuku = { runCatching { ShizukuBridge.requestPermission(1001) }; log = "已请求 Shizuku 授权，请在弹窗中允许"; refresh() },
-                            onOpenOverlay = {
-                                val it = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName))
-                                it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                runCatching { context.startActivity(it) }
-                            },
-                            onRequestNotif = {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) notifLauncher.launch("android.permission.POST_NOTIFICATIONS")
-                            },
-                            onDiag = { scope.launch { val r = withContext(Dispatchers.IO) { Diag.bundle() }; log = r } },
-                            onCopy = {
-                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                cm.setPrimaryClip(ClipData.newPlainText("lumen-log", log))
-                                log = log + "\n（已复制到剪贴板）"
-                            },
-                            onClear = { log = "" }
-                        )
-                    }
-                }
+                )
+                1 -> SettingsTab(
+                    context = context, hasRoot = hasRoot, shizukuOk = shizukuOk, log = log,
+                    onRequestShizuku = { runCatching { ShizukuBridge.requestPermission(1001) }; log = "已请求 Shizuku 授权，请在弹窗中允许"; refresh() },
+                    onOpenOverlay = {
+                        val it = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName))
+                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        runCatching { context.startActivity(it) }
+                    },
+                    onRequestNotif = {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) notifLauncher.launch("android.permission.POST_NOTIFICATIONS")
+                    },
+                    onDiag = { scope.launch { val r = withContext(Dispatchers.IO) { Diag.bundle() }; log = r } },
+                    onCopy = {
+                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        cm.setPrimaryClip(ClipData.newPlainText("lumen-log", log))
+                        log = log + "\n（已复制到剪贴板）"
+                    },
+                    onClear = { log = "" }
+                )
+
             }
 
             if (pending != null) {
@@ -526,7 +510,7 @@ private fun SmallNavCard(title: String, subtitle: String, modifier: Modifier, on
 
 @Composable
 private fun BottomBar(tab: Int, onSelect: (Int) -> Unit) {
-    val items = listOf("home" to "投屏", "display" to "显示", "settings" to "我的")
+    val items = listOf("home" to "投屏", "settings" to "设置")
     Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             items.forEachIndexed { i, (icon, label) ->
@@ -635,7 +619,9 @@ private fun HomeTab(
     onCaptureMode: (Int) -> Unit,
     wirelessOn: Boolean,
     onWireless: () -> Unit,
-    onWirelessStop: () -> Unit
+    onWirelessStop: () -> Unit,
+    onAudioExternal: () -> Unit,
+    onAudioBuiltin: () -> Unit
 ) {
     val ext = displays.firstOrNull { it.external && !it.virtual }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
@@ -677,21 +663,22 @@ private fun HomeTab(
                     Spacer(Modifier.height(6.dp))
                     Text("开始后在系统弹窗选『共享一个应用』并挑选目标应用；平板可继续独立使用。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Spacer(Modifier.height(12.dp))
-                Text("画布分辨率", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(6.dp))
-                val presets = listOf("跟随外接屏" to (0 to 0), "2560×1440" to (2560 to 1440), "1920×1080" to (1920 to 1080), "1280×720" to (1280 to 720))
-                val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
-                Segmented(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx ->
-                    val p = presets[idx].second; onCanvasPreset(p.first, p.second)
-                }
-                Spacer(Modifier.height(12.dp))
-                Text("画布 DPI", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(6.dp))
-                val dpiPresets = listOf("跟随外接屏" to 0, "240" to 240, "320" to 320, "480" to 480)
-                val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
-                Segmented(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
             }
+            Spacer(Modifier.height(12.dp))
+            Text(if (mode == 0) "虚拟屏分辨率" else "画布分辨率", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(6.dp))
+            val presets = listOf("跟随外接屏" to (0 to 0), "1920×1080" to (1920 to 1080), "2560×1440" to (2560 to 1440), "3840×2160" to (3840 to 2160), "1280×720" to (1280 to 720))
+            val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
+            Segmented(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx ->
+                val p = presets[idx].second; onCanvasPreset(p.first, p.second)
+            }
+            Spacer(Modifier.height(12.dp))
+            Text("DPI（清晰度）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(6.dp))
+            val dpiPresets = listOf("跟随外接屏" to 0, "240" to 240, "320" to 320, "480" to 480)
+            val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
+            Segmented(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
+            Text("刷新率：外接 2560×1440 固定 60Hz（HyperOS 锁定）；选 1080p 可尝试更高刷新（实验）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
             Spacer(Modifier.height(16.dp))
             PrimaryButton(
                 text = when {
@@ -704,10 +691,12 @@ private fun HomeTab(
             )
             Spacer(Modifier.height(6.dp))
             val exCtx = LocalContext.current
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("刷新率固定 60Hz（HyperOS 锁定）；分辨率/DPI 可调", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                TextButton(onClick = { runCatching { exCtx.stopService(Intent(exCtx, ExtendService::class.java)) } }) {
-                    Text("停止扩展投屏", style = MaterialTheme.typography.labelMedium)
+            if (mode == 0) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Spacer(Modifier.weight(1f))
+                    TextButton(onClick = { runCatching { exCtx.stopService(Intent(exCtx, ExtendService::class.java)) } }) {
+                        Text("停止扩展投屏", style = MaterialTheme.typography.labelMedium)
+                    }
                 }
             }
             Spacer(Modifier.height(10.dp))
@@ -749,29 +738,20 @@ private fun HomeTab(
                     Switch(checked = ballOn, onCheckedChange = { onToggleBall() })
                 }
             }
-        }
-
-        Spacer(Modifier.height(16.dp))
-        SectionHeader("设备状态")
-        LumenCard {
-            StatusRow("Shizuku", shizukuOk, if (shizukuOk) "已授权 · 显示与输入系统调用可用" else "未授权 · 部分功能不可用")
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline, thickness = 0.5.dp, modifier = Modifier.padding(vertical = 10.dp))
-            StatusRow("Root", hasRoot, if (hasRoot) "可用 · 作为后备通道" else "未检测到 · 可仅用 Shizuku")
-            if (inputDevs.isNotBlank()) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline, thickness = 0.5.dp, modifier = Modifier.padding(vertical = 10.dp))
-                Text("外接键鼠", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-                Spacer(Modifier.height(4.dp))
-                inputDevs.lineSequence().filter { it.isNotBlank() }.take(6).forEach {
-                    Text("· $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(12.dp))
+            Text("音频输出", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = onAudioExternal, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) {
+                    Text("→ 外接屏", style = MaterialTheme.typography.labelMedium)
+                }
+                OutlinedButton(onClick = onAudioBuiltin, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) {
+                    Text("→ 平板扬声器", style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
 
-        Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SmallNavCard("显示参数", "分辨率 / 刷新率 / DPI", Modifier.weight(1f), onGoDisplay)
-            SmallNavCard("应用投屏", "单应用独立到外接屏", Modifier.weight(1f), onGoApps)
-        }
+        Spacer(Modifier.height(8.dp))
         Spacer(Modifier.height(24.dp))
     }
 }

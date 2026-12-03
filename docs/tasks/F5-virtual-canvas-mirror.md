@@ -36,6 +36,8 @@
   - 根因修复：surfaceChanged 原先用外接 Surface(2560×1440) resize 覆盖了画布，改为按 canvasW/H/dpi resize。
 - 画布 DPI 可调（2026-12-03 复测）：镜像页新增『画布 DPI：跟随/240/320/480』；选 1920×1080 + DPI 240 → dumpsys DisplayDeviceInfo "lumen-canvas" 1920x1080 density 240，镜像运行。截图 builds/lumen_r5_dpi.png。
 - 分辨率档扩充：跟随 / 2560×1440 / 1920×1080 / 1280×720。
+- 单应用模式（2026-12-03 真机）：内容模式选『单应用』→ 系统『选择要分享的应用』挑一个应用 → dumpsys media_projection: contentToRecord=RECORD_CONTENT_TASK, taskId to mirror=678 (com.limelight.qiin), virtualDisplayId=12；lumen-canvas 2560×1440、设备数 3。证明按『单个应用(Task)』捕获并投到外接画布，而非整屏。截图 builds/lumen_r9_picker.png / builds/lumen_r9_single.png。
+- 注：单应用目标应用由系统弹窗选择（Android 14 公共 API 不可预选）；「平板完全独立不镜像」仍需 canHostTasks/root-hook。
 
 ## 非目标
 - 不实现『真独立单应用（外接屏跑独立 App）』（需 canHostTasks=true，走 E2/root hook）。

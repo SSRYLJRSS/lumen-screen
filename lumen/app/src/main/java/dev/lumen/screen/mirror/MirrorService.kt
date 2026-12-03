@@ -110,7 +110,9 @@ class MirrorService : Service() {
                     }
 
                     override fun surfaceChanged(h: SurfaceHolder, format: Int, width: Int, height: Int) {
-                        try { virtualDisplay?.resize(width, height, metrics.densityDpi) } catch (_: Throwable) {}
+                        // Keep our chosen canvas size; the Presentation surface is the external panel
+                        // size and must not shrink/override the canvas we created.
+                        try { virtualDisplay?.resize(canvasW, canvasH, canvasDpi) } catch (_: Throwable) {}
                     }
 
                     override fun surfaceDestroyed(h: SurfaceHolder) {

@@ -32,7 +32,8 @@
 - 操作：镜像页选『镜像同屏 / 画布=跟随外接屏』→ 系统录屏授权（整屏=分享 23046RP50C）→ 开始。
 - 结果：UI 变『停止镜像』；dumpsys display 设备数 2→3，新增逻辑 id=7；logcat：Content Recording notifying MediaProjection of successful VirtualDisplay creation；display[name:lumen-canvas] layerStack=7；physicalDisp=lumen-canvas(virtual:dev.lumen.screen,10316,...) logicalId=7 newWidth=2560 newHeight=1440。
 - 结论：路线 C（自建虚拟画布 → Presentation 投外接屏）在镜像模式下**可用**。截图 builds/lumen_r3_mirror_state.png。
-- 待验证：画布切 1920×1080 后重启镜像是否按新尺寸创建（需再次授权）。
+- 画布分辨率可调（2026-12-03 复测）：选 1920×1080 → 启动 → dumpsys 设备数 3；logcat lumen-canvas newWidth=1920 newHeight=1080，预设高亮、镜像运行。截图 builds/lumen_r4_1080c.png。
+  - 根因修复：surfaceChanged 原先用外接 Surface(2560×1440) resize 覆盖了画布，改为按 canvasW/H/dpi resize。
 
 ## 非目标
 - 不实现『真独立单应用（外接屏跑独立 App）』（需 canHostTasks=true，走 E2/root hook）。

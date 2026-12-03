@@ -34,6 +34,8 @@
 - 结论：路线 C（自建虚拟画布 → Presentation 投外接屏）在镜像模式下**可用**。截图 builds/lumen_r3_mirror_state.png。
 - 画布分辨率可调（2026-12-03 复测）：选 1920×1080 → 启动 → dumpsys 设备数 3；logcat lumen-canvas newWidth=1920 newHeight=1080，预设高亮、镜像运行。截图 builds/lumen_r4_1080c.png。
   - 根因修复：surfaceChanged 原先用外接 Surface(2560×1440) resize 覆盖了画布，改为按 canvasW/H/dpi resize。
+- 画布 DPI 可调（2026-12-03 复测）：镜像页新增『画布 DPI：跟随/240/320/480』；选 1920×1080 + DPI 240 → dumpsys DisplayDeviceInfo "lumen-canvas" 1920x1080 density 240，镜像运行。截图 builds/lumen_r5_dpi.png。
+- 分辨率档扩充：跟随 / 2560×1440 / 1920×1080 / 1280×720。
 
 ## 非目标
 - 不实现『真独立单应用（外接屏跑独立 App）』（需 canHostTasks=true，走 E2/root hook）。

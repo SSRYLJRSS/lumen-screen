@@ -114,6 +114,7 @@ fun HomeScreen(context: Context) {
     // Route C: self-owned canvas size (0 = follow external display metrics).
     var canvasW by remember { mutableStateOf(0) }
     var canvasH by remember { mutableStateOf(0) }
+    var canvasDpi by remember { mutableStateOf(0) }
     var pending by remember { mutableStateOf<Pending?>(null) }
     var remaining by remember { mutableStateOf(0) }
 
@@ -198,7 +199,7 @@ fun HomeScreen(context: Context) {
             val d0 = displays.firstOrNull { it.id == id }
             val cw = if (canvasW > 0) canvasW else (d0?.width ?: 0)
             val ch = if (canvasH > 0) canvasH else (d0?.height ?: 0)
-            val cdpi = d0?.densityDpi ?: 0
+            val cdpi = if (canvasDpi > 0) canvasDpi else (d0?.densityDpi ?: 0)
             if (cw > 0 && ch > 0) { svc.putExtra("width", cw); svc.putExtra("height", ch) }
             if (cdpi > 0) svc.putExtra("dpi", cdpi)
             if (d0 != null) svc.putExtra("refreshHz", d0.refresh)
@@ -290,7 +291,9 @@ fun HomeScreen(context: Context) {
                     onGoDisplay = { tab = 1 },
                     canvasW = canvasW,
                     canvasH = canvasH,
-                    onCanvasPreset = { w, h -> canvasW = w; canvasH = h }
+                    canvasDpi = canvasDpi,
+                    onCanvasPreset = { w, h -> canvasW = w; canvasH = h },
+                    onCanvasDpi = { canvasDpi = it }
                 )
                 1 -> if (sel != null) DisplayTab(
                     d = sel, active = active, displays = displays,
@@ -511,7 +514,9 @@ private fun HomeTab(
     onGoDisplay: () -> Unit,
     canvasW: Int,
     canvasH: Int,
-    onCanvasPreset: (Int, Int) -> Unit
+    canvasDpi: Int,
+    onCanvasPreset: (Int, Int) -> Unit,
+    onCanvasDpi: (Int) -> Unit
 ) {
     val ext = displays.firstOrNull { it.external && !it.virtual }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
@@ -548,11 +553,17 @@ private fun HomeTab(
                 Spacer(Modifier.height(12.dp))
                 Text("画布分辨率", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                val presets = listOf("跟随外接屏" to (0 to 0), "1920×1080" to (1920 to 1080), "1280×720" to (1280 to 720))
+                val presets = listOf("跟随外接屏" to (0 to 0), "2560×1440" to (2560 to 1440), "1920×1080" to (1920 to 1080), "1280×720" to (1280 to 720))
                 val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
                 Segmented(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx ->
                     val p = presets[idx].second; onCanvasPreset(p.first, p.second)
                 }
+                Spacer(Modifier.height(12.dp))
+                Text("画布 DPI", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(6.dp))
+                val dpiPresets = listOf("跟随外接屏" to 0, "240" to 240, "320" to 320, "480" to 480)
+                val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
+                Segmented(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
             }
             Spacer(Modifier.height(16.dp))
             PrimaryButton(

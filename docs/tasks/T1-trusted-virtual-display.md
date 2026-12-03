@@ -37,7 +37,8 @@
 - `dumpsys display`（display 15）：`uniqueId "virtual:com.android.shell,0,lumen-trusted,8"`、`FLAG_TRUSTED`、`FLAG_ALWAYS_UNLOCKED`、**`canHostTasks true`**。
 - 结论：Shizuku(com.android.shell) 经 config 版 `createVirtualDisplay` + TRUSTED flags 成功创建**非投影、可承载任务**虚拟屏，**无需 root**。
 - 代码：新增 `hidden-api-stub/.../IVirtualDisplayCallback.java`；`ShizukuBridge.createTrustedVirtualDisplay`（反射构造 `VirtualDisplayConfig.Builder` + 4 参 `createVirtualDisplay(config,callback,null,"com.android.shell")`）；`MainActivity` diag 入口。
-- 待办：接入 MirrorService（present surface + setDisplayIdToMirror / 在 display 15 上 launch），失败回退 MediaProjection；WirelessService 亦可改用。
+- 待办：接入 MirrorService（present surface + setDisplayIdToMirror / 在 trusted 屏 launch），失败回退 MediaProjection；WirelessService 亦可改用。
+- **任务托管实证（2026-12-03）**：diag `extend` 在 display 17 经 root `am start --display 17 -n com.android.settings/.Settings` 成功；`dumpsys activity activities` 出现 `Display #17`，Settings 任务 #711 `visible=true`、`topResumedActivity=com.android.settings/.Settings$WifiSettingsActivity`。→ trusted 屏真实承载应用任务（扩展模式成立）。
 
 ## 风险
 - HyperOS（Android 17）可能拒绝 shell 建 TRUSTED VD（SecurityException/被拦）→ 若如此，明确记录并保持 MediaProjection 路线；不伪造。

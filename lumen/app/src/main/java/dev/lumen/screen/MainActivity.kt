@@ -58,6 +58,14 @@ class MainActivity : ComponentActivity() {
             val r = try {
                 when (kind) {
                     "trustedvd" -> dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-trusted", 1600, 900, 240)
+                    "extend" -> {
+                        val s = dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-trusted", 1600, 900, 240)
+                        val id = dev.lumen.core.shizuku.ShizukuBridge.sLastDisplayId
+                        if (id > 0) {
+                            val out = dev.lumen.core.shell.RootShell.exec("am start --display $id -n com.android.settings/.Settings")
+                            "extend id=$id ; am=" + out.trim().take(200)
+                        } else "extend failed: $s"
+                    }
                     else -> "unknown diag: $kind"
                 }
             } catch (t: Throwable) {

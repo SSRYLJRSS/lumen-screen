@@ -165,9 +165,14 @@ public final class ShizukuBridge {
     // ---------------- T1: TRUSTED non-projection virtual display (Shizuku) ----------------
     private static Object sTrustedCallback;
     private static Surface sTrustedSurface;
+    /** Last created trusted display id (-1 on failure) and last error. */
+    public static int sLastDisplayId = -1;
+    public static String sLastError = "";
 
     /** Create a TRUSTED, non-projection virtual display as shell (config-based IDisplayManager call). */
     public static String createTrustedVirtualDisplay(String name, int width, int height, int dpi) {
+        sLastDisplayId = -1;
+        sLastError = "";
         try {
             Object dm = displayManagerProxy();
             IVirtualDisplayCallback cb = new IVirtualDisplayCallback.Stub() {
@@ -202,12 +207,15 @@ public final class ShizukuBridge {
                 return "ERR no 4-arg createVirtualDisplay; argcounts=" + sb;
             }
             Object res = target.invoke(dm, config, cb, null, "com.android.shell");
+            sLastDisplayId = (res instanceof Integer) ? (Integer) res : -1;
             return "OK displayId=" + res + " flags=0x" + Integer.toHexString(flags);
         } catch (java.lang.reflect.InvocationTargetException e) {
             Throwable c = e.getCause() != null ? e.getCause() : e;
-            return "ERR " + c.getClass().getSimpleName() + ": " + c.getMessage();
+            sLastError = c.getClass().getSimpleName() + ": " + c.getMessage();
+            return "ERR " + sLastError;
         } catch (Throwable t) {
-            return "ERR " + t.getClass().getSimpleName() + ": " + t.getMessage();
+            sLastError = t.getClass().getSimpleName() + ": " + t.getMessage();
+            return "ERR " + sLastError;
         }
     }
 

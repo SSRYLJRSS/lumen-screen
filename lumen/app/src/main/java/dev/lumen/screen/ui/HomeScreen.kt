@@ -646,6 +646,23 @@ private fun DisplayTab(
             "显示 ${d.id} · ${if (d.external) "外接屏" else "内置屏"}",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (d.external) {
+            Spacer(Modifier.height(12.dp))
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth().border(1.dp, WarnAmber, RoundedCornerShape(12.dp))
+            ) {
+                Column(Modifier.padding(12.dp)) {
+                    Text("物理参数受系统限制", style = MaterialTheme.typography.labelMedium, color = WarnAmber)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "本机外接屏在镜像模式下物理分辨率/刷新/DPI 由系统锁定（实测不可改）。要调整投屏画质，请到『首页 · 镜像同屏』用『画布分辨率 / 画布 DPI』。",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
         Spacer(Modifier.height(16.dp))
 
         val realDisplays = displays.filter { !it.virtual }
@@ -688,7 +705,7 @@ private fun DisplayTab(
             HorizontalDivider(color = MaterialTheme.colorScheme.outline, thickness = 0.5.dp)
             ParamRow("自定义逻辑分辨率", "高级", onClick = { showSize = true })
             Text(
-                "自定义只改变逻辑尺寸并整体缩放，不改变 HDMI/DP 物理输出；物理模式请从上方支持列表选择。",
+                "外接屏物理模式受系统限制，通常不可切换；下方自定义逻辑尺寸仅做整体缩放。",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
             )

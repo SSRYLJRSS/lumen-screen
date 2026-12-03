@@ -94,7 +94,8 @@ private data class Pending(val seq: Long, val displayId: Int, val kind: String)
 fun HomeScreen(context: Context) {
     val scope = rememberCoroutineScope()
 
-    var tab by remember { mutableStateOf(0) } // 0 首页 · 1 显示 · 2 应用 · 3 设置
+    var tab by remember { mutableStateOf(0) } // 0 投屏 · 1 显示 · 2 我的
+    var myPage by remember { mutableStateOf(0) } // 我的子页：0 概览 · 1 应用投屏 · 2 设置与诊断
     var displays by remember { mutableStateOf<List<DisplayRepository.Info>>(emptyList()) }
     var apps by remember { mutableStateOf<List<AppRepository.App>>(emptyList()) }
     var hasRoot by remember { mutableStateOf(false) }
@@ -269,7 +270,7 @@ fun HomeScreen(context: Context) {
 
     Scaffold(
         containerColor = bg,
-        bottomBar = { BottomBar(tab) { tab = it } }
+        bottomBar = { BottomBar(tab) { tab = it; if (it != 2) myPage = 0 } }
     ) { pad ->
         Box(Modifier.padding(pad).fillMaxSize().background(bg)) {
             when (tab) {
@@ -281,13 +282,13 @@ fun HomeScreen(context: Context) {
                         if (mode == 1) {
                             val e = ext
                             if (e != null) { if (mirrorOn) stopMirror() else startMirror(e.id) }
-                        } else tab = 2
+                        } else { tab = 2; myPage = 1 }
                     },
                     onRefresh = { refresh() },
                     onBindInput = { val e = ext; if (e != null) runCmd { InputRouter.bindAllExternalToDisplay(context, e.id) } },
                     onRestoreInput = { runCmd { InputRouter.restoreAll(context) } },
                     onToggleBall = { val e = ext; if (e != null) toggleBall(e.id) },
-                    onGoApps = { tab = 2 },
+                    onGoApps = { tab = 2; myPage = 1 },
                     onGoDisplay = { tab = 1 },
                     canvasW = canvasW,
                     canvasH = canvasH,
@@ -308,30 +309,37 @@ fun HomeScreen(context: Context) {
                     onAudioExternal = { runCmd { AudioRoute.toExternal(context) } },
                     onAudioBuiltin = { runCmd { AudioRoute.toBuiltin(context) } }
                 ) else EmptyTab("未检测到可配置的显示")
-                2 -> AppsTab(
-                    apps = apps, extId = ext?.id, lastLabel = lastLabel,
-                    onLaunch = { app -> val e = ext; if (e != null) launchTo(e.id, app) else log = "未连接外接显示器" },
-                    onRelaunch = { val e = ext; if (e != null && lastPkg.isNotEmpty()) launchTo(e.id, AppRepository.App().also { it.pkg = lastPkg; it.cls = lastCls; it.label = lastLabel }) }
-                )
-                else -> SettingsTab(
-                    context = context, hasRoot = hasRoot, shizukuOk = shizukuOk, log = log,
-                    onRequestShizuku = { runCatching { ShizukuBridge.requestPermission(1001) }; log = "已请求 Shizuku 授权，请在弹窗中允许"; refresh() },
-                    onOpenOverlay = {
-                        val it = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName))
-                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        runCatching { context.startActivity(it) }
-                    },
-                    onRequestNotif = {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) notifLauncher.launch("android.permission.POST_NOTIFICATIONS")
-                    },
-                    onDiag = { scope.launch { val r = withContext(Dispatchers.IO) { Diag.bundle() }; log = r } },
-                    onCopy = {
-                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        cm.setPrimaryClip(ClipData.newPlainText("lumen-log", log))
-                        log = log + "\n（已复制到剪贴板）"
-                    },
-                    onClear = { log = "" }
-                )
+                2 -> when (myPage) {
+                    0 -> MeTab(hasRoot = hasRoot, shizukuOk = shizukuOk, onApps = { myPage = 1 }, onSettings = { myPage = 2 })
+                    1 -> SubPage(title = "应用投屏", onBack = { myPage = 0 }) {
+                        AppsTab(
+                            apps = apps, extId = ext?.id, lastLabel = lastLabel,
+                            onLaunch = { app -> val e = ext; if (e != null) launchTo(e.id, app) else log = "未连接外接显示器" },
+                            onRelaunch = { val e = ext; if (e != null && lastPkg.isNotEmpty()) launchTo(e.id, AppRepository.App().also { it.pkg = lastPkg; it.cls = lastCls; it.label = lastLabel }) }
+                        )
+                    }
+                    else -> SubPage(title = "设置与诊断", onBack = { myPage = 0 }) {
+                        SettingsTab(
+                            context = context, hasRoot = hasRoot, shizukuOk = shizukuOk, log = log,
+                            onRequestShizuku = { runCatching { ShizukuBridge.requestPermission(1001) }; log = "已请求 Shizuku 授权，请在弹窗中允许"; refresh() },
+                            onOpenOverlay = {
+                                val it = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName))
+                                it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                runCatching { context.startActivity(it) }
+                            },
+                            onRequestNotif = {
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) notifLauncher.launch("android.permission.POST_NOTIFICATIONS")
+                            },
+                            onDiag = { scope.launch { val r = withContext(Dispatchers.IO) { Diag.bundle() }; log = r } },
+                            onCopy = {
+                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                cm.setPrimaryClip(ClipData.newPlainText("lumen-log", log))
+                                log = log + "\n（已复制到剪贴板）"
+                            },
+                            onClear = { log = "" }
+                        )
+                    }
+                }
             }
 
             if (pending != null) {
@@ -466,7 +474,7 @@ private fun SmallNavCard(title: String, subtitle: String, modifier: Modifier, on
 
 @Composable
 private fun BottomBar(tab: Int, onSelect: (Int) -> Unit) {
-    val items = listOf("home" to "首页", "display" to "显示", "apps" to "应用", "settings" to "设置")
+    val items = listOf("home" to "投屏", "display" to "显示", "settings" to "我的")
     Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             items.forEachIndexed { i, (icon, label) ->
@@ -489,6 +497,41 @@ private fun BottomBar(tab: Int, onSelect: (Int) -> Unit) {
 private fun EmptyTab(msg: String) {
     Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
         Text(msg, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun SubPage(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(onClick = onBack) { Text("‹ 返回", style = MaterialTheme.typography.labelLarge) }
+            Spacer(Modifier.width(4.dp))
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        }
+        Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+    }
+}
+
+@Composable
+private fun MeTab(hasRoot: Boolean, shizukuOk: Boolean, onApps: () -> Unit, onSettings: () -> Unit) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
+        Text("我的", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
+        Spacer(Modifier.height(16.dp))
+        SectionHeader("功能")
+        SmallNavCard("应用投屏", "把单个应用投到外接屏，平板主屏可独立使用", Modifier.fillMaxWidth(), onApps)
+        Spacer(Modifier.height(10.dp))
+        SmallNavCard("设置与诊断", "权限、诊断日志、关于", Modifier.fillMaxWidth(), onSettings)
+        Spacer(Modifier.height(16.dp))
+        SectionHeader("设备状态")
+        LumenCard {
+            StatusRow("Shizuku", shizukuOk, if (shizukuOk) "已授权 · 显示与输入系统调用可用" else "未授权 · 部分功能不可用")
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline, thickness = 0.5.dp, modifier = Modifier.padding(vertical = 10.dp))
+            StatusRow("Root", hasRoot, if (hasRoot) "可用 · 作为后备通道" else "未检测到 · 可仅用 Shizuku")
+        }
+        Spacer(Modifier.height(24.dp))
     }
 }
 

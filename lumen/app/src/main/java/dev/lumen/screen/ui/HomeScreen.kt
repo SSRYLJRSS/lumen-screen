@@ -77,6 +77,7 @@ import dev.lumen.core.input.InputRouter
 import dev.lumen.core.shizuku.ShizukuBridge
 import dev.lumen.core.shell.RootShell
 import dev.lumen.screen.mirror.MirrorService
+import dev.lumen.screen.mirror.WirelessService
 import dev.lumen.screen.overlay.FloatingBallService
 import dev.lumen.screen.theme.AccentBlue
 import dev.lumen.screen.theme.ErrorRed
@@ -111,6 +112,7 @@ fun HomeScreen(context: Context) {
     var active by remember { mutableStateOf<DisplayRepository.Active?>(null) }
     var mode by remember { mutableStateOf(0) } // 0 扩展 · 1 镜像
     var mirrorOn by remember { mutableStateOf(false) }
+    var wirelessOn by remember { mutableStateOf(false) }
     var mirrorTargetId by remember { mutableStateOf<Int?>(null) }
     // Route C: self-owned canvas size (0 = follow external display metrics).
     var canvasW by remember { mutableStateOf(0) }
@@ -213,6 +215,25 @@ fun HomeScreen(context: Context) {
         }
     }
 
+    val wirelessLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        val data = res.data
+        if (res.resultCode == Activity.RESULT_OK && data != null) {
+            val svc = Intent(context, WirelessService::class.java)
+            svc.putExtra("code", res.resultCode)
+            svc.putExtra("data", data)
+            val e0 = displays.firstOrNull { it.external && !it.virtual }
+            val w = if (canvasW > 0) canvasW else (e0?.width ?: 1280)
+            val h = if (canvasH > 0) canvasH else (e0?.height ?: 720)
+            val dp = if (canvasDpi > 0) canvasDpi else (e0?.densityDpi ?: 320)
+            svc.putExtra("width", w); svc.putExtra("height", h); svc.putExtra("dpi", dp)
+            runCatching { context.startForegroundService(svc) }
+            wirelessOn = true
+            log = "无线投屏已开启（MJPEG）"
+        } else {
+            log = "无线投屏未授权或已取消"
+        }
+    }
+
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         log = if (ok) "通知权限已授予" else "通知权限被拒绝（不影响投屏，但看不到状态通知）"
     }
@@ -297,7 +318,16 @@ fun HomeScreen(context: Context) {
                     captureMode = captureMode,
                     onCanvasPreset = { w, h -> canvasW = w; canvasH = h },
                     onCanvasDpi = { canvasDpi = it },
-                    onCaptureMode = { captureMode = it }
+                    onCaptureMode = { captureMode = it },
+                    wirelessOn = wirelessOn,
+                    onWireless = {
+                        val mm = context.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+                        runCatching { wirelessLauncher.launch(mm.createScreenCaptureIntent()) }.onFailure { log = "无法启动录屏授权：$it" }
+                    },
+                    onWirelessStop = {
+                        runCatching { context.stopService(Intent(context, WirelessService::class.java)) }
+                        wirelessOn = false
+                    }
                 )
                 1 -> if (sel != null) DisplayTab(
                     d = sel, active = active, displays = displays,
@@ -564,7 +594,10 @@ private fun HomeTab(
     captureMode: Int,
     onCanvasPreset: (Int, Int) -> Unit,
     onCanvasDpi: (Int) -> Unit,
-    onCaptureMode: (Int) -> Unit
+    onCaptureMode: (Int) -> Unit,
+    wirelessOn: Boolean,
+    onWireless: () -> Unit,
+    onWirelessStop: () -> Unit
 ) {
     val ext = displays.firstOrNull { it.external && !it.virtual }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
@@ -631,6 +664,18 @@ private fun HomeTab(
                 onClick = onPrimary,
                 enabled = ext != null
             )
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(
+                onClick = { if (wirelessOn) onWirelessStop() else onWireless() },
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                shape = RoundedCornerShape(24.dp)
+            ) {
+                Text(if (wirelessOn) "停止无线投屏" else "无线投屏（局域网）", style = MaterialTheme.typography.labelLarge)
+            }
+            if (wirelessOn) {
+                Spacer(Modifier.height(6.dp))
+                Text("接收端浏览器打开 http://<平板局域网IP>:8099/ 观看", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (ext != null) {
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

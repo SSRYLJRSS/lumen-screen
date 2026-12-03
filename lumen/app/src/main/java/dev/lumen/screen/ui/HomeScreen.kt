@@ -319,7 +319,14 @@ fun HomeScreen(context: Context) {
                         } else { tab = 2; myPage = 1 }
                     },
                     onRefresh = { refresh() },
-                    onBindInput = { val e = ext; if (e != null) runCmd { InputRouter.bindAllExternalToDisplay(context, e.id) } },
+                    onBindInput = {
+                        if (mode == 1) {
+                            log = "镜像同屏是视频画面，键鼠请在平板上操作；扩展桌面才可切键鼠到外接屏"
+                        } else {
+                            val vd = dev.lumen.screen.mirror.ExtendService.activeDisplayId
+                            if (vd > 0) runCmd { InputRouter.bindAllExternalToDisplay(context, vd) } else log = "请先开始扩展投屏，再把键鼠切到外接屏"
+                        }
+                    },
                     onRestoreInput = { runCmd { InputRouter.restoreAll(context) } },
                     onToggleBall = { val e = ext; if (e != null) toggleBall(e.id) },
                     onGoApps = { tab = 2; myPage = 1 },
@@ -726,8 +733,8 @@ private fun HomeTab(
             if (ext != null) {
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedButton(onClick = onBindInput, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) {
-                        Text("键鼠→显示器", style = MaterialTheme.typography.labelMedium)
+                    OutlinedButton(onClick = onBindInput, enabled = mode == 0, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) {
+                        Text(if (mode == 0) "键鼠→外接屏" else "键鼠→外接屏(镜像不可)", style = MaterialTheme.typography.labelMedium)
                     }
                     OutlinedButton(onClick = onRestoreInput, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) {
                         Text("键鼠→平板", style = MaterialTheme.typography.labelMedium)

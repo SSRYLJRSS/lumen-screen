@@ -62,6 +62,7 @@ class ExtendService : Service() {
                         Thread {
                             ShizukuBridge.createTrustedVirtualDisplay("lumen-extend", w, h, dpi, holder.surface)
                             displayId = ShizukuBridge.sLastDisplayId
+                            if (displayId > 0) activeDisplayId = displayId
                             val pkg = component.substringBefore('/')
                             val out = if (displayId > 0) {
                                 RootShell.exec("am force-stop " + pkg)
@@ -105,11 +106,16 @@ class ExtendService : Service() {
         presentation = null
         surfaceView = null
         try { ShizukuBridge.releaseTrustedVirtualDisplay() } catch (_: Throwable) {}
+        activeDisplayId = -1
+        try { dev.lumen.core.input.InputRouter.restoreAll(applicationContext) } catch (_: Throwable) {}
         super.onDestroy()
     }
 
     companion object {
         private const val CH_ID = "lumen_extend"
         private const val NOTI_ID = 97
+        /** Display id of the current trusted virtual display, or -1. Used to route input to it. */
+        @Volatile @JvmStatic
+        var activeDisplayId: Int = -1
     }
 }

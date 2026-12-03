@@ -110,6 +110,10 @@ class MainActivity : ComponentActivity() {
                         } else "extend failed: $s"
                     }
                     "extendview" -> { runOnUiThread { runExtendView() }; "extendview started" }
+                    "bindvd" -> {
+                        val vd = dev.lumen.screen.mirror.ExtendService.activeDisplayId
+                        if (vd > 0) dev.lumen.core.input.InputRouter.bindAllExternalToDisplay(this, vd) else "no active vd"
+                    }
                     "extcanvas" -> {
                         val svc = android.content.Intent(this, dev.lumen.screen.mirror.ExtendService::class.java)
                         svc.putExtra("component", "com.android.settings/.Settings")

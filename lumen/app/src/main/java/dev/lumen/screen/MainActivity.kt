@@ -58,6 +58,14 @@ class MainActivity : ComponentActivity() {
             val r = try {
                 when (kind) {
                     "trustedvd" -> dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-trusted", 1600, 900, 240)
+                    "refresh" -> {
+                        val s = dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-rr", 1920, 1080, 240)
+                        val id = dev.lumen.core.shizuku.ShizukuBridge.sLastDisplayId
+                        if (id > 0) {
+                            val r1 = dev.lumen.core.shizuku.ShizukuBridge.setPreferredMode(id, 0, 1920, 1080, 120f)
+                            "refresh id=$id set120=$r1"
+                        } else "refresh failed: $s"
+                    }
                     "extend" -> {
                         val s = dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-trusted", 1600, 900, 240)
                         val id = dev.lumen.core.shizuku.ShizukuBridge.sLastDisplayId

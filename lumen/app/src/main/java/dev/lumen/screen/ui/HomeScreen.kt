@@ -690,24 +690,18 @@ private fun HomeTab(
                 text = when {
                     ext == null -> "等待显示器连接"
                     mode == 1 -> if (mirrorOn) "停止镜像" else "开始镜像"
-                    else -> "选择要投到显示器的应用"
+                    else -> "选择应用 · 扩展投屏（平板独立）"
                 },
                 onClick = onPrimary,
                 enabled = ext != null
             )
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(6.dp))
             val exCtx = LocalContext.current
-            OutlinedButton(
-                onClick = {
-                    val svc = Intent(exCtx, ExtendService::class.java)
-                    svc.putExtra("component", "com.android.settings/.Settings")
-                    runCatching { exCtx.startForegroundService(svc) }
-                },
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = RoundedCornerShape(24.dp)
-            ) { Text("扩展投屏（平板独立·示例）", style = MaterialTheme.typography.labelLarge) }
-            TextButton(onClick = { runCatching { exCtx.stopService(Intent(exCtx, ExtendService::class.java)) } }) {
-                Text("停止扩展投屏", style = MaterialTheme.typography.labelMedium)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("刷新率固定 60Hz（HyperOS 锁定）；分辨率/DPI 可调", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                TextButton(onClick = { runCatching { exCtx.stopService(Intent(exCtx, ExtendService::class.java)) } }) {
+                    Text("停止扩展投屏", style = MaterialTheme.typography.labelMedium)
+                }
             }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(

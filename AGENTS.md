@@ -75,7 +75,7 @@ lumen/
 
 ## 7. 关键技术与坑（避免幻觉）
 
-- 显示源与模式（2026-12-03 由 ADR-0011 修订 ADR-0001）：外接屏 displayId **动态枚举、因机/因模式而异**，禁止硬编码 1 或 2。**canHostTasks 取决于系统『镜像/扩展(桌面)模式』**：镜像模式实测 false（2026-12-03），扩展模式历史实测 true（G1 2026-11-06）。cannot host tasks 会连 uid=0 一起拒，属 display 属性而非权限。虚拟屏承载独立 Activity 在 HyperOS 大概率被拦（投影路径已证 E2；trusted 非投影路径待 E2 实测 E4）；真正改 canHostTasks / DisplayModeDirector 白名单需 root+hook。所有结论须附 E1–E4 证据，详见 docs/adr/ADR-0011。
+- 显示源与模式（2026-12-03 由 ADR-0011 修订 ADR-0001）：外接屏 displayId **动态枚举、因机/因模式而异**，禁止硬编码 1 或 2。**canHostTasks 取决于系统『镜像/扩展(桌面)模式』**：镜像模式实测 false（2026-12-03），扩展模式历史实测 true（G1 2026-11-06）。cannot host tasks 会连 uid=0 一起拒，属 display 属性而非权限。虚拟屏承载独立 Activity：**投影(MediaProjection)虚拟屏实测 canHostTasks=false（E2）**；而 **Shizuku(com.android.shell) 以 config 版 createVirtualDisplay + `TRUSTED|OWN_DISPLAY_GROUP|ALWAYS_UNLOCKED|TOUCH_FEEDBACK_DISABLED` flags 创建的『非投影』虚拟屏实测 canHostTasks=true（display 15，uniqueId `virtual:com.android.shell,0,lumen-trusted,8`，2026-12-03 真机，无需 root）**。见 docs/tasks/T1-trusted-virtual-display.md。所有结论须附 E1–E4 证据，详见 docs/adr/ADR-0011。
 - **自建虚拟屏（路线 C，2026-12-03 真机已验证）**：App 经 MediaProjection 自建 `lumen-canvas` 虚拟屏（分辨率/DPI 可调，实测 2560×1440、1920×1080、dpi 240 均生效），经 Presentation 呈现到外接屏；镜像模式 canHostTasks=false 下可用。刷新率受面板/@SystemApi 限制随 60Hz。物理外接屏模式/DPI 系统锁定不可改（已回读校验、消除假成功）。App 自身有 root（Magisk 授权；adb shell 的 su 仍被拒）。详见 docs/tasks/F5-virtual-canvas-mirror.md。
 - **前置闸门**：G1 硬件真相（扩展坞须 DP Alt Mode，非 DisplayLink）/ G2 构建骨架 / G3 真机行为，未过不得进 feature（ADR-0010）。
 - F2 经 Shizuku 用 `IActivityTaskManager.startActivity(ActivityOptions.setLaunchDisplayId(1))`。

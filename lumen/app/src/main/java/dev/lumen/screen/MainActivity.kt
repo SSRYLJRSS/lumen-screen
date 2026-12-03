@@ -4,6 +4,7 @@
 
 package dev.lumen.screen
 
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Toast
@@ -42,5 +43,28 @@ class MainActivity : ComponentActivity() {
                 HomeScreen(this)
             }
         }
+
+        intent?.getStringExtra("diag")?.let { runDiag(it) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        intent.getStringExtra("diag")?.let { runDiag(it) }
+    }
+
+    private fun runDiag(kind: String) {
+        Thread {
+            val r = try {
+                when (kind) {
+                    "trustedvd" -> dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-trusted", 1600, 900, 240)
+                    else -> "unknown diag: $kind"
+                }
+            } catch (t: Throwable) {
+                "EX " + t
+            }
+            android.util.Log.i("LumenDiag", "diag[$kind] => $r")
+            runOnUiThread { Toast.makeText(this@MainActivity, "diag $kind: $r", Toast.LENGTH_LONG).show() }
+        }.start()
     }
 }

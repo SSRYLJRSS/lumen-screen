@@ -5,7 +5,10 @@
 package dev.lumen.core.shizuku;
 
 import android.content.pm.PackageManager;
+import android.graphics.SurfaceTexture;
+import android.hardware.display.IVirtualDisplayCallback;
 import android.hardware.input.IInputManager;
+import android.view.Surface;
 import android.os.IBinder;
 
 import java.lang.reflect.Method;
@@ -157,6 +160,74 @@ public final class ShizukuBridge {
         IBinder binder = SystemServiceHelper.getSystemService("display");
         Class<?> stub = Class.forName("android.hardware.display.IDisplayManager$Stub");
         return stub.getMethod("asInterface", IBinder.class).invoke(null, new ShizukuBinderWrapper(binder));
+    }
+
+    // ---------------- T1: TRUSTED non-projection virtual display (Shizuku) ----------------
+    private static Object sTrustedCallback;
+    private static Surface sTrustedSurface;
+
+    /** Create a TRUSTED, non-projection virtual display as shell (config-based IDisplayManager call). */
+    public static String createTrustedVirtualDisplay(String name, int width, int height, int dpi) {
+        try {
+            Object dm = displayManagerProxy();
+            IVirtualDisplayCallback cb = new IVirtualDisplayCallback.Stub() {
+                @Override public void onPaused() {}
+                @Override public void onResumed() {}
+                @Override public void onStopped() {}
+            };
+            sTrustedCallback = cb;
+            if (sTrustedSurface == null) {
+                SurfaceTexture st = new SurfaceTexture(0);
+                sTrustedSurface = new Surface(st);
+            }
+            int flags = 0x1 | (1 << 6) | (1 << 10) | (1 << 11) | (1 << 12) | (1 << 13) | (1 << 15);
+            Object config = buildVirtualDisplayConfig(name, width, height, dpi, sTrustedSurface, flags);
+            if (config == null) {
+                return "ERR cannot build VirtualDisplayConfig (class/builder mismatch)";
+            }
+            Method target = null;
+            for (Method m : dm.getClass().getMethods()) {
+                if (m.getName().equals("createVirtualDisplay") && m.getParameterTypes().length == 4) {
+                    target = m;
+                    break;
+                }
+            }
+            if (target == null) {
+                StringBuilder sb = new StringBuilder();
+                for (Method m : dm.getClass().getMethods()) {
+                    if (m.getName().equals("createVirtualDisplay")) {
+                        sb.append(m.getParameterTypes().length).append(",");
+                    }
+                }
+                return "ERR no 4-arg createVirtualDisplay; argcounts=" + sb;
+            }
+            Object res = target.invoke(dm, config, cb, null, "com.android.shell");
+            return "OK displayId=" + res + " flags=0x" + Integer.toHexString(flags);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            Throwable c = e.getCause() != null ? e.getCause() : e;
+            return "ERR " + c.getClass().getSimpleName() + ": " + c.getMessage();
+        } catch (Throwable t) {
+            return "ERR " + t.getClass().getSimpleName() + ": " + t.getMessage();
+        }
+    }
+
+    private static Object buildVirtualDisplayConfig(String name, int width, int height, int dpi, Surface surface, int flags) {
+        try {
+            Class<?> builderCls = Class.forName("android.hardware.display.VirtualDisplayConfig$Builder");
+            Object builder;
+            try {
+                builder = builderCls.getConstructor(String.class, int.class, int.class, int.class)
+                        .newInstance(name, width, height, dpi);
+            } catch (NoSuchMethodException ns) {
+                builder = builderCls.getConstructor(String.class, int.class, int.class, int.class, int.class)
+                        .newInstance(name, width, height, dpi, 0);
+            }
+            try { builderCls.getMethod("setFlags", int.class).invoke(builder, flags); } catch (Throwable ig) { }
+            try { builderCls.getMethod("setSurface", Surface.class).invoke(builder, surface); } catch (Throwable ig) { }
+            return builderCls.getMethod("build").invoke(builder);
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private static Object buildMode(int modeId, int width, int height, float refresh) throws Exception {

@@ -1,6 +1,6 @@
 # T1 · Shizuku 创建 TRUSTED 非投影虚拟屏（objective 主线）
 
-> 状态：**Proposed · 待 Lead 批准**（需改 `hidden-api-stub`，AGENTS 红线：跨模块/需确认）
+> 状态：**In Progress · 可行性已验证（2026-12-03 真机 display 15 / canHostTasks=true）**（已获 Lead 批准改 hidden 桩）
 > 关联 ADR-0011（显示源）/ADR-0012。参考实现：`reference/android-display-extend/.../job/CreateVirtualDisplay.java`。
 
 ## 目标
@@ -31,6 +31,13 @@
 - 用 Shizuku `IActivityTaskManager.startActivity(setLaunchDisplayId(N))` 把一个 Activity 投到该屏成功（证明 canHostTasks=true）。
 - 分辨率/DPI 改变后 `dumpsys display` 反映新尺寸；截图 external 呈现。
 - 失败路径：撤销 Shizuku 授权后自动回退 MediaProjection（现有已验收）。
+
+## 里程碑证据（2026-12-03 真机）
+- 触发：`adb ... am start -n dev.lumen.screen/.MainActivity --es diag trustedvd` → logcat `LumenDiag: diag[trustedvd] => OK displayId=15 flags=0xbc41`；设备显示数 2→3。
+- `dumpsys display`（display 15）：`uniqueId "virtual:com.android.shell,0,lumen-trusted,8"`、`FLAG_TRUSTED`、`FLAG_ALWAYS_UNLOCKED`、**`canHostTasks true`**。
+- 结论：Shizuku(com.android.shell) 经 config 版 `createVirtualDisplay` + TRUSTED flags 成功创建**非投影、可承载任务**虚拟屏，**无需 root**。
+- 代码：新增 `hidden-api-stub/.../IVirtualDisplayCallback.java`；`ShizukuBridge.createTrustedVirtualDisplay`（反射构造 `VirtualDisplayConfig.Builder` + 4 参 `createVirtualDisplay(config,callback,null,"com.android.shell")`）；`MainActivity` diag 入口。
+- 待办：接入 MirrorService（present surface + setDisplayIdToMirror / 在 display 15 上 launch），失败回退 MediaProjection；WirelessService 亦可改用。
 
 ## 风险
 - HyperOS（Android 17）可能拒绝 shell 建 TRUSTED VD（SecurityException/被拦）→ 若如此，明确记录并保持 MediaProjection 路线；不伪造。

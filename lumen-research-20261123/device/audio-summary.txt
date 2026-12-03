@@ -1,0 +1,56 @@
+=== output devices ===
+  mScoClientDevices: {}
+
+  mHearingAid: android.bluetooth.BluetoothHearingAid@388ad4c
+
+  mLeAudio: android.bluetooth.BluetoothLeAudio@6c54211
+  mA2dp: android.bluetooth.BluetoothA2dp@3f9ba9e
+  mLeAudioPeripheral: null
+  mAvrcpAbsVolSupported: false
+
+## Audio mode: 
+- Requested mode = MODE_NORMAL
+- Actual mode = MODE_NORMAL
+- Mode owner: 
+   None
+- Mode owner stack: 
+   Empty
+
+## Routing events
+### Phone state changes
+11-06 12:39:10:711 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=2924 selected mode=MODE_RINGTONE by pid=2924
+11-06 12:39:12:028 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=2924 selected mode=MODE_NORMAL by pid=0
+11-06 13:56:07:450 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=2924 selected mode=MODE_RINGTONE by pid=2924
+11-06 13:56:09:861 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=2924 selected mode=MODE_NORMAL by pid=0
+
+### Device connections
+11-20 09:29:37:198 getAvailableCommunicationDevices: no EARPIECE!
+11-20 09:29:37:235 getAvailableCommunicationDevices: no EARPIECE!
+11-20 09:29:37:264 setWiredDeviceConnectionState( type:82000000 (source)  state:DEVICE_STATE_AVAILABLE addr:card=1;device=0 name:USB-Audio - REDMI 电脑音箱 2 Pro) from UsbAlsaDevice
+11-20 09:29:37:274 getAvailableCommunicationDevices: no EARPIECE!
+11-20 09:29:37:438 device 0x82000000 now available
+11-20 09:29:37:455 getAvailableCommunicationDevices: no EARPIECE!
+11-20 09:29:37:459 getAvailableCommunicationDevices: no EARPIECE!
+11-20 19:22:31:968 BT profile service: disconnecting HEADSET profile
+11-20 19:22:31:968 BT profile service: disconnecting HEARING_AID profile
+11-20 19:22:31:968 BT profile service: disconnecting LE_AUDIO profile
+11-20 19:22:31:968 BT profile service: disconnecting A2DP profile
+11-20 19:22:31:968 BT profile service: disconnecting LE_AUDIO_BROADCAST profile
+11-20 19:22:31:968 BT profile HEADSET disconnected
+11-20 19:22:31:968 BT profile HEARING_AID disconnected
+11-20 19:22:31:968 BT profile LE_AUDIO disconnected
+11-20 19:22:31:969 BT profile A2DP disconnected
+[writeDump] write ERROR: Broken pipe
+=== strategies ===
+    Preferred devices for strategy:
+    Non-default devices for strategy:
+  mCommunicationStrategyId: 1
+  mAccessibilityStrategyId: 7
+    Name: STRATEGY_MEDIA Id: 0
+    Name: STRATEGY_PHONE Id: 1
+    Name: STRATEGY_SONIFICATION Id: 2
+    Name: STRATEGY_SONIFICATION_RESPECTFUL Id: 3
+    Name: STRATEGY_DTMF Id: 4
+    Name: STRATEGY_ENFORCED_AUDIBLE Id: 5
+    Name: STRATEGY_TRANSMITTED_THROUGH_SPEAKER Id: 6
+    Name: STRATEGY_ACCESSIBILITY Id: 7

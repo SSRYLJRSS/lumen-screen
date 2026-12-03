@@ -1,0 +1,23 @@
+plugins {
+    id 'com.android.library'
+}
+android {
+    namespace 'dev.lumen.core'
+    compileSdk 37
+    defaultConfig {
+        minSdk 29
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+dependencies {
+    compileOnly project(':hidden-api-stub')
+    api 'dev.rikka.shizuku:api:13.1.5'
+    api 'dev.rikka.shizuku:provider:13.1.5'
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -1,0 +1,16 @@
+Lumen research package (2026-11-23)
+- README.md: package guide + quick conclusions
+- docs/REPORT.md: main report (symptoms -> root causes -> fixes -> architecture)
+- docs/lumen-audit.md: 37 bug audit
+- docs/android-platform.md: Android 17 platform API
+- docs/wireless-casting.md: wired/wireless casting routes
+- docs/4k-virtual-display.md: 4K virtual display / generic device capability matrix
+- docs/device-inventory.md: this device baseline
+- docs/runtime-evidence.md: live device evidence
+- docs/lumen-fix-plan.md: executable fix plan
+- docs/capability-profile-xiaomi-pad6pro.json: sample capability profile JSON
+- docs/device-matrix.csv: test matrix for distribution devices
+- device/: raw dumpsys/getprop/codec evidence
+- reference-code/: key Extend/Mirror source snippets
+- reference-repos/: full reference source trees (no .git/build) + current Lumen source snapshot
+- scripts/capability-probe.sh: adb capability probe

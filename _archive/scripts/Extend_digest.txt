@@ -1,0 +1,948 @@
+
+============================== TOKEN: NoSuchMethod ==============================
+----- match at line 97376 -----
+97370: 11-06 10:32:46.573  1061  1061 I MiShareConnectivity: is device support tap share: false
+97371: 11-06 10:32:46.574  1652  1652 I QTI PowerHAL: Power setMode: 6 to: 0
+97372: 11-06 10:32:46.574  2905  3938 D UltraFrameworkServiceFactory: can not get AppResCtlPolicyService before AMS create
+97373: 11-06 10:32:46.574  2905  3938 W OomAdjuster: MCF config get fail or close, restore aosp strategy
+97374: 11-06 10:32:46.578  2905  4085 I MiuiNetworkPolicy: updateUidState uid = 10137, uidState = 3
+97375: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: miuix init getFileIconId failed: 
+97376: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: java.lang.NoSuchMethodException: miuix.fileicon.FileIconUtils.getFileIconId [class java.lang.String]
+97377: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at java.lang.Class.getMethod(Class.java:2942)
+97378: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at java.lang.Class.getDeclaredMethod(Class.java:2921)
+97379: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.util.MiShareFileIconUtil.initResItemsIfNeed(MiShareFileIconUtil.java:59)
+97380: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.util.MiShareFileIconUtil.getFileIconResId(MiShareFileIconUtil.java:35)
+97381: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.view.MiShareFileTypeIcon.setFileTypes(MiShareFileTypeIcon.java:46)
+97382: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.view.MiShareTransmissionView.getFileIcon(MiShareTransmissionView.java:531)
+97383: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.view.MiShareTransmissionView.setFiles(MiShareTransmissionView.java:457)
+97384: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.android.intentresolver.ChooserActivityStubImpl.configureContentView(go/retraceme 92ed5f3c5fd08fb5d5100fe9b8bdc99511bc29c6040c1d0c1d507908a44006fc:641)
+97385: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.android.intentresolver.ChooserActivity$$ExternalSyntheticLambda2.run(go/retraceme 92ed5f3c5fd08fb5d5100fe9b8bdc99511bc29c6040c1d0c1d507908a44006fc:528)
+97386: 11-06 10:32:46.579  1061  1061 E MiShareFileIconUtil: 	at com.android.intentresolver.ChooserHelper.onCreate(go/retraceme 92ed5f3c5fd08fb5d5100fe9b8bdc99511bc29c6040c1d0c1d507908a44006fc:255)
+----- match at line 112442 -----
+112436: 11-06 10:33:05.900  2905  3938 D UltraFrameworkServiceFactory: can not get AppResCtlPolicyService before AMS create
+112437: 11-06 10:33:05.900  2905  3938 W OomAdjuster: MCF config get fail or close, restore aosp strategy
+112438: 11-06 10:33:05.901  2905  4085 I MiuiNetworkPolicy: updateUidState uid = 10137, uidState = 3
+112439: 11-06 10:33:05.901  2905  3937 D UltraFrameworkServiceFactory: can not get AppResCtlPolicyService before AMS create
+112440: 11-06 10:33:05.901  2905  3937 W OomAdjuster: MCF config get fail or close, restore aosp strategy
+112441: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: miuix init getFileIconId failed: 
+112442: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: java.lang.NoSuchMethodException: miuix.fileicon.FileIconUtils.getFileIconId [class java.lang.String]
+112443: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at java.lang.Class.getMethod(Class.java:2942)
+112444: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at java.lang.Class.getDeclaredMethod(Class.java:2921)
+112445: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.util.MiShareFileIconUtil.initResItemsIfNeed(MiShareFileIconUtil.java:59)
+112446: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.util.MiShareFileIconUtil.getFileIconResId(MiShareFileIconUtil.java:35)
+112447: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.view.MiShareFileTypeIcon.setFileTypes(MiShareFileTypeIcon.java:46)
+112448: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.view.MiShareTransmissionView.getFileIcon(MiShareTransmissionView.java:531)
+112449: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.miui.mishare.app.view.MiShareTransmissionView.setFiles(MiShareTransmissionView.java:457)
+112450: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.android.intentresolver.ChooserActivityStubImpl.configureContentView(go/retraceme 92ed5f3c5fd08fb5d5100fe9b8bdc99511bc29c6040c1d0c1d507908a44006fc:641)
+112451: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.android.intentresolver.ChooserActivity$$ExternalSyntheticLambda2.run(go/retraceme 92ed5f3c5fd08fb5d5100fe9b8bdc99511bc29c6040c1d0c1d507908a44006fc:528)
+112452: 11-06 10:33:05.903  1061  1061 E MiShareFileIconUtil: 	at com.android.intentresolver.ChooserHelper.onCreate(go/retraceme 92ed5f3c5fd08fb5d5100fe9b8bdc99511bc29c6040c1d0c1d507908a44006fc:255)
+
+============================== TOKEN: NoSuchField ==============================
+----- match at line 127964 -----
+127958: 11-06 10:33:34.932  1671  1941 D ViewContentFactory: packageInfo.packageName: com.miui.contentcatcher
+127959: 11-06 10:33:34.932  1671  1941 D ViewContentFactory: initViewContentFetcherClass took 0ms
+127960: 11-06 10:33:34.932  1671  1941 I ContentCatcher: ViewContentFetcher : ViewContentFetcher
+127961: 11-06 10:33:34.932  1671  1941 D ViewContentFactory: createInterceptor took 1ms
+127962: 11-06 10:33:34.933  1671  1941 E m.quark.browser: hiddenapi: Accessing hidden field Lmiui/contentcatcher/InterceptorProxy;->mContentExtensionEnabled:Z (runtime_flags=0, domain=platform, api=blocked) from Lcom/miui/contentcatcher/Interceptor; (domain=app, TargetSdkVersion=30) using reflection: denied
+127963: 11-06 10:33:34.933  1671  1941 E SettingTrigger: getStaticObjectField error
+127964: 11-06 10:33:34.933  1671  1941 E SettingTrigger: java.lang.NoSuchFieldException: No field mContentExtensionEnabled in class Lmiui/contentcatcher/InterceptorProxy; (declaration of 'miui.contentcatcher.InterceptorProxy' appears in /system_ext/framework/miui-framework.jar)
+127965: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at java.lang.Class.getDeclaredField(Native Method)
+127966: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at com.miui.contentcatcher.Interceptor.<init>(SourceFile:375)
+127967: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+127968: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+127969: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at miui.contentcatcher.InterceptorFactory.createInterceptor(InterceptorFactory.java:50)
+127970: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at miui.contentcatcher.InterceptorHandler.ensureInterceptorCreatedAndReplayState(InterceptorHandler.java:222)
+127971: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at miui.contentcatcher.InterceptorHandler.handleMessage(InterceptorHandler.java:169)
+127972: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+127973: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+127974: 11-06 10:33:34.933  1671  1941 E SettingTrigger: 	at android.os.Looper.loopOnce(Looper.java:315)
+
+============================== TOKEN: startActivityAsUser ==============================
+----- match at line 118269 -----
+118263: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:82)
+118264: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at m.proceedWith(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:36)
+118265: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at t.intercept(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:86)
+118266: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:35)
+118267: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at r0.callback(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:24)
+118268: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.media.JaindMaedDoomt.execute(JaindMaedDoomt.java)
+118269: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1599)
+118270: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1527)
+118271: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivity(ActivityTaskManagerService.java:1495)
+118272: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.app.IActivityTaskManager$Stub.onTransact(IActivityTaskManager.java:1466)
+118273: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.onTransact(ActivityTaskManagerService.java:7194)
+118274: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.os.Binder.execTransactInternal(Binder.java:1371)
+118275: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.os.Binder.execTransact(Binder.java:1330)
+118276: 11-06 10:33:29.227  2905  5343 E ActivityStarterImpl: checkDeviceGuardStartActivityPermission: request is null
+118277: 11-06 10:33:29.227  1671  1913 W m.quark.browser: Unsupported class loader: java.lang.Class<com.iqiyi.android.qigsaw.core.splitload.SplitDexClassLoader>
+118278: 11-06 10:33:29.227  1671  1913 W m.quark.browser: Unsupported class loader: java.lang.Class<com.iqiyi.android.qigsaw.core.splitload.SplitDexClassLoader>
+118279: 11-06 10:33:29.227  2905  5343 I SecurityManagerService: isVirtualDisplayActive caller=com.quark.browser~10321, target=com.quark.browser~10321~0
+----- match at line 118270 -----
+118264: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at m.proceedWith(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:36)
+118265: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at t.intercept(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:86)
+118266: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:35)
+118267: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at r0.callback(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:24)
+118268: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.media.JaindMaedDoomt.execute(JaindMaedDoomt.java)
+118269: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1599)
+118270: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1527)
+118271: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivity(ActivityTaskManagerService.java:1495)
+118272: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.app.IActivityTaskManager$Stub.onTransact(IActivityTaskManager.java:1466)
+118273: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.onTransact(ActivityTaskManagerService.java:7194)
+118274: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.os.Binder.execTransactInternal(Binder.java:1371)
+118275: 11-06 10:33:29.227  2905  5343 W Bundle  : 	at android.os.Binder.execTransact(Binder.java:1330)
+118276: 11-06 10:33:29.227  2905  5343 E ActivityStarterImpl: checkDeviceGuardStartActivityPermission: request is null
+118277: 11-06 10:33:29.227  1671  1913 W m.quark.browser: Unsupported class loader: java.lang.Class<com.iqiyi.android.qigsaw.core.splitload.SplitDexClassLoader>
+118278: 11-06 10:33:29.227  1671  1913 W m.quark.browser: Unsupported class loader: java.lang.Class<com.iqiyi.android.qigsaw.core.splitload.SplitDexClassLoader>
+118279: 11-06 10:33:29.227  2905  5343 I SecurityManagerService: isVirtualDisplayActive caller=com.quark.browser~10321, target=com.quark.browser~10321~0
+118280: 11-06 10:33:29.227  2905  5343 I SecurityManagerService: find uiagent virtual display id=0
+----- match at line 118405 -----
+118399: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:82)
+118400: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at m.proceedWith(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:36)
+118401: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at t.intercept(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:86)
+118402: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:35)
+118403: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at r0.callback(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:24)
+118404: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.media.JaindMaedDoomt.execute(JaindMaedDoomt.java)
+118405: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1599)
+118406: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1527)
+118407: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivity(ActivityTaskManagerService.java:1495)
+118408: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.app.IActivityTaskManager$Stub.onTransact(IActivityTaskManager.java:1466)
+118409: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.onTransact(ActivityTaskManagerService.java:7194)
+118410: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.os.Binder.execTransactInternal(Binder.java:1371)
+118411: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.os.Binder.execTransact(Binder.java:1330)
+118412: 11-06 10:33:29.239  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+118413: 11-06 10:33:29.239  2905  5343 D WindowManager: Collecting in transition 482: ActivityRecord{3746118 u0 com.quark.browser/com.ucpro.BrowserActivity t143} init visibleRequested: true on display 0
+118414: 11-06 10:33:29.239  2905  4103 D ConnectivityService: NetReassign [916 : null → 101] [c 1] [a 3] [i 9]
+118415: 11-06 10:33:29.240  2905  5343 D MiuiRefreshRatePolicy: reset
+----- match at line 118406 -----
+118400: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at m.proceedWith(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:36)
+118401: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at t.intercept(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:86)
+118402: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:35)
+118403: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at r0.callback(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:24)
+118404: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.media.JaindMaedDoomt.execute(JaindMaedDoomt.java)
+118405: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1599)
+118406: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1527)
+118407: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.startActivity(ActivityTaskManagerService.java:1495)
+118408: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.app.IActivityTaskManager$Stub.onTransact(IActivityTaskManager.java:1466)
+118409: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at com.android.server.wm.ActivityTaskManagerService.onTransact(ActivityTaskManagerService.java:7194)
+118410: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.os.Binder.execTransactInternal(Binder.java:1371)
+118411: 11-06 10:33:29.238  2905  5343 W Bundle  : 	at android.os.Binder.execTransact(Binder.java:1330)
+118412: 11-06 10:33:29.239  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+118413: 11-06 10:33:29.239  2905  5343 D WindowManager: Collecting in transition 482: ActivityRecord{3746118 u0 com.quark.browser/com.ucpro.BrowserActivity t143} init visibleRequested: true on display 0
+118414: 11-06 10:33:29.239  2905  4103 D ConnectivityService: NetReassign [916 : null → 101] [c 1] [a 3] [i 9]
+118415: 11-06 10:33:29.240  2905  5343 D MiuiRefreshRatePolicy: reset
+118416: 11-06 10:33:29.240  2905  5343 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+
+============================== TOKEN: ClassNotFound ==============================
+----- match at line 100875 -----
+100869: 11-06 10:32:54.492  1589  5378 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+100870: 11-06 10:32:54.494  1362  1362 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+100871: 11-06 10:32:54.497  1362  1362 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+100872: 11-06 10:32:54.498  1362  1362 I app_process: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+100873: 11-06 10:32:54.508  1362  1362 I app_process: Rule-based JIT: Config file loaded successfully
+100874: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: Failed to create UltraFrameworkComponentFactoryImpl
+100875: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: java.lang.ClassNotFoundException: android.os.ufw.UltraFrameworkComponentFactoryImpl
+100876: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at java.lang.Class.classForName(Native Method)
+100877: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at java.lang.Class.forName(Class.java:591)
+100878: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at java.lang.Class.forName(Class.java:496)
+100879: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at android.os.ufw.UltraFrameworkComponentFactory.getInstance(UltraFrameworkComponentFactory.java:79)
+100880: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at android.view.SurfaceControl.<clinit>(SurfaceControl.java:1166)
+100881: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: Caused by: java.lang.ClassNotFoundException: android.os.ufw.UltraFrameworkComponentFactoryImpl
+100882: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	... 5 more
+100883: 11-06 10:32:54.552  1362  1362 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+100884: 11-06 10:32:54.552  1362  1362 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+100885: 11-06 10:32:54.561  1362  1362 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system_ext/framework/miui-framework.autoui.jar*4165787246:/system_ext/framework/miui-framework-pointer-pad.jar*3461208327])
+----- match at line 100881 -----
+100875: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: java.lang.ClassNotFoundException: android.os.ufw.UltraFrameworkComponentFactoryImpl
+100876: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at java.lang.Class.classForName(Native Method)
+100877: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at java.lang.Class.forName(Class.java:591)
+100878: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at java.lang.Class.forName(Class.java:496)
+100879: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at android.os.ufw.UltraFrameworkComponentFactory.getInstance(UltraFrameworkComponentFactory.java:79)
+100880: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at android.view.SurfaceControl.<clinit>(SurfaceControl.java:1166)
+100881: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: Caused by: java.lang.ClassNotFoundException: android.os.ufw.UltraFrameworkComponentFactoryImpl
+100882: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	... 5 more
+100883: 11-06 10:32:54.552  1362  1362 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+100884: 11-06 10:32:54.552  1362  1362 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+100885: 11-06 10:32:54.561  1362  1362 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system_ext/framework/miui-framework.autoui.jar*4165787246:/system_ext/framework/miui-framework-pointer-pad.jar*3461208327])
+100886: 11-06 10:32:54.563  1362  1362 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[] | PCL[/system_ext/framework/miui-framework.autoui.jar*4165787246:/system_ext/framework/miui-framework-pointer-pad.jar*3461208327:/system_ext/framework/miui-framework.thirdappopt.jar*3...
+100887: 11-06 10:32:54.568  1362  1362 D nativeloader: Load libstats_jni.so using APEX ns com_android_os_statsd for caller /apex/com.android.os.statsd/javalib/framework-statsd.jar: ok
+100888: 11-06 10:32:54.568  1362  1362 W PlatformAconfigPackage: android.os.flagging.AconfigStorageReadException: ERROR_CANNOT_READ_STORAGE_FILE: Fail to mmap storage
+100889: 11-06 10:32:54.569  1362  1362 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+100890: 11-06 10:32:54.569  1362  1362 I AconfigPackage: android.net.http is mapped to com.android.tethering
+100891: 11-06 10:32:54.569  1362  1362 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+----- match at line 130162 -----
+130156: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+130157: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+130158: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:323)
+130159: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1248)
+130160: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:650)
+130161: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: 	at java.lang.Thread.run(Thread.java:1572)
+130162: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: Caused by: java.lang.ClassNotFoundException: org.android.netutil.UdpConnectType
+130163: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util: 	... 11 more
+130164: 11-06 10:33:43.248  3470  3739 E awcn.Inet64Util:  startIpStackDetect ip stack:0 detectType:udp_connect
+130165: 11-06 10:33:43.248  3470  3739 E awcn.SessionCenter: |[seq:[default]] onNetworkStatusChanged. networkStatus:WIFI
+130166: 11-06 10:33:43.248  3470  3739 E awcn.SessionCenter: |[seq:[default]] onNetworkStatusChanged. networkStatus:WIFI
+130167: 11-06 10:33:43.251  2905  5343 D ConnectivityService: requestNetwork for uid/pid:10321/3470 activeRequest: null callbackRequest: 939 [NetworkRequest [ REQUEST id=940, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10321 RequestorUid: 10321 RequestorPkg...
+130168: 11-06 10:33:43.252  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+130169: 11-06 10:33:43.256  2905  4103 D ConnectivityServiceImpl: teardown wifi type 1 state: CONNECTED primary: true
+130170: 11-06 10:33:43.256  2905  4103 D ConnectivityServiceImpl: nai type 1 state: CONNECTED primary: true
+130171: 11-06 10:33:43.259  2905  4103 D ConnectivityServiceImpl: teardown wifi type 1 state: CONNECTED primary: true
+130172: 11-06 10:33:43.259  2905  4103 D ConnectivityServiceImpl: nai type 1 state: CONNECTED primary: true
+
+============================== TOKEN: AndroidRuntime ==============================
+----- match at line 100828 -----
+100822: 11-06 10:32:54.367  7321  7450 I HeavyPackageIdentify: splitMode: false, splitPackages: null, foregroundPkg: bin.mt.plus.canary
+100823: 11-06 10:32:54.376  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+100824: 11-06 10:32:54.379  1870  1870 D MI-SF   : [] privacy mode changed: -1 -> 0
+100825: 11-06 10:32:54.379  1870  1870 W MI-SF   : MiSurfaceFlingerImpl::setPrivacyMode AidlIntf is null
+100826: 11-06 10:32:54.389  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+100827: 11-06 10:32:54.389  1589  5378 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+100828: 11-06 10:32:54.400  1362  1362 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+100829: 11-06 10:32:54.406  1362  1362 I AndroidRuntime: Using default boot image
+100830: 11-06 10:32:54.406  1362  1362 I AndroidRuntime: Leaving lock profiling enabled
+100831: 11-06 10:32:54.406  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+100832: 11-06 10:32:54.407  1589  5378 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+100833: 11-06 10:32:54.407  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+100834: 11-06 10:32:54.408  1362  1362 I app_process: Using generational CollectorTypeCC GC.
+100835: 11-06 10:32:54.408  1362  1362 I app_process: MMAP_TRYLOCK is supported in uffd errno:2 addr:0x7d1d9e2000 size:4096
+100836: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] debounce end, exec _fetchAndProcessRecommendItems
+100837: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] _fetchAndProcessRecommendItems [start]
+100838: 11-06 10:32:54.409  4950  5117 I flutter : [Info]RecentsTaskListModel,Filtering out dock task, excluded from recents: com.android.settings
+----- match at line 100829 -----
+100823: 11-06 10:32:54.376  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+100824: 11-06 10:32:54.379  1870  1870 D MI-SF   : [] privacy mode changed: -1 -> 0
+100825: 11-06 10:32:54.379  1870  1870 W MI-SF   : MiSurfaceFlingerImpl::setPrivacyMode AidlIntf is null
+100826: 11-06 10:32:54.389  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+100827: 11-06 10:32:54.389  1589  5378 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+100828: 11-06 10:32:54.400  1362  1362 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+100829: 11-06 10:32:54.406  1362  1362 I AndroidRuntime: Using default boot image
+100830: 11-06 10:32:54.406  1362  1362 I AndroidRuntime: Leaving lock profiling enabled
+100831: 11-06 10:32:54.406  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+100832: 11-06 10:32:54.407  1589  5378 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+100833: 11-06 10:32:54.407  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+100834: 11-06 10:32:54.408  1362  1362 I app_process: Using generational CollectorTypeCC GC.
+100835: 11-06 10:32:54.408  1362  1362 I app_process: MMAP_TRYLOCK is supported in uffd errno:2 addr:0x7d1d9e2000 size:4096
+100836: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] debounce end, exec _fetchAndProcessRecommendItems
+100837: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] _fetchAndProcessRecommendItems [start]
+100838: 11-06 10:32:54.409  4950  5117 I flutter : [Info]RecentsTaskListModel,Filtering out dock task, excluded from recents: com.android.settings
+100839: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] get recent task cards success, count=9
+----- match at line 100830 -----
+100824: 11-06 10:32:54.379  1870  1870 D MI-SF   : [] privacy mode changed: -1 -> 0
+100825: 11-06 10:32:54.379  1870  1870 W MI-SF   : MiSurfaceFlingerImpl::setPrivacyMode AidlIntf is null
+100826: 11-06 10:32:54.389  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+100827: 11-06 10:32:54.389  1589  5378 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+100828: 11-06 10:32:54.400  1362  1362 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+100829: 11-06 10:32:54.406  1362  1362 I AndroidRuntime: Using default boot image
+100830: 11-06 10:32:54.406  1362  1362 I AndroidRuntime: Leaving lock profiling enabled
+100831: 11-06 10:32:54.406  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+100832: 11-06 10:32:54.407  1589  5378 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+100833: 11-06 10:32:54.407  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+100834: 11-06 10:32:54.408  1362  1362 I app_process: Using generational CollectorTypeCC GC.
+100835: 11-06 10:32:54.408  1362  1362 I app_process: MMAP_TRYLOCK is supported in uffd errno:2 addr:0x7d1d9e2000 size:4096
+100836: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] debounce end, exec _fetchAndProcessRecommendItems
+100837: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] _fetchAndProcessRecommendItems [start]
+100838: 11-06 10:32:54.409  4950  5117 I flutter : [Info]RecentsTaskListModel,Filtering out dock task, excluded from recents: com.android.settings
+100839: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] get recent task cards success, count=9
+100840: 11-06 10:32:54.409  4950  5117 I flutter : [Info][Dock_Recents] HotSeat MultipleSplit hash changed: 72079236 -> 318818829
+----- match at line 100884 -----
+100878: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at java.lang.Class.forName(Class.java:496)
+100879: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at android.os.ufw.UltraFrameworkComponentFactory.getInstance(UltraFrameworkComponentFactory.java:79)
+100880: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	at android.view.SurfaceControl.<clinit>(SurfaceControl.java:1166)
+100881: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: Caused by: java.lang.ClassNotFoundException: android.os.ufw.UltraFrameworkComponentFactoryImpl
+100882: 11-06 10:32:54.517  1362  1362 E UltraFrameworkComponentFactory: 	... 5 more
+100883: 11-06 10:32:54.552  1362  1362 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+100884: 11-06 10:32:54.552  1362  1362 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+100885: 11-06 10:32:54.561  1362  1362 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system_ext/framework/miui-framework.autoui.jar*4165787246:/system_ext/framework/miui-framework-pointer-pad.jar*3461208327])
+100886: 11-06 10:32:54.563  1362  1362 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[] | PCL[/system_ext/framework/miui-framework.autoui.jar*4165787246:/system_ext/framework/miui-framework-pointer-pad.jar*3461208327:/system_ext/framework/miui-framework.thirdappopt.jar*3...
+100887: 11-06 10:32:54.568  1362  1362 D nativeloader: Load libstats_jni.so using APEX ns com_android_os_statsd for caller /apex/com.android.os.statsd/javalib/framework-statsd.jar: ok
+100888: 11-06 10:32:54.568  1362  1362 W PlatformAconfigPackage: android.os.flagging.AconfigStorageReadException: ERROR_CANNOT_READ_STORAGE_FILE: Fail to mmap storage
+100889: 11-06 10:32:54.569  1362  1362 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+100890: 11-06 10:32:54.569  1362  1362 I AconfigPackage: android.net.http is mapped to com.android.tethering
+100891: 11-06 10:32:54.569  1362  1362 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+100892: 11-06 10:32:54.569  1362  1362 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+100893: 11-06 10:32:54.569  1362  1362 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+100894: 11-06 10:32:54.569  1362  1362 I AconfigPackage: com.android.tethering.flags is mapped to com.android.tethering
+----- match at line 100962 -----
+100956: 11-06 10:32:54.587  1589  5378 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+100957: 11-06 10:32:54.594  2905  7151 E NotificationService: Suppressing toast from package io.github.vvb2060.magisk by user request.
+100958: 11-06 10:32:54.600  2905  7151 D UltraFrameworkServiceFactory: can not get AppResCtlPolicyService before AMS create
+100959: 11-06 10:32:54.600  2905  7151 W OomAdjuster: MCF config get fail or close, restore aosp strategy
+100960: 11-06 10:32:54.601 21751 23509 I .vvb2060.magisk: HeapTaskDaemon is active, and OnDisable
+100961: 11-06 10:32:54.601  2905  4085 I MiuiNetworkPolicy: updateUidState uid = 10301, uidState = 19
+100962: 11-06 10:32:54.602  1362  1362 D AndroidRuntime: callMain: return with no error.
+100963: 11-06 10:32:54.602  1362  1386 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+100964: 11-06 10:32:54.602  1362  1362 D AndroidRuntime: Shutting down VM
+100965: 11-06 10:32:54.602  1362  1387 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+100966: 11-06 10:32:54.619  2905  3993 W GreezeReason: getTypeFromUnFreezeReason unknown reason:alarm
+100967: 11-06 10:32:54.622  2905  3993 W GreezeReason: getTypeFromUnFreezeReason unknown reason:alarm
+100968: 11-06 10:32:54.622  2905  3993 W GreezeReason: getTypeFromUnFreezeReason unknown reason:alarm
+100969: 11-06 10:32:54.622  2905  3993 D GreezeManager: THAW uid = 10306 pid = [ 20027 20093 ]  reason : alarm caller : 1000
+100970: 11-06 10:32:54.623  2905  3993 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'MSF:WakeLock:kernel' DISABLED (uid=10306 isFrozen=false isAttributedUidCached=false pid=20027 pkg=com.tencent.mobileqq powerGroupId=0)], disabled: false, procState: 19, reason: greeze
+100971: 11-06 10:32:54.623 20093 20339 D TAB.TabMonitorGroup: monitorGroup is null or content is empty!
+100972: 11-06 10:32:54.623 20093 20339 D TAB.MonitorAggregator: reportMonitorGroup: metricsReportParams is empty and ignore!
+----- match at line 100964 -----
+100958: 11-06 10:32:54.600  2905  7151 D UltraFrameworkServiceFactory: can not get AppResCtlPolicyService before AMS create
+100959: 11-06 10:32:54.600  2905  7151 W OomAdjuster: MCF config get fail or close, restore aosp strategy
+100960: 11-06 10:32:54.601 21751 23509 I .vvb2060.magisk: HeapTaskDaemon is active, and OnDisable
+100961: 11-06 10:32:54.601  2905  4085 I MiuiNetworkPolicy: updateUidState uid = 10301, uidState = 19
+100962: 11-06 10:32:54.602  1362  1362 D AndroidRuntime: callMain: return with no error.
+100963: 11-06 10:32:54.602  1362  1386 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+100964: 11-06 10:32:54.602  1362  1362 D AndroidRuntime: Shutting down VM
+100965: 11-06 10:32:54.602  1362  1387 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+100966: 11-06 10:32:54.619  2905  3993 W GreezeReason: getTypeFromUnFreezeReason unknown reason:alarm
+100967: 11-06 10:32:54.622  2905  3993 W GreezeReason: getTypeFromUnFreezeReason unknown reason:alarm
+100968: 11-06 10:32:54.622  2905  3993 W GreezeReason: getTypeFromUnFreezeReason unknown reason:alarm
+100969: 11-06 10:32:54.622  2905  3993 D GreezeManager: THAW uid = 10306 pid = [ 20027 20093 ]  reason : alarm caller : 1000
+100970: 11-06 10:32:54.623  2905  3993 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'MSF:WakeLock:kernel' DISABLED (uid=10306 isFrozen=false isAttributedUidCached=false pid=20027 pkg=com.tencent.mobileqq powerGroupId=0)], disabled: false, procState: 19, reason: greeze
+100971: 11-06 10:32:54.623 20093 20339 D TAB.TabMonitorGroup: monitorGroup is null or content is empty!
+100972: 11-06 10:32:54.623 20093 20339 D TAB.MonitorAggregator: reportMonitorGroup: metricsReportParams is empty and ignore!
+100973: 11-06 10:32:54.624  2905  3993 D ExternalInterface: setUidState, uid = 10306 allow = true
+100974: 11-06 10:32:54.625  2905  4150 E PowerInsightServer_PowerInsightServiceImpl: clearUidNetworkFilter product not support packet filter
+
+============================== TOKEN: beginning of crash ==============================
+----- match at line 1 -----
+1: --------- beginning of crash
+2: 11-05 22:00:18.431  5868  5868 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5868 (init), pid 5868 (init)
+3: 11-05 22:00:18.492  5868  5868 F libc    : Crash due to signal: crash_dump helper failed to exec, or was killed
+4: --------- beginning of system
+5: 11-06 10:04:26.226  2905  5364 D WindowManager: Collecting in transition 432: ActivityRecord{200248069 u0 com.android.settings/.accessibility.MiuiAccessibilitySettingsActivity t129} init visibleRequested: false on display 0
+6: 11-06 10:04:26.226  2905  5364 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.android.settings/.accessibility.MiuiAccessibilitySettingsActivity} with LAUNCH_MULTIPLE from uid 1000 from pid 22088 callingPackage com.android.settings (com.android.settings) (sr=61797671) (BAL_ALLOW_VISIBLE_WINDOW) re...
+7: 11-06 10:04:26.226  2905  5364 I AppStartScenario: notifyScenarioChanged: active=true param=Bundle[{renderThreadId=23074, applicationThread=android.os.BinderProxy@c9ae6b4, pid=22088, uid=1000, name=com.android.settings.accessibility.MiuiAccessibilitySettingsActivity, type=2, state=3, processName=com...
+8: 11-06 10:04:26.227  2905  4204 D PerfBoostPolicy: Activity start boost for pkgName: com.android.settings
+9: 11-06 10:04:26.227  2905  4197 W AiPolicyService: [AiPolicy][Scenario][Dispatch] type=17 time=43472712 active=true
+10: 11-06 10:04:26.227  2905  4202 I SchedBoost: type: 17 scene: APP_STARTUP_EVENT active: true procName: com.android.settings Pid: 22088
+11: 11-06 10:04:26.227  2905  4202 I SchedBoostThread: handleThreadSched, tids: [22088, 23074], duration: 1000, procName: com.android.settings, type: 17, state: 0, level: 73
+
+============================== TOKEN: Permission Denial ==============================
+----- match at line 6657 -----
+6651: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: isVirtualDisplayActive caller=com.android.shell~0, target=com.netease.uuremote~10274~0
+6652: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: find uiagent virtual display id=0
+6653: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: no uiagent display, return
+6654: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6655: 11-06 10:04:51.826  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6656: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6657: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6658: 11-06 10:04:51.827  2905  3958 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui....
+6659: 11-06 10:04:51.829  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: com.netease.uuremote
+6660: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6661: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6662: 11-06 10:04:51.831  2905  3958 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity} with LAUNCH_MULTIPLE from uid 0 from pid 12439 callingPack...
+6663: 11-06 10:04:51.832  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6664: 11-06 10:04:51.832  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6665: 11-06 10:04:51.832  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3958, level: 0
+6666: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6667: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3958, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+----- match at line 6658 -----
+6652: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: find uiagent virtual display id=0
+6653: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: no uiagent display, return
+6654: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6655: 11-06 10:04:51.826  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6656: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6657: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6658: 11-06 10:04:51.827  2905  3958 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui....
+6659: 11-06 10:04:51.829  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: com.netease.uuremote
+6660: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6661: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6662: 11-06 10:04:51.831  2905  3958 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity} with LAUNCH_MULTIPLE from uid 0 from pid 12439 callingPack...
+6663: 11-06 10:04:51.832  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6664: 11-06 10:04:51.832  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6665: 11-06 10:04:51.832  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3958, level: 0
+6666: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6667: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3958, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6668: 11-06 10:04:51.839  2905  3680 D MiuiRefreshRatePolicy: reset
+----- match at line 6661 -----
+6655: 11-06 10:04:51.826  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6656: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6657: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6658: 11-06 10:04:51.827  2905  3958 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui....
+6659: 11-06 10:04:51.829  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: com.netease.uuremote
+6660: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6661: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6662: 11-06 10:04:51.831  2905  3958 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity} with LAUNCH_MULTIPLE from uid 0 from pid 12439 callingPack...
+6663: 11-06 10:04:51.832  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6664: 11-06 10:04:51.832  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6665: 11-06 10:04:51.832  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3958, level: 0
+6666: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6667: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3958, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6668: 11-06 10:04:51.839  2905  3680 D MiuiRefreshRatePolicy: reset
+6669: 11-06 10:04:51.839  2905  3680 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+6670: 11-06 10:04:51.846  2905  3680 D DisplayContentStubImpl: onNewImeFrame: isImeVisible = false, imeFrame = Rect(0, 0 - 0, 0)
+6671: 11-06 10:04:51.847  2905  3680 D MiuiRefreshRatePolicy: reset
+----- match at line 6751 -----
+6745: 11-06 10:04:52.357  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6746: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: isVirtualDisplayActive caller=com.android.shell~0, target=io.github.vvb2060.magisk~10301~0
+6747: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: find uiagent virtual display id=0
+6748: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: no uiagent display, return
+6749: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6750: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6751: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6752: 11-06 10:04:52.359  2905  3955 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6753: 11-06 10:04:52.360  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6754: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6755: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6756: 11-06 10:04:52.361  2905  3955 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6757: 11-06 10:04:52.362  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6758: 11-06 10:04:52.362  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6759: 11-06 10:04:52.362  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3955, level: 0
+6760: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6761: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3955, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+----- match at line 6752 -----
+6746: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: isVirtualDisplayActive caller=com.android.shell~0, target=io.github.vvb2060.magisk~10301~0
+6747: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: find uiagent virtual display id=0
+6748: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: no uiagent display, return
+6749: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6750: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6751: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6752: 11-06 10:04:52.359  2905  3955 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6753: 11-06 10:04:52.360  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6754: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6755: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6756: 11-06 10:04:52.361  2905  3955 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6757: 11-06 10:04:52.362  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6758: 11-06 10:04:52.362  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6759: 11-06 10:04:52.362  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3955, level: 0
+6760: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6761: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3955, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6762: 11-06 10:04:52.365  2905  3680 D MiuiRefreshRatePolicy: reset
+----- match at line 6755 -----
+6749: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6750: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6751: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6752: 11-06 10:04:52.359  2905  3955 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6753: 11-06 10:04:52.360  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6754: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6755: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6756: 11-06 10:04:52.361  2905  3955 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6757: 11-06 10:04:52.362  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6758: 11-06 10:04:52.362  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6759: 11-06 10:04:52.362  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3955, level: 0
+6760: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6761: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3955, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6762: 11-06 10:04:52.365  2905  3680 D MiuiRefreshRatePolicy: reset
+6763: 11-06 10:04:52.365  2905  3680 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+6764: 11-06 10:04:52.368  2905  3680 D DisplayContentStubImpl: onNewImeFrame: isImeVisible = false, imeFrame = Rect(0, 0 - 0, 0)
+6765: 11-06 10:04:52.369  2905  3680 D MiuiRefreshRatePolicy: reset
+----- match at line 6849 -----
+6843: 11-06 10:04:52.896  2905  4197 W AiPolicyService: [AiPolicy][Scenario][Dispatch] type=17 time=43499381 active=true
+6844: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: isVirtualDisplayActive caller=com.android.shell~0, target=io.github.vvb2060.magisk~10301~0
+6845: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: find uiagent virtual display id=0
+6846: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: no uiagent display, return
+6847: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6848: 11-06 10:04:52.898  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6849: 11-06 10:04:52.898  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6850: 11-06 10:04:52.898  2905  3954 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6851: 11-06 10:04:52.899  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6852: 11-06 10:04:52.899  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6853: 11-06 10:04:52.899  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6854: 11-06 10:04:52.899  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6855: 11-06 10:04:52.901  2905  3954 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6856: 11-06 10:04:52.902  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6857: 11-06 10:04:52.902  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6858: 11-06 10:04:52.902  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3954, level: 0
+6859: 11-06 10:04:52.902  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+----- match at line 6850 -----
+6844: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: isVirtualDisplayActive caller=com.android.shell~0, target=io.github.vvb2060.magisk~10301~0
+6845: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: find uiagent virtual display id=0
+6846: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: no uiagent display, return
+6847: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6848: 11-06 10:04:52.898  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6849: 11-06 10:04:52.898  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6850: 11-06 10:04:52.898  2905  3954 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6851: 11-06 10:04:52.899  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6852: 11-06 10:04:52.899  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6853: 11-06 10:04:52.899  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6854: 11-06 10:04:52.899  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6855: 11-06 10:04:52.901  2905  3954 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6856: 11-06 10:04:52.902  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6857: 11-06 10:04:52.902  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6858: 11-06 10:04:52.902  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3954, level: 0
+6859: 11-06 10:04:52.902  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6860: 11-06 10:04:52.902  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3954, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+...(more Permission Denial suppressed)
+
+============================== TOKEN: START_CANCELED ==============================
+
+============================== TOKEN: Extend: ==============================
+
+============================== TOKEN:  Extend  ==============================
+----- match at line 87858 -----
+87852: 11-06 10:32:26.259 27133 27161 D HWUI    : [HWUI] EnhanceVkPipelineCache is enabled
+87853: 11-06 10:32:26.259 27133 27161 D HWUI    : [HWUI] EnhanceVkPipelineCache runtime=true, cacheType=0, saveImmediately=false, useInfoInterval=43200s, dataInterval=43200s, dataSizeThreshold=2048KB
+87854: 11-06 10:32:26.259 27133 27161 D HWUI    : [HWUI] Flag ddre disabled
+87855: 11-06 10:32:26.260  2905  3943 I PreStartupAnimationController: tryTriggerPendingAnimation: packageName=io.github.jqssun.displayextend, userId=0
+87856: 11-06 10:32:26.260  2905  3943 D AurogonImmobulusMode: launch app processName = io.github.jqssun.displayextend uid = 10316
+87857: 11-06 10:32:26.260  2905  3943 D BLASTSyncEngine: [DH_DEBUG]scheduleTimeout #474 success=true timeoutMs=5000 callback=com.android.server.wm.BLASTSyncEngine$SyncGroup$$ExternalSyntheticLambda2@4725910
+87858: 11-06 10:32:26.260 27133 27133 I Extend  : onInputDeviceAdded: Xiaomi Smart Pen Keyboard
+87859: 11-06 10:32:26.260  2905  3943 D ActivityStarterImpl: startActivity ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity, isKeyguardEditor: false, newTransition: TransitionRecord{c763e0e id=474 type=OPEN flags=0x0 parallelCollectType=NONE recentsDisplayId=-1} remoteTransition: Re...
+87860: 11-06 10:32:26.260 27133 27133 I Extend  : starting job: MatcherMatchResult
+87861: 11-06 10:32:26.260 27133 27133 I Extend  : Shizuku permission already granted
+87862: 11-06 10:32:26.261  2905  3943 I SmartPower: io.github.jqssun.displayextend/10316(27133): idle->invisible(1647541ms) R(become foreground) adj=100
+87863: 11-06 10:32:26.261  2905  3943 D WindowManager: Collecting in transition 474: ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1} init visibleRequested: false on display -1
+87864: 11-06 10:32:26.261  2905  3943 I ActivityStarterImpl: boost warm start activity for io.github.jqssun.displayextend
+87865: 11-06 10:32:26.261  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=null activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1} task null, skipping
+87866: 11-06 10:32:26.261  2905  3943 D MiuiFreeformServiceImpl: addLaunchFreeformActivityOptionIfNeed sourceFfas: null
+87867: 11-06 10:32:26.262  2905  3943 D MiuiFreeformServiceImpl: addLaunchFreeformActivityOptionIfNeed skip due to not find sourceTask: null sourceFfas: null sourceFreeFormActivity: ActivityRecord{36253246 u0 com.miui.home/.launcher.Launcher t2}
+87868: 11-06 10:32:26.262  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=Task{42cec17 #137 type=standard A=10316:io.github.jqssun.displayextend} activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1}
+----- match at line 87860 -----
+87854: 11-06 10:32:26.259 27133 27161 D HWUI    : [HWUI] Flag ddre disabled
+87855: 11-06 10:32:26.260  2905  3943 I PreStartupAnimationController: tryTriggerPendingAnimation: packageName=io.github.jqssun.displayextend, userId=0
+87856: 11-06 10:32:26.260  2905  3943 D AurogonImmobulusMode: launch app processName = io.github.jqssun.displayextend uid = 10316
+87857: 11-06 10:32:26.260  2905  3943 D BLASTSyncEngine: [DH_DEBUG]scheduleTimeout #474 success=true timeoutMs=5000 callback=com.android.server.wm.BLASTSyncEngine$SyncGroup$$ExternalSyntheticLambda2@4725910
+87858: 11-06 10:32:26.260 27133 27133 I Extend  : onInputDeviceAdded: Xiaomi Smart Pen Keyboard
+87859: 11-06 10:32:26.260  2905  3943 D ActivityStarterImpl: startActivity ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity, isKeyguardEditor: false, newTransition: TransitionRecord{c763e0e id=474 type=OPEN flags=0x0 parallelCollectType=NONE recentsDisplayId=-1} remoteTransition: Re...
+87860: 11-06 10:32:26.260 27133 27133 I Extend  : starting job: MatcherMatchResult
+87861: 11-06 10:32:26.260 27133 27133 I Extend  : Shizuku permission already granted
+87862: 11-06 10:32:26.261  2905  3943 I SmartPower: io.github.jqssun.displayextend/10316(27133): idle->invisible(1647541ms) R(become foreground) adj=100
+87863: 11-06 10:32:26.261  2905  3943 D WindowManager: Collecting in transition 474: ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1} init visibleRequested: false on display -1
+87864: 11-06 10:32:26.261  2905  3943 I ActivityStarterImpl: boost warm start activity for io.github.jqssun.displayextend
+87865: 11-06 10:32:26.261  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=null activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1} task null, skipping
+87866: 11-06 10:32:26.261  2905  3943 D MiuiFreeformServiceImpl: addLaunchFreeformActivityOptionIfNeed sourceFfas: null
+87867: 11-06 10:32:26.262  2905  3943 D MiuiFreeformServiceImpl: addLaunchFreeformActivityOptionIfNeed skip due to not find sourceTask: null sourceFfas: null sourceFreeFormActivity: ActivityRecord{36253246 u0 com.miui.home/.launcher.Launcher t2}
+87868: 11-06 10:32:26.262  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=Task{42cec17 #137 type=standard A=10316:io.github.jqssun.displayextend} activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1}
+87869: 11-06 10:32:26.263  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=Task{42cec17 #137 type=standard A=10316:io.github.jqssun.displayextend} activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1}
+87870: 11-06 10:32:26.263  2905  3943 D TaskStubImpl: setToBackByHome false for Task#137
+----- match at line 87861 -----
+87855: 11-06 10:32:26.260  2905  3943 I PreStartupAnimationController: tryTriggerPendingAnimation: packageName=io.github.jqssun.displayextend, userId=0
+87856: 11-06 10:32:26.260  2905  3943 D AurogonImmobulusMode: launch app processName = io.github.jqssun.displayextend uid = 10316
+87857: 11-06 10:32:26.260  2905  3943 D BLASTSyncEngine: [DH_DEBUG]scheduleTimeout #474 success=true timeoutMs=5000 callback=com.android.server.wm.BLASTSyncEngine$SyncGroup$$ExternalSyntheticLambda2@4725910
+87858: 11-06 10:32:26.260 27133 27133 I Extend  : onInputDeviceAdded: Xiaomi Smart Pen Keyboard
+87859: 11-06 10:32:26.260  2905  3943 D ActivityStarterImpl: startActivity ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity, isKeyguardEditor: false, newTransition: TransitionRecord{c763e0e id=474 type=OPEN flags=0x0 parallelCollectType=NONE recentsDisplayId=-1} remoteTransition: Re...
+87860: 11-06 10:32:26.260 27133 27133 I Extend  : starting job: MatcherMatchResult
+87861: 11-06 10:32:26.260 27133 27133 I Extend  : Shizuku permission already granted
+87862: 11-06 10:32:26.261  2905  3943 I SmartPower: io.github.jqssun.displayextend/10316(27133): idle->invisible(1647541ms) R(become foreground) adj=100
+87863: 11-06 10:32:26.261  2905  3943 D WindowManager: Collecting in transition 474: ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1} init visibleRequested: false on display -1
+87864: 11-06 10:32:26.261  2905  3943 I ActivityStarterImpl: boost warm start activity for io.github.jqssun.displayextend
+87865: 11-06 10:32:26.261  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=null activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1} task null, skipping
+87866: 11-06 10:32:26.261  2905  3943 D MiuiFreeformServiceImpl: addLaunchFreeformActivityOptionIfNeed sourceFfas: null
+87867: 11-06 10:32:26.262  2905  3943 D MiuiFreeformServiceImpl: addLaunchFreeformActivityOptionIfNeed skip due to not find sourceTask: null sourceFfas: null sourceFreeFormActivity: ActivityRecord{36253246 u0 com.miui.home/.launcher.Launcher t2}
+87868: 11-06 10:32:26.262  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=Task{42cec17 #137 type=standard A=10316:io.github.jqssun.displayextend} activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1}
+87869: 11-06 10:32:26.263  2905  3943 D MiuiDesktopModeLaunchParamsModifier: MiuiDesktopModeLaunchParamsModifier: task=Task{42cec17 #137 type=standard A=10316:io.github.jqssun.displayextend} activity=ActivityRecord{238222345 u0 io.github.jqssun.displayextend/.MainActivity t-1}
+87870: 11-06 10:32:26.263  2905  3943 D TaskStubImpl: setToBackByHome false for Task#137
+87871: 11-06 10:32:26.264  2905  3943 I ActivityTaskManager: moveTaskToFront: Task{42cec17 #137 type=standard A=10316:io.github.jqssun.displayextend} caller trace:com.android.server.wm.TaskDisplayArea.onTaskMoved:434 com.android.server.wm.Task.updateTaskMovement:1954 com.android.server.wm.TaskDisplayArea.p...
+----- match at line 88211 -----
+88205: 11-06 10:32:26.308 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c500 is not a Binder object
+88206: 11-06 10:32:26.308 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+88207: 11-06 10:32:26.308 17114 17140 W MiuiInfinityModeSizeLevelConfig: getPropertyBooleanByApplication propertyName NameNotFoundException.
+88208: 11-06 10:32:26.308 17114 17140 D MiuiInfinityModeSizeLevelConfig: getLevelType support cvw2.0 leve full packageName=io.github.jqssun.displayextend
+88209: 11-06 10:32:26.308 17114 17140 D MiuiInfinityModeGirdPolicy: updateBoundsLevel level:1
+88210: 11-06 10:32:26.308 17114 17140 D MiuiInfinityModeSizesPolicy: isSupportFreeform, cacheResult: true, taskId: 137
+88211: 11-06 10:32:26.308 27133 27133 I Extend  : binding device 29
+88212: 11-06 10:32:26.308 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c330 is not a Binder object
+88213: 11-06 10:32:26.308 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+88214: 11-06 10:32:26.308 17114 17140 D MiuiInfinityModeGirdPolicy: policyUpdateIfNeed taskWrapperInfo:MiuiInfinityModeTaskWrapperInfo{mTaskId=137, mTransitionState=0, mPackageName='io.github.jqssun.displayextend', mTaskVisualBounds=Rect(0, 0 - 2880, 1800), mTaskActualBounds=Rect(0, 0 - 2880, 1800), mSuppo...
+88215: 11-06 10:32:26.308 17114 17140 D MiuiInfinityModeTaskRepository: onTaskInfoChanged  taskinfo:taskId:137 activityname:.MainActivity windowMode:fullscreen
+88216: 11-06 10:32:26.308  2905  3953 D WindowManager: isSyncFinished true. ar: ActivityRecord{231907393 u0 io.github.jqssun.displayextend/.MainActivity t137}
+88217: 11-06 10:32:26.309  2905  4009 D PreStartingManager: Skip bitmap path, ColorDrawable color cached for io.github.jqssun.displayextend
+88218: 11-06 10:32:26.309  2905  4020 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+88219: 11-06 10:32:26.309  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+88220: 11-06 10:32:26.309  2905  4202 I SchedBoostThread: handleThreadSched, tids: [4009], duration: 0, procName: , type: 30, state: 1017802538, level: 9
+88221: 11-06 10:32:26.310  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 4009, level: 0
+----- match at line 88265 -----
+88259: 11-06 10:32:26.317  2905  4160 I SLM-SRV-SLAToast: foreground uid:10316, isColdStart:false, isLinkTurboEnable:false
+88260: 11-06 10:32:26.317  2905  4160 D NetworkSDKService: handleMultiAppsDualWifi isSet = false isEverOpened = false
+88261: 11-06 10:32:26.317 17114 17140 D MiuiDecorationDot: updateCaptionGeometry_TopCaption: taskId=137 isMultipleSplit=false captionHeight=74 captionOffsetY=0 dotY=37 dotSurfaceHeight=10.0 scale=1.0 mTaskBounds=Rect(0, 0 - 2880, 1800) outResult=RelayoutResult{mRoot=android.widget.FrameLayout{c15ea90 V.E.....
+88262: 11-06 10:32:26.318  2905  3657 D PreStartingManager: notifyStartingAdded success, preSurfaceControl: null  colorSurfaceControl: Surface(name=preSplashStarting#5345)/@0xc84331f
+88263: 11-06 10:32:26.318  7471 10416 D PowerKeeper.Audio: onForegroundInfoChanged mSubScreenUid=-1
+88264: 11-06 10:32:26.318  2905  4150 D ExternalInterface: setUidState, uid = 10249 allow = false
+88265: 11-06 10:32:26.318 27133 27133 I Extend  : input routing updated: Xiaomi Smart Pen Keyboard, 3f4f0a0c68c718fd76f19c014cd8417234053d2c
+88266: 11-06 10:32:26.318 27133 27133 I Extend  : job completed: MatcherMatchResult
+88267: 11-06 10:32:26.319 27133 27133 I Extend  : onInputDeviceAdded: BT4.0 Mouse
+88268: 11-06 10:32:26.319 27133 27133 I Extend  : starting job: MatcherMatchResult
+88269: 11-06 10:32:26.319 27133 27133 I Extend  : Shizuku permission already granted
+88270: 11-06 10:32:26.319  2905  3657 D MiuiMirrorInputMethodImpl: InsetsControlTarget invalid!:Window{da4b142 u0 com.miui.home/com.miui.home.launcher.Launcher}
+88271: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_accessibility_private::accessibility_controller: WINDOW_CONTENT_CHANGED focused_child_id: -1
+88272: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_ui_private::window::choreographer::core: post_vsync_callback tag: vsync_abi, callback_id: 25934, call_count: 1
+88273: 11-06 10:32:26.322  2905  3657 W InputChannel-JNI: Channel already disposed.
+88274: 11-06 10:32:26.323  2905  3735 D BrightnessMappingStrategy: getDefaultBrightness: lux=160.10175, brightness=0.12872893
+88275: 11-06 10:32:26.323  2905  3735 I SchedBoost: handleLowLatencySceneBoost active= true, methodName= updatePowerStateInternal
+----- match at line 88266 -----
+88260: 11-06 10:32:26.317  2905  4160 D NetworkSDKService: handleMultiAppsDualWifi isSet = false isEverOpened = false
+88261: 11-06 10:32:26.317 17114 17140 D MiuiDecorationDot: updateCaptionGeometry_TopCaption: taskId=137 isMultipleSplit=false captionHeight=74 captionOffsetY=0 dotY=37 dotSurfaceHeight=10.0 scale=1.0 mTaskBounds=Rect(0, 0 - 2880, 1800) outResult=RelayoutResult{mRoot=android.widget.FrameLayout{c15ea90 V.E.....
+88262: 11-06 10:32:26.318  2905  3657 D PreStartingManager: notifyStartingAdded success, preSurfaceControl: null  colorSurfaceControl: Surface(name=preSplashStarting#5345)/@0xc84331f
+88263: 11-06 10:32:26.318  7471 10416 D PowerKeeper.Audio: onForegroundInfoChanged mSubScreenUid=-1
+88264: 11-06 10:32:26.318  2905  4150 D ExternalInterface: setUidState, uid = 10249 allow = false
+88265: 11-06 10:32:26.318 27133 27133 I Extend  : input routing updated: Xiaomi Smart Pen Keyboard, 3f4f0a0c68c718fd76f19c014cd8417234053d2c
+88266: 11-06 10:32:26.318 27133 27133 I Extend  : job completed: MatcherMatchResult
+88267: 11-06 10:32:26.319 27133 27133 I Extend  : onInputDeviceAdded: BT4.0 Mouse
+88268: 11-06 10:32:26.319 27133 27133 I Extend  : starting job: MatcherMatchResult
+88269: 11-06 10:32:26.319 27133 27133 I Extend  : Shizuku permission already granted
+88270: 11-06 10:32:26.319  2905  3657 D MiuiMirrorInputMethodImpl: InsetsControlTarget invalid!:Window{da4b142 u0 com.miui.home/com.miui.home.launcher.Launcher}
+88271: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_accessibility_private::accessibility_controller: WINDOW_CONTENT_CHANGED focused_child_id: -1
+88272: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_ui_private::window::choreographer::core: post_vsync_callback tag: vsync_abi, callback_id: 25934, call_count: 1
+88273: 11-06 10:32:26.322  2905  3657 W InputChannel-JNI: Channel already disposed.
+88274: 11-06 10:32:26.323  2905  3735 D BrightnessMappingStrategy: getDefaultBrightness: lux=160.10175, brightness=0.12872893
+88275: 11-06 10:32:26.323  2905  3735 I SchedBoost: handleLowLatencySceneBoost active= true, methodName= updatePowerStateInternal
+88276: 11-06 10:32:26.323  2905  3735 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: true procName: system_server Pid: 2905
+----- match at line 88267 -----
+88261: 11-06 10:32:26.317 17114 17140 D MiuiDecorationDot: updateCaptionGeometry_TopCaption: taskId=137 isMultipleSplit=false captionHeight=74 captionOffsetY=0 dotY=37 dotSurfaceHeight=10.0 scale=1.0 mTaskBounds=Rect(0, 0 - 2880, 1800) outResult=RelayoutResult{mRoot=android.widget.FrameLayout{c15ea90 V.E.....
+88262: 11-06 10:32:26.318  2905  3657 D PreStartingManager: notifyStartingAdded success, preSurfaceControl: null  colorSurfaceControl: Surface(name=preSplashStarting#5345)/@0xc84331f
+88263: 11-06 10:32:26.318  7471 10416 D PowerKeeper.Audio: onForegroundInfoChanged mSubScreenUid=-1
+88264: 11-06 10:32:26.318  2905  4150 D ExternalInterface: setUidState, uid = 10249 allow = false
+88265: 11-06 10:32:26.318 27133 27133 I Extend  : input routing updated: Xiaomi Smart Pen Keyboard, 3f4f0a0c68c718fd76f19c014cd8417234053d2c
+88266: 11-06 10:32:26.318 27133 27133 I Extend  : job completed: MatcherMatchResult
+88267: 11-06 10:32:26.319 27133 27133 I Extend  : onInputDeviceAdded: BT4.0 Mouse
+88268: 11-06 10:32:26.319 27133 27133 I Extend  : starting job: MatcherMatchResult
+88269: 11-06 10:32:26.319 27133 27133 I Extend  : Shizuku permission already granted
+88270: 11-06 10:32:26.319  2905  3657 D MiuiMirrorInputMethodImpl: InsetsControlTarget invalid!:Window{da4b142 u0 com.miui.home/com.miui.home.launcher.Launcher}
+88271: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_accessibility_private::accessibility_controller: WINDOW_CONTENT_CHANGED focused_child_id: -1
+88272: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_ui_private::window::choreographer::core: post_vsync_callback tag: vsync_abi, callback_id: 25934, call_count: 1
+88273: 11-06 10:32:26.322  2905  3657 W InputChannel-JNI: Channel already disposed.
+88274: 11-06 10:32:26.323  2905  3735 D BrightnessMappingStrategy: getDefaultBrightness: lux=160.10175, brightness=0.12872893
+88275: 11-06 10:32:26.323  2905  3735 I SchedBoost: handleLowLatencySceneBoost active= true, methodName= updatePowerStateInternal
+88276: 11-06 10:32:26.323  2905  3735 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: true procName: system_server Pid: 2905
+88277: 11-06 10:32:26.323  2905  3735 I SchedBoostThread: handleThreadSched, tids: [3735], duration: 5000, procName: system_server, type: 30, state: -364070382, level: 6
+----- match at line 88268 -----
+88262: 11-06 10:32:26.318  2905  3657 D PreStartingManager: notifyStartingAdded success, preSurfaceControl: null  colorSurfaceControl: Surface(name=preSplashStarting#5345)/@0xc84331f
+88263: 11-06 10:32:26.318  7471 10416 D PowerKeeper.Audio: onForegroundInfoChanged mSubScreenUid=-1
+88264: 11-06 10:32:26.318  2905  4150 D ExternalInterface: setUidState, uid = 10249 allow = false
+88265: 11-06 10:32:26.318 27133 27133 I Extend  : input routing updated: Xiaomi Smart Pen Keyboard, 3f4f0a0c68c718fd76f19c014cd8417234053d2c
+88266: 11-06 10:32:26.318 27133 27133 I Extend  : job completed: MatcherMatchResult
+88267: 11-06 10:32:26.319 27133 27133 I Extend  : onInputDeviceAdded: BT4.0 Mouse
+88268: 11-06 10:32:26.319 27133 27133 I Extend  : starting job: MatcherMatchResult
+88269: 11-06 10:32:26.319 27133 27133 I Extend  : Shizuku permission already granted
+88270: 11-06 10:32:26.319  2905  3657 D MiuiMirrorInputMethodImpl: InsetsControlTarget invalid!:Window{da4b142 u0 com.miui.home/com.miui.home.launcher.Launcher}
+88271: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_accessibility_private::accessibility_controller: WINDOW_CONTENT_CHANGED focused_child_id: -1
+88272: 11-06 10:32:26.321  4950  4950 D hyos_spawner: hyper_os_ui_private::window::choreographer::core: post_vsync_callback tag: vsync_abi, callback_id: 25934, call_count: 1
+88273: 11-06 10:32:26.322  2905  3657 W InputChannel-JNI: Channel already disposed.
+88274: 11-06 10:32:26.323  2905  3735 D BrightnessMappingStrategy: getDefaultBrightness: lux=160.10175, brightness=0.12872893
+88275: 11-06 10:32:26.323  2905  3735 I SchedBoost: handleLowLatencySceneBoost active= true, methodName= updatePowerStateInternal
+88276: 11-06 10:32:26.323  2905  3735 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: true procName: system_server Pid: 2905
+88277: 11-06 10:32:26.323  2905  3735 I SchedBoostThread: handleThreadSched, tids: [3735], duration: 5000, procName: system_server, type: 30, state: -364070382, level: 6
+88278: 11-06 10:32:26.323  2905  3735 I QcomSchedBoost: setThreadSchedPolicy tid: 3735, level: 6
+...(more  Extend  suppressed)
+
+============================== TOKEN: SecurityException ==============================
+----- match at line 6658 -----
+6654: 11-06 10:04:51.826  2905  3958 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6655: 11-06 10:04:51.826  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6656: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6657: 11-06 10:04:51.827  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6658: 11-06 10:04:51.827  2905  3958 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui....
+6659: 11-06 10:04:51.829  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: com.netease.uuremote
+6660: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6661: 11-06 10:04:51.830  2905  3958 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity } from null (pid=12439, uid=0) w...
+6662: 11-06 10:04:51.831  2905  3958 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.netease.uuremote cmp=com.netease.uuremote/com.remote.app.ui.activity.LaunchActivity} with LAUNCH_MULTIPLE from uid 0 from pid 12439 callingPack...
+6663: 11-06 10:04:51.832  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6664: 11-06 10:04:51.832  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6665: 11-06 10:04:51.832  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3958, level: 0
+6666: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3958], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6667: 11-06 10:04:51.833  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3958, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6668: 11-06 10:04:51.839  2905  3680 D MiuiRefreshRatePolicy: reset
+6669: 11-06 10:04:51.839  2905  3680 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+6670: 11-06 10:04:51.846  2905  3680 D DisplayContentStubImpl: onNewImeFrame: isImeVisible = false, imeFrame = Rect(0, 0 - 0, 0)
+----- match at line 6752 -----
+6748: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: no uiagent display, return
+6749: 11-06 10:04:52.358  2905  3955 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6750: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6751: 11-06 10:04:52.359  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6752: 11-06 10:04:52.359  2905  3955 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6753: 11-06 10:04:52.360  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6754: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6755: 11-06 10:04:52.360  2905  3955 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6756: 11-06 10:04:52.361  2905  3955 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6757: 11-06 10:04:52.362  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6758: 11-06 10:04:52.362  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6759: 11-06 10:04:52.362  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3955, level: 0
+6760: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3955], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6761: 11-06 10:04:52.362  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3955, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6762: 11-06 10:04:52.365  2905  3680 D MiuiRefreshRatePolicy: reset
+6763: 11-06 10:04:52.365  2905  3680 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+6764: 11-06 10:04:52.368  2905  3680 D DisplayContentStubImpl: onNewImeFrame: isImeVisible = false, imeFrame = Rect(0, 0 - 0, 0)
+----- match at line 6850 -----
+6846: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: no uiagent display, return
+6847: 11-06 10:04:52.897  2905  3954 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6848: 11-06 10:04:52.898  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6849: 11-06 10:04:52.898  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6850: 11-06 10:04:52.898  2905  3954 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6851: 11-06 10:04:52.899  2905  4207 W AiPolicyService: [EventAvoidingPolicy][Scenario][Skip] reason=no_fakefg_tasks
+6852: 11-06 10:04:52.899  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6853: 11-06 10:04:52.899  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6854: 11-06 10:04:52.899  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6855: 11-06 10:04:52.901  2905  3954 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6856: 11-06 10:04:52.902  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6857: 11-06 10:04:52.902  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6858: 11-06 10:04:52.902  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3954, level: 0
+6859: 11-06 10:04:52.902  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6860: 11-06 10:04:52.902  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3954, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6861: 11-06 10:04:52.905  2905  3680 D MiuiRefreshRatePolicy: reset
+6862: 11-06 10:04:52.905  2905  3680 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+----- match at line 6932 -----
+6928: 11-06 10:04:53.081  2905  3954 I SecurityManagerService: no uiagent display, return
+6929: 11-06 10:04:53.081  2905  3954 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+6930: 11-06 10:04:53.081  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6931: 11-06 10:04:53.081  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6932: 11-06 10:04:53.081  2905  3954 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+6933: 11-06 10:04:53.083  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+6934: 11-06 10:04:53.083  2905  3954 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+6935: 11-06 10:04:53.083  2905  3954 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+6936: 11-06 10:04:53.083  2905  3954 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+6937: 11-06 10:04:53.084  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+6938: 11-06 10:04:53.084  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+6939: 11-06 10:04:53.084  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3954, level: 0
+6940: 11-06 10:04:53.084  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3954], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+6941: 11-06 10:04:53.084  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3954, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+6942: 11-06 10:04:53.087  2905  3680 D MiuiRefreshRatePolicy: reset
+6943: 11-06 10:04:53.087  2905  3680 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+6944: 11-06 10:04:53.088  2905  3680 D DisplayContentStubImpl: onNewImeFrame: isImeVisible = false, imeFrame = Rect(0, 0 - 0, 0)
+----- match at line 7014 -----
+7010: 11-06 10:04:53.251  2905  3656 I SecurityManagerService: no uiagent display, return
+7011: 11-06 10:04:53.251  2905  3656 I SecurityManagerService: isVirtualDisplayActive, should not intercept
+7012: 11-06 10:04:53.252  2905  3656 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+7013: 11-06 10:04:53.252  2905  3656 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+7014: 11-06 10:04:53.252  2905  3656 E ActivityStarterImpl: requestSplashScreen error: java.lang.SecurityException: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjoh...
+7015: 11-06 10:04:53.253  2905  4204 D PerfBoostPolicy: Early activity start boost for pkgName: io.github.vvb2060.magisk
+7016: 11-06 10:04:53.253  2905  3656 W ActivityTaskManager: Launch on display check: activity launch is not allowed on a display that cannot host tasks
+7017: 11-06 10:04:53.253  2905  3656 W ActivityTaskManager: Permission Denial: starting Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity } from null (pid=12439, uid=0...
+7018: 11-06 10:04:53.254  2905  3656 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=io.github.vvb2060.magisk cmp=io.github.vvb2060.magisk/com.topjohnwu.magisk.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 from pid 12439 calli...
+7019: 11-06 10:04:53.254  2905  4202 I SchedBoost: type: 30 scene: SCHED_BOOST_METHOD_SCENARIO active: false procName:  Pid: 0
+7020: 11-06 10:04:53.254  2905  4202 I SchedBoostThread: handleThreadSched, tids: [3656], duration: 0, procName: , type: 30, state: 1188583438, level: 6
+7021: 11-06 10:04:53.254  2905  4202 I QcomSchedBoost: setThreadSchedPolicy tid: 3656, level: 0
+7022: 11-06 10:04:53.254  2905  4202 I SchedBoostAffinity: handleThreadAffinity, tids: [3656], duration: 0, procName: , type: 30, state: 1188583438, affinity: [4, 5, 6, 7]
+7023: 11-06 10:04:53.254  2905  4202 I SchedBoostAffinity: setThreadAffinity tid: 3656, cores: [0, 1, 2, 3, 4, 5, 6, 7]
+7024: 11-06 10:04:53.259  2905  3680 D MiuiRefreshRatePolicy: reset
+7025: 11-06 10:04:53.259  2905  3680 E DisplayModeDirectorImpl: Invalid displayId: 2, only 0 and 1 are supported
+7026: 11-06 10:04:53.260  2905  3680 D DisplayContentStubImpl: onNewImeFrame: isImeVisible = false, imeFrame = Rect(0, 0 - 0, 0)
+----- match at line 52277 -----
+52273: 11-06 10:28:49.233  2905  3943 E JobScheduler.JobStatus: Unhandled constraint (134217728) in constraintToPendingJobReason
+52274: 11-06 10:28:49.254  2905  3943 W ActivityTaskManager: MANAGE_ACTIVITY_STACKS is deprecated, please use alternative permission: MANAGE_ACTIVITY_TASKS
+52275: 11-06 10:28:49.264  2905  3943 E AppOps  : Bad call made by uid 1001. Package "com.android.phone" does not belong to uid 10098.
+52276: 11-06 10:28:49.264  2905  3943 E AppOps  : Cannot getAppOpMode
+52277: 11-06 10:28:49.264  2905  3943 E AppOps  : java.lang.SecurityException: Specified package "com.android.phone" under uid 10098 but it is not
+52278: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:5424)
+52279: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:5221)
+52280: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:5210)
+52281: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.getAppOpMode(AppOpsService.java:3223)
+52282: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperationImpl(AppOpsService.java:3134)
+52283: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.-$$Nest$mcheckOperationImpl(AppOpsService.java:0)
+52284: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$p7Z0eGBUU1-Gt7vHG9S-93UhGlY(AppOpsService.java:0)
+52285: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda12.apply(D8$$SyntheticClass:0)
+52286: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.policy.AppOpsPolicy.checkOperation(AppOpsPolicy.java:237)
+52287: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.checkOperation(AppOpsService.java:8314)
+52288: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at Y.NilkivOruv.lhHlyCIkcpg.qmrJH.D.M.HookBridge.invokeExactOriginalMethod(Native Method)
+52289: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:82)
+----- match at line 52303 -----
+52299: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at android.os.Binder.execTransactInternal(Binder.java:1376)
+52300: 11-06 10:28:49.264  2905  3943 E AppOps  : 	at android.os.Binder.execTransact(Binder.java:1330)
+52301: 11-06 10:28:49.265  2905  3943 E AppOps  : Bad call made by uid 1001. Package "com.android.phone" does not belong to uid 10098.
+52302: 11-06 10:28:49.265  2905  3943 E AppOps  : Cannot noteOperation
+52303: 11-06 10:28:49.265  2905  3943 E AppOps  : java.lang.SecurityException: Specified package "com.android.phone" under uid 10098 but it is not
+52304: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:5424)
+52305: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:5221)
+52306: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.noteOperationUnchecked(AppOpsService.java:3532)
+52307: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.noteOperationImpl(AppOpsService.java:3518)
+52308: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService.-$$Nest$mnoteOperationImpl(AppOpsService.java:0)
+52309: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$eTKLGbByFLiOzK62QHhpSvtx4do(AppOpsService.java:0)
+52310: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda0.apply(D8$$SyntheticClass:0)
+52311: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:254)
+52312: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:8362)
+52313: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at Y.NilkivOruv.lhHlyCIkcpg.qmrJH.D.M.HookBridge.invokeExactOriginalMethod(Native Method)
+52314: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:82)
+52315: 11-06 10:28:49.265  2905  3943 E AppOps  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:149)
+----- match at line 52436 -----
+52432: 11-06 10:28:49.783 17114 17140 D MiuiInfinityModeSizeLevelConfig: updateUnsupportCvwLevelFullCloudData: data = 
+52433: 11-06 10:28:49.783 17114 17140 D MiuiInfinityModeSizeLevelConfig: updateUnsupportCvwLevelFullCloudData list = []
+52434: 11-06 10:28:49.784  2905  5365 E AppOps  : Bad call made by uid 1001. Package "com.android.phone" does not belong to uid 10098.
+52435: 11-06 10:28:49.784  2905  5365 E AppOps  : Cannot noteOperation
+52436: 11-06 10:28:49.784  2905  5365 E AppOps  : java.lang.SecurityException: Specified package "com.android.phone" under uid 10098 but it is not
+52437: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:5424)
+52438: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:5221)
+52439: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService.noteOperationUnchecked(AppOpsService.java:3532)
+52440: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService.noteOperationImpl(AppOpsService.java:3518)
+52441: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService.-$$Nest$mnoteOperationImpl(AppOpsService.java:0)
+52442: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$eTKLGbByFLiOzK62QHhpSvtx4do(AppOpsService.java:0)
+52443: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda0.apply(D8$$SyntheticClass:0)
+52444: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:254)
+52445: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:8362)
+52446: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at Y.NilkivOruv.lhHlyCIkcpg.qmrJH.D.M.HookBridge.invokeExactOriginalMethod(Native Method)
+52447: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:82)
+52448: 11-06 10:28:49.784  2905  5365 E AppOps  : 	at m.proceed(r8-map-id-b09da37091a30b4e365cb858fc3c671ddd6e96b7a2ae47a220dbbaab88f0dfe5:149)
+----- match at line 119663 -----
+119659: 11-06 10:33:29.953  1671  2158 E I u4proc: Render0.Watchdog Not attached to WebView yet, delayed start
+119660: 11-06 10:33:29.955  1671  2158 E I u4proc: BindService doBindService, intent: Intent { cmp=com.quark.browser/com.uc.sandboxExport.SandboxedPrivilegedProcessService0 (has extras) }, extras: Bundle[{dex.vferropt.enable=true, odex.path=/data/user/0/com.quark.browser/app_u4sdk/dlibs/_1510165690, source....
+119661: 11-06 10:33:29.955  1671  2158 E W u4proc: BindService doBindService - bindServiceByReflection
+119662: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: Writing exception to parcel
+119663: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: java.lang.SecurityException: com.quark.browser was not granted  this permission: android.permission.WRITE_SETTINGS.
+119664: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at android.provider.Settings.isCallingPackageAllowedToPerformAppOpsProtectedOperation(Settings.java:23486)
+119665: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at android.provider.Settings.checkAndNoteWriteSettingsOperation(Settings.java:23374)
+119666: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2202)
+119667: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:2155)
+119668: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:560)
+119669: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at android.content.ContentProvider.call(ContentProvider.java:2773)
+119670: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at android.content.ContentProvider$Transport.call(ContentProvider.java:648)
+119671: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:312)
+119672: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at android.os.Binder.execTransactInternal(Binder.java:1371)
+119673: 11-06 10:33:29.959  2905  5300 E DatabaseUtils: 	at android.os.Binder.execTransact(Binder.java:1330)
+119674: 11-06 10:33:29.959  2905  3656 W libc    : Access denied finding property "persist.vendor.duraspeed.support"
+119675: 11-06 10:33:29.960  2905  3656 D MiuiEmbeddingWindow: MiuiEmbeddingWindowService: updateApplicationInfo for com.quark.browser, blacklistedAppRunningOnPhone updated: clear
+----- match at line 128455 -----
+128451: 11-06 10:33:36.622  2582  3338 I MiResource: got NFE for resource ID #0x0(0) , isResourceCached = true
+128452: 11-06 10:33:36.623  2905  4195 I SmartPower: com.xiaomi.aicr:cognitionService/10138(9492): background->idle(3002ms) R(broadcast start Intent { act=android.net.wifi.SCAN_RESULTS flg=0x4000010 xflg=0x4 (has extras) }) adj=200
+128453: 11-06 10:33:36.624  3152  3208 E wujm    : setLogDir--- /storage/emulated/0/Android/data/com.quark.browser/files/QuarkPush   com.quark.browser:push
+128454: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: Writing exception to parcel
+128455: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: java.lang.SecurityException: com.quark.browser was not granted  this permission: android.permission.WRITE_SETTINGS.
+128456: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at android.provider.Settings.isCallingPackageAllowedToPerformAppOpsProtectedOperation(Settings.java:23486)
+128457: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at android.provider.Settings.checkAndNoteWriteSettingsOperation(Settings.java:23374)
+128458: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2202)
+128459: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:2155)
+128460: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:560)
+128461: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at android.content.ContentProvider.call(ContentProvider.java:2773)
+128462: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at android.content.ContentProvider$Transport.call(ContentProvider.java:648)
+128463: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:312)
+128464: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at android.os.Binder.execTransactInternal(Binder.java:1371)
+128465: 11-06 10:33:36.625  2905  3938 E DatabaseUtils: 	at android.os.Binder.execTransact(Binder.java:1330)
+128466: 11-06 10:33:36.628  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+128467: 11-06 10:33:36.632  1870  1870 D MI-SF   : [] privacy mode changed: -1 -> 0
+----- match at line 129347 -----
+129343: 11-06 10:33:39.732  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+129344: 11-06 10:33:39.736  1870  1870 D MI-SF   : [] privacy mode changed: -1 -> 0
+129345: 11-06 10:33:39.736  1870  1870 W MI-SF   : MiSurfaceFlingerImpl::setPrivacyMode AidlIntf is null
+129346: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: Writing exception to parcel
+129347: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: java.lang.SecurityException: com.quark.browser was not granted  this permission: android.permission.WRITE_SETTINGS.
+129348: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at android.provider.Settings.isCallingPackageAllowedToPerformAppOpsProtectedOperation(Settings.java:23486)
+129349: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at android.provider.Settings.checkAndNoteWriteSettingsOperation(Settings.java:23374)
+129350: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2202)
+129351: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:2155)
+129352: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:560)
+129353: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at android.content.ContentProvider.call(ContentProvider.java:2773)
+129354: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at android.content.ContentProvider$Transport.call(ContentProvider.java:648)
+129355: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:312)
+129356: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at android.os.Binder.execTransactInternal(Binder.java:1371)
+129357: 11-06 10:33:39.748  2905  5343 E DatabaseUtils: 	at android.os.Binder.execTransact(Binder.java:1330)
+129358: 11-06 10:33:39.748  1870  1870 D MI-SF   : SetActiveDisplayId is 4630947200012256898
+129359: 11-06 10:33:39.753  1870  1870 D MI-SF   : [] privacy mode changed: -1 -> 0
+
+============================== APP PID 27133 E/W lines ==============================
+5953: 11-06 10:04:47.998 27133 27133 E ActivityThread: Failed to find provider info for io.github.jqssun.displaymirror.touchscreen
+5955: 11-06 10:04:48.089 27133 27133 E ActivityThread: Failed to find provider info for io.github.jqssun.displaymirror.touchscreen
+5997: 11-06 10:04:48.761 27133 27133 E ActivityThread: Failed to find provider info for io.github.jqssun.displaymirror.touchscreen
+6383: 11-06 10:04:50.369 27133 27133 W MessageMonitor: PerfMonitor: Slow Operation: Activity io.github.jqssun.displayextend/.LauncherActivity onResume took 302ms
+88205: 11-06 10:32:26.308 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c500 is not a Binder object
+88206: 11-06 10:32:26.308 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+88212: 11-06 10:32:26.308 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c330 is not a Binder object
+88213: 11-06 10:32:26.308 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+88229: 11-06 10:32:26.314 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c330 is not a Binder object
+88230: 11-06 10:32:26.314 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+88490: 11-06 10:32:26.363 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c500 is not a Binder object
+88491: 11-06 10:32:26.363 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+88494: 11-06 10:32:26.364 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c330 is not a Binder object
+88495: 11-06 10:32:26.364 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+88825: 11-06 10:32:26.391 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c330 is not a Binder object
+88826: 11-06 10:32:26.391 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+89020: 11-06 10:32:26.427 27133 27133 W JavaBinder: ibinderForJavaObject: 0x7fc237c290 is not a Binder object
+89021: 11-06 10:32:26.427 27133 27133 E Parcel  : Native binder in markForBinder is null for non-null jobject
+89072: 11-06 10:32:26.439 27133 27133 E ActivityThread: Failed to find provider info for io.github.jqssun.displaymirror.touchscreen
+89087: 11-06 10:32:26.438 27133 27133 W n.displayextend: type=1400 audit(0.0:126882): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=514 scontext=u:r:untrusted_app_34:s0:c60,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=io.githu...
+89088: 11-06 10:32:26.445 27133 27133 W libc    : Access denied finding property "vendor.display.enable_optimal_refresh_rate"
+89090: 11-06 10:32:26.445 27133 27133 W libc    : Access denied finding property "vendor.display.enable_optimal_refresh_rate"
+89093: 11-06 10:32:26.446 27133   739 E BLASTBufferQueue: Failed to setTidQosLevel for allocateBuffers, tid 739
+90783: 11-06 10:32:28.339 27133 27161 W RenderInspector: DequeueBuffer time out on io.github.jqssun.displayextend/io.github.jqssun.displayextend.MainActivity, count=4, avg=13 ms, max=17 ms.
+91965: 11-06 10:32:30.574 27133 27161 W RenderInspector: DequeueBuffer time out on io.github.jqssun.displayextend/io.github.jqssun.displayextend.MainActivity, count=1, avg=18 ms, max=18 ms.
+92018: 11-06 10:32:30.706 27133 27161 W RenderInspector: DequeueBuffer time out on io.github.jqssun.displayextend/io.github.jqssun.displayextend.MainActivity, count=1, avg=16 ms, max=16 ms.
+96265: 11-06 10:32:45.889 27133 27158 W MIUIScout App: Enter APP_SCOUT_WARNING State
+96266: 11-06 10:32:45.889 27133 27158 W MIUIScout App:  (Current message: duration=2502ms seq=2560 late=19ms h=android.view.ViewRootImpl$ViewRootHandler c=android.view.View$PerformClick)
+96270: 11-06 10:32:45.897 27133  1039 W MIUIScout App: Event:APP_SCOUT_WARNING Thread:main backtrace:
+96271: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.os.BinderProxy.transactNative(Native Method)
+96272: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.os.BinderProxy.transact(BinderProxy.java:769)
+96273: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at io.github.jqssun.displayextend.shizuku.IUserService$Stub$Proxy.fetchLogs(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:31)
+96274: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at io.github.jqssun.displayextend.job.FetchLogAndShare.start(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:98)
+96275: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at io.github.jqssun.displayextend.State.startNewJob(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:57)
+96276: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at io.github.jqssun.displayextend.LogsFragment$1.onMenuItemSelected(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:44)
+96277: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.activity.ComponentActivity.onMenuItemSelected(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:34)
+96278: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.appcompat.app.AppCompatActivity.onMenuItemSelected$androidx$fragment$app$FragmentActivity(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:1)
+96279: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.appcompat.app.AppCompatActivity.onMenuItemSelected(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:1)
+96280: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.appcompat.app.AppCompatDelegateImpl$AppCompatWindowCallback.onMenuItemSelected(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:3)
+96281: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.fragment.app.FragmentController.onMenuItemSelected(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:55)
+96282: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:5)
+96283: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.appcompat.view.menu.MenuBuilder.performItemAction(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:29)
+96284: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.appcompat.widget.ActionMenuView.invokeItem(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:5)
+96285: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at androidx.appcompat.view.menu.ActionMenuItemView.onClick(r8-map-id-6bbb93ff3284b5c8c37f71081294411f8d9ddf1691eb6388096fd114ad5c691a:7)
+96286: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.view.View.performClick(View.java:8521)
+96287: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.view.View.performClickInternal(View.java:8492)
+96288: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.view.View.-$$Nest$mperformClickInternal(View.java:0)
+96289: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.view.View$PerformClick.run(View.java:34529)
+96290: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.os.Handler.handleCallback(Handler.java:1129)
+96291: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.os.Handler.dispatchMessageImpl(Handler.java:139)
+96292: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.os.Handler.dispatchMessage(Handler.java:129)
+96293: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.os.Looper.loopOnce(Looper.java:315)
+96294: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.os.Looper.loop(Looper.java:419)
+96295: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at android.app.ActivityThread.main(ActivityThread.java:10847)
+96296: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at java.lang.reflect.Method.invoke(Native Method)
+96297: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+96298: 11-06 10:32:45.897 27133  1039 W MIUIScout App:     at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1150)
+96355: 11-06 10:32:46.083 27133 27136 E libunwindstack: system timeout 3
+96356: 11-06 10:32:46.083 27133 27133 E libunwindstack: system timeout 3
+96361: 11-06 10:32:46.100 27133 27136 E libunwindstack: system timeout 3
+96362: 11-06 10:32:46.102 27133 27136 E libunwindstack: system timeout 3
+96363: 11-06 10:32:46.102 27133 27137 E libunwindstack: system timeout 3
+96365: 11-06 10:32:46.108 27133 27136 E libunwindstack: system timeout 3
+96366: 11-06 10:32:46.109 27133 27136 E libunwindstack: system timeout 3
+96367: 11-06 10:32:46.109 27133 27139 E libunwindstack: system timeout 3
+96371: 11-06 10:32:46.120 27133 27133 W libbinder.BpBinder: PerfMonitor binderTransact: time=2729ms interface=io.github.jqssun.displayextend.shizuku.IUserService code=3
+96384: 11-06 10:32:46.128 27133 27136 E libunwindstack: system timeout 3
+96387: 11-06 10:32:46.130 27133 27136 E libunwindstack: system timeout 3
+96394: 11-06 10:32:46.131 27133 27138 E libunwindstack: system timeout 3
+96420: 11-06 10:32:46.138 27133 27136 E libunwindstack: system timeout 3
+96422: 11-06 10:32:46.140 27133 27136 E libunwindstack: system timeout 3
+96423: 11-06 10:32:46.141 27133 27143 E libunwindstack: system timeout 3
+96426: 11-06 10:32:46.143 27133 27136 E libunwindstack: system timeout 3
+96427: 11-06 10:32:46.143 27133 27136 E libunwindstack: system timeout 3
+96428: 11-06 10:32:46.143 27133 27144 E libunwindstack: system timeout 3
+96429: 11-06 10:32:46.143 27133 27136 E libunwindstack: system timeout 3
+96430: 11-06 10:32:46.144 27133 27136 E libunwindstack: system timeout 3
+96431: 11-06 10:32:46.144 27133 27146 E libunwindstack: system timeout 3
+96432: 11-06 10:32:46.145 27133 27136 E libunwindstack: system timeout 3
+96433: 11-06 10:32:46.146 27133 27136 E libunwindstack: system timeout 3
+96434: 11-06 10:32:46.146 27133 27149 E libunwindstack: system timeout 3
+96435: 11-06 10:32:46.147 27133 27136 E libunwindstack: system timeout 3
+96436: 11-06 10:32:46.148 27133 27136 E libunwindstack: system timeout 3
+96437: 11-06 10:32:46.148 27133 27155 E libunwindstack: system timeout 3
+96438: 11-06 10:32:46.148 27133 27136 E libunwindstack: system timeout 3
+96439: 11-06 10:32:46.149 27133 27136 E libunwindstack: system timeout 3
+96440: 11-06 10:32:46.149 27133 27154 E libunwindstack: system timeout 3
+96441: 11-06 10:32:46.150 27133 27136 E libunwindstack: system timeout 3
+96442: 11-06 10:32:46.150 27133 27136 E libunwindstack: system timeout 3
+96443: 11-06 10:32:46.150 27133 27136 E libunwindstack: system timeout 3
+96444: 11-06 10:32:46.151 27133 27157 E libunwindstack: system timeout 3
+96445: 11-06 10:32:46.151 27133 27136 E libunwindstack: system timeout 3
+96446: 11-06 10:32:46.152 27133 27161 E libunwindstack: system timeout 3
+96454: 11-06 10:32:46.158 27133 27136 E libunwindstack: system timeout 3
+96456: 11-06 10:32:46.159 27133 27136 E libunwindstack: system timeout 3
+96458: 11-06 10:32:46.159 27133 27158 E libunwindstack: system timeout 3
+96460: 11-06 10:32:46.159 27133 27136 E libunwindstack: system timeout 3
+96464: 11-06 10:32:46.159 27133 27136 E libunwindstack: system timeout 3
+96465: 11-06 10:32:46.160 27133 27136 E libunwindstack: system timeout 3
+96466: 11-06 10:32:46.160 27133 27165 E libunwindstack: system timeout 3
+96467: 11-06 10:32:46.160 27133 27136 E libunwindstack: system timeout 3
+96468: 11-06 10:32:46.160 27133 27166 E libunwindstack: system timeout 3
+96469: 11-06 10:32:46.161 27133 27136 E libunwindstack: system timeout 3
+96470: 11-06 10:32:46.161 27133 27136 E libunwindstack: system timeout 3
+96471: 11-06 10:32:46.161 27133 27171 E libunwindstack: system timeout 3
+96473: 11-06 10:32:46.162 27133 27136 E libunwindstack: system timeout 3
+96477: 11-06 10:32:46.163 27133 27136 E libunwindstack: system timeout 3
+96479: 11-06 10:32:46.163 27133 27190 E libunwindstack: system timeout 3
+96495: 11-06 10:32:46.172 27133 27136 E libunwindstack: system timeout 3
+96497: 11-06 10:32:46.173 27133 27136 E libunwindstack: system timeout 3
+96500: 11-06 10:32:46.173 27133 27191 E libunwindstack: system timeout 3
+96527: 11-06 10:32:46.177 27133 27136 E libunwindstack: system timeout 3
+96537: 11-06 10:32:46.178 27133 27136 E libunwindstack: system timeout 3
+96546: 11-06 10:32:46.180 27133 27206 E libunwindstack: system timeout 3
+96547: 11-06 10:32:46.180 27133 27136 E libunwindstack: system timeout 3
+96606: 11-06 10:32:46.198 27133 27136 E libunwindstack: system timeout 3
+96612: 11-06 10:32:46.199 27133 29437 E libunwindstack: system timeout 3
+96613: 11-06 10:32:46.200 27133 27136 E libunwindstack: system timeout 3
+96615: 11-06 10:32:46.201 27133 27136 E libunwindstack: system timeout 3
+96616: 11-06 10:32:46.202 27133   719 E libunwindstack: system timeout 3
+...(app pid E/W capped)
+
+============================== displayextend + err ==============================
+88071: 11-06 10:32:26.294 16219 25515 I GameEventTag: notify failed, pkg=io.github.jqssun.displayextend event=3 not game
+88593: 11-06 10:32:26.377  4950  5117 I flutter : [Error]recents_flutter InspectHeroController [HERO_DIAG] appWindow=HyperHeroTag{tag: io.github.jqssun.displayextend/io.github.jqssun.displayextend.MainActivity, type: HyperHeroTagType.appWindow sourceType: HyperHeroTagType.none userId: 0 taskId: 137 iconId:...
+89087: 11-06 10:32:26.438 27133 27133 W n.displayextend: type=1400 audit(0.0:126882): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=514 scontext=u:r:untrusted_app_34:s0:c60,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=io.githu...
+102899: 11-06 10:32:56.703 16219 26250 I GameEventTag: notify failed, pkg=io.github.jqssun.displayextend event=5 not game
+108164: 11-06 10:32:59.377 16219 26442 I GameEventTag: notify failed, pkg=io.github.jqssun.displayextend event=3 not game
+108168: 11-06 10:32:59.374 27133 27133 W n.displayextend: type=1400 audit(0.0:126904): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=514 scontext=u:r:untrusted_app_34:s0:c60,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=io.githu...
+108215: 11-06 10:32:59.382 27133 27133 W n.displayextend: type=1400 audit(0.0:126905): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=514 scontext=u:r:untrusted_app_34:s0:c60,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=io.githu...
+108962: 11-06 10:32:59.559  4950  5117 I flutter : [Error]recents_flutter InspectHeroController [HERO_DIAG] appWindow=HyperHeroTag{tag: io.github.jqssun.displayextend/io.github.jqssun.displayextend.MainActivity, type: HyperHeroTagType.appWindow sourceType: HyperHeroTagType.none userId: 0 taskId: 137 iconId:...
+120053: 11-06 10:33:30.187 16219 26096 I GameEventTag: notify failed, pkg=io.github.jqssun.displayextend event=5 not game
+135846: 11-06 10:33:48.746 27133 27133 W n.displayextend: type=1400 audit(0.0:127043): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=514 scontext=u:r:untrusted_app_34:s0:c60,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=io.githu...
+135862: 11-06 10:33:48.750 27133 27133 W n.displayextend: type=1400 audit(0.0:127044): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=514 scontext=u:r:untrusted_app_34:s0:c60,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=io.githu...
+135885: 11-06 10:33:48.760 16219 26162 I GameEventTag: notify failed, pkg=io.github.jqssun.displayextend event=3 not game
+136518: 11-06 10:33:48.894  4950  5117 I flutter : [Error]recents_flutter InspectHeroController [HERO_DIAG] appWindow=HyperHeroTag{tag: io.github.jqssun.displayextend/io.github.jqssun.displayextend.MainActivity, type: HyperHeroTagType.appWindow sourceType: HyperHeroTagType.none userId: 0 taskId: 137 iconId:...

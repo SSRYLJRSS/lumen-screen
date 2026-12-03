@@ -1,0 +1,35 @@
+# ---- Android / Gradle build outputs ----
+lumen/.gradle/
+lumen/build/
+lumen/*/build/
+lumen/.kotlin/
+lumen/local.properties
+*.iml
+.idea/
+
+# ---- Reference upstream build artifacts ----
+reference/**/build/
+**/.gradle/
+**/.kotlin/
+**/local.properties
+
+# ---- Signing (never commit) ----
+.keystore/
+*.jks
+*.keystore
+
+# ---- Heavy binaries (kept locally, not in git) ----
+_archive/apk/*.apk
+_archive/apk/*.aab
+_archive/zips/*.zip
+builds/*.apk
+*.apk
+*.aab
+*.idsig
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+*.log
+
+# NOTE: 源码与文档全部入库；APK/压缩包等大文件仅本地保留。

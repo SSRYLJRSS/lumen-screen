@@ -1,0 +1,5 @@
+- 向外投屏：支持 AirPlay 2（新版）或 AirPlay 1（旧版），可投到 Apple 设备或第三方 AirPlay 接收器
+- 向外串流：支持 Moonlight 串流与远程控制，内置 Sunshine 服务器
+- DisplayLink USB 输出：通过 USB 2.0 或 USB 3.0 主机模式
+- 每个显示接收端都会注册为虚拟屏幕，其他应用可在其上启动界面
+- 触控屏中转：把远程指针和键盘输入转发到被投屏的屏幕

@@ -1,0 +1,418 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        fa03197 dev.lumen.screen/.MainActivity filter 81b4f84
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        9f3436d dev.lumen.screen/androidx.profileinstaller.ProfileInstallReceiver filter 1bfdff0
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        9f3436d dev.lumen.screen/androidx.profileinstaller.ProfileInstallReceiver filter e6d1ba2
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        9f3436d dev.lumen.screen/androidx.profileinstaller.ProfileInstallReceiver filter 42c5033
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        9f3436d dev.lumen.screen/androidx.profileinstaller.ProfileInstallReceiver filter 88da969
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [dev.lumen.screen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (a0edc0c):
+    sourcePackage=dev.lumen.screen
+    uid=10316 gids=[] type=0 prot=signature
+    perm=PermissionInfo{ca78955 dev.lumen.screen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  dev.lumen.screen/rikka.shizuku.ShizukuProvider:
+    Provider{beb8f6a dev.lumen.screen/rikka.shizuku.ShizukuProvider}
+  dev.lumen.screen/androidx.startup.InitializationProvider:
+    Provider{efa8c5b dev.lumen.screen/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [dev.lumen.screen.shizuku]:
+    Provider{beb8f6a dev.lumen.screen/rikka.shizuku.ShizukuProvider}
+      applicationInfo=ApplicationInfo{d3acf8 dev.lumen.screen}
+  [dev.lumen.screen.androidx-startup]:
+    Provider{efa8c5b dev.lumen.screen/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{8a465d1 dev.lumen.screen}
+
+Key Set Manager:
+  [dev.lumen.screen]
+      Signing KeySets: 66
+
+Packages:
+  Package [dev.lumen.screen] (cd23886):
+    appId=10316
+    pccId=-1
+    pkg=Package{5ab3836 dev.lumen.screen}
+    codePath=/data/app/~~vIe5fzvXTp3hlD9YwB2Qmw==/dev.lumen.screen-JklLK7RS8uDLSh1IEnAmZw==
+    resourcePath=/data/app/~~vIe5fzvXTp3hlD9YwB2Qmw==/dev.lumen.screen-JklLK7RS8uDLSh1IEnAmZw==
+    legacyNativeLibraryDir=/data/app/~~vIe5fzvXTp3hlD9YwB2Qmw==/dev.lumen.screen-JklLK7RS8uDLSh1IEnAmZw==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=19 minSdk=29 targetSdk=37
+    minExtensionVersions=[]
+    versionName=0.19.0-m1
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    isMiuiPreinstall=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesIntents=[Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-11-08 09:27:50
+    lastUpdateTime=2026-11-08 09:27:50
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{4cb9337 version:2, signatures:[4c0dffac], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      dev.lumen.screen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.POST_NOTIFICATIONS
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.FOREGROUND_SERVICE
+      dev.lumen.screen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION
+      moe.shizuku.manager.permission.API_V23
+    install permissions:
+      android.permission.FOREGROUND_SERVICE: granted=true
+      dev.lumen.screen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION: granted=true
+    User 0: ceDataInode=251797 deDataInode=345343 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/dev.lumen.screen
+      firstInstallTime=2026-11-06 16:33:55
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/GestureLineOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-14xU.frro
+        /data/resource-cache/com.android.systemui-accent-FLft.frro
+        /data/resource-cache/com.android.systemui-dynamic-h7GN.frro
+      legacy overlay paths:
+        /product/overlay/GestureLineOverlay.apk
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        moe.shizuku.manager.permission.API_V23: granted=true
+PackageUsageManager Dump:
+  Priority Dexopt Packages:
+    [com.android.shell]
+  Verify Dexopt Packages:
+    [com.byyoung.setting, dev.lumen.screen, bin.mt.plus.canary, com.onyx.galaxy.note, com.coolapk.market, com.android.photopicker, io.github.a13e300.fusefixer, com.miui.aod, com.modify.installer, com.xiaomi.aiservice]
+  Abort Dexopt Map:
+    [empty]
+  Use Top Packages:
+    [com.xiaoji.egggame, dev.lumen.screen, com.netease.uuremote, tv.danmaku.bilibilihd, com.limelight.qiin, com.miui.home, io.github.ccch1mneyyy.dsh_app, com.tencent.mm, com.ss.android.ugc.aweme, com.onyx.galaxy.note, com.android.settings, com.example.appui, com.xiaomi.market, com.microsoft.emmx, com.cloudplayplus.cloudplayplus, com.android.intentresolver, moe.shizuku.privileged.api, com.larus.nova, com.coolapk.market, cn.wps.moffice_eng, com.tencent.weread, com.android.fileexplorer, com.miui.securitycenter, com.byyoung.setting, com.omarea.vtools, com.tencent.qqmusicpad, com.ednovas.clash, bin.mt.plus.canary, com.android.permissioncontroller, com.miui.voiceassist, com.miui.misound, io.github.vvb2060.magisk, com.android.quicksearchbox, com.android.photopicker, com.xiaomi.scanner, com.android.systemui, com.android.vpndialogs, org.frknkrc44.hma_oss, com.android.thememanager, com.miui.mishare.connectivity, com.miui.packageinstaller, icu.nullptr.applistdetector, com.quark.browser, com.android.adservices.api, com.android.providers.telephony, com.njh.biubiu, com.miui.powerkeeper, com.android.providers.calendar, org.telegram.messenger, com.milink.service, com.xiaomi.account, com.sohu.inputmethod.sogou, io.github.a13e300.ksuwebui, com.xiaomi.mi_connect_service, top.hookvip.pro, com.android.externalstorage, com.android.htmlviewer, com.miui.securityadd, com.miui.gallery, com.android.providers.downloads, vendor.qti.hardware.cacert.server, com.topmiaohan.sulist, com.miui.systemAdSolution, com.xiaomi.aiasst.vision, com.android.soundrecorder, com.xiaomi.trustservice, com.xayah.databackup.foss, com.miui.guardprovider, com.android.networkstack, com.miui.notification, com.miui.micloudsync, com.xiaomi.barrage, com.xiaomi.ab, com.xiaomi.mibrain.speech, android, com.android.contacts, com.miui.hybrid, com.miui.securitycore, cn.wps.moffice_eng.xiaomi.lite, org.telegram.messenger.web, com.android.mtp, com.android.ons, com.xiaomi.touchservice, com.miui.phrase, com.miui.player, com.miui.miservice, com.droiddeck.launcher, github.tornaco.android.thanos, com.android.calendar, com.miui.aod, com.miui.rom, com.qualcomm.qcrilmsgtunnel, com.android.providers.settings, com.miui.personalassistant, org.ifaa.aidl.manager, com.hyper.gallery.plugin, com.xiaomi.phone, com.miui.cloudbackup, com.xiaomi.aiservice, vendor.qti.data.ntnsatapp]
+  App Launch Information:
+    AppLaunchData[size=76, allApps=[com.miui.home:-1:552, com.miui.securitycenter:8:101, com.netease.uuremote:8:79, com.xiaoji.egggame:8:75, com.android.settings:8:53, com.byyoung.setting:4:52, com.microsoft.emmx:8:46, com.limelight.qiin:8:44, com.android.permissioncontroller:8:38, io.github.ccch1mneyyy.dsh_app:8:29, com.quark.browser:8:28, io.github.jqssun.displayextend:8:25, com.example.appui:8:23, dev.lumen.screen:4:21, io.github.vvb2060.magisk:8:18, com.droiddeck.launcher:8:17, moe.shizuku.privileged.api:8:16, com.android.intentresolver:8:15, com.android.systemui:8:14, com.ss.android.ugc.aweme:8:13, bin.mt.plus.canary:4:12, com.tencent.mm:8:11, com.ednovas.clash:8:11, com.xiaomi.market:8:11, com.onyx.galaxy.note:4:11, com.omarea.vtools:8:11, com.android.fileexplorer:8:10, com.tencent.qqmusicpad:8:9, tv.danmaku.bilibilihd:8:9, com.miui.securitycore:8:8, com.coolapk.market:4:5, com.follow.clash:8:5, github.tornaco.android.thanos:8:5, com.miui.misound:8:5, cn.wps.moffice_eng:8:5, com.larus.nova:8:5, com.miui.packageinstaller:8:4, com.miui.voiceassist:8:4, com.android.vpndialogs:8:4, com.xiaomi.account:8:4, com.xayah.databackup.foss:8:3, com.topmiaohan.sulist:8:3, io.github.a13e300.ksuwebui:8:3, com.android.quicksearchbox:8:3, com.android.thememanager:8:3, com.njh.biubiu:8:2, org.frknkrc44.hma_oss:8:2, com.miui.huanji:8:2, com.miui.mishare.connectivity:8:2, miui.systemui.plugin:9:2, io.github.a13e300.fusefixer:4:2, com.xiaomi.misettings:8:2, com.xiaomi.gamecenter:8:2, com.miui.weather2:-1:2, com.android.photopicker:4:2, com.milink.service:8:1, com.tencent.weread:8:1, com.sohu.inputmethod.sogou:8:1, com.miui.passwords:8:1, com.modify.installer:4:1, top.hookvip.pro:8:1, com.miui.gallery:-1:1, com.miui.cloudservice:8:1, com.miui.notification:8:1, com.miui.voicetrigger:8:1, com.miui.aod:4:1, com.android.credentialmanager:8:1, com.google.android.gms:8:1, com.sohu.inputmethod.sogou.xiaomi:8:1, icu.nullptr.applistdetector:8:1, com.android.provision:8:1, com.miui.audiomonitor:8:1, com.xiaomi.aiservice:4:1, com.google.android.documentsui:8:1, com.miui.personalassistant:8:1, com.android.htmlviewer:8:1]]
+  bg-dexopt-ex compile info:
+    2026-11-23 09:51:50 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:50 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:50 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:49 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:49 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:49 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:49 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:49 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:49 pkg=bin.mt.plus.canary status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:49 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:49 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:49 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:49 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:49 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:49 pkg=com.onyx.galaxy.note status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-23 09:51:48 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:48 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-22 09:56:52 sinceLastCompile=23h54m56s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-23 09:51:48 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=73 currentBattery=73 usedBattery=0 powered=true temp=22.749 lastCompile=2026-11-22 09:56:52 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:52 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=-1 powered=true temp=23.676 lastCompile=2026-11-22 09:56:52 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:52 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=-1 powered=true temp=23.676 lastCompile=2026-11-22 09:56:51 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:51 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=-1 powered=true temp=23.676 lastCompile=2026-11-22 09:56:43 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:43 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=-1 powered=true temp=23.676 lastCompile=2026-11-22 09:56:43 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:43 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=-1 powered=true temp=23.676 lastCompile=2026-11-22 09:56:42 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:42 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=-1 powered=true temp=23.676 lastCompile=2026-11-22 09:56:42 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:42 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=-1 powered=true temp=23.676 lastCompile=2026-11-21 21:52:07 sinceLastCompile=12h4m35s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-22 09:56:42 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=89 currentBattery=90 usedBattery=0 powered=true temp=23.676 lastCompile=2026-11-21 21:52:07 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:07 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 21:52:06 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 21:52:06 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 21:52:06 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 21:52:06 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 21:52:06 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 21:52:06 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 21:52:06 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 10:21:18 sinceLastCompile=11h30m48s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 21:52:06 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=21.78 lastCompile=2026-11-21 10:21:18 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:18 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-21 10:21:18 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:18 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-21 10:21:17 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:17 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-21 10:21:17 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:17 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-21 10:21:17 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:17 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-21 10:21:17 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:17 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-21 10:21:17 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:17 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-21 10:21:17 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:17 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-20 08:24:29 sinceLastCompile=1d1h56m47s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-21 10:21:17 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.306 lastCompile=2026-11-20 08:24:29 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:29 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=-1 powered=true temp=20.854 lastCompile=2026-11-20 08:24:29 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:29 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=-1 powered=true temp=20.854 lastCompile=2026-11-20 08:24:29 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:29 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=-1 powered=true temp=20.854 lastCompile=2026-11-20 08:24:29 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:29 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=-1 powered=true temp=20.854 lastCompile=2026-11-20 08:24:29 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:29 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=-1 powered=true temp=20.854 lastCompile=2026-11-20 08:24:28 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:28 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=-1 powered=true temp=20.854 lastCompile=2026-11-20 08:24:28 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:28 pkg=com.android.systemui status=Compile result=20 screenOn=false startBattery=70 currentBattery=71 usedBattery=0 powered=true temp=20.854 lastCompile=2026-11-20 08:24:13 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:13 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.5 lastCompile=2026-11-20 08:24:13 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:13 pkg=com.tencent.qqmusicpad status=Compile result=20 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.5 lastCompile=2026-11-20 08:24:01 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:01 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.396 lastCompile=2026-11-19 13:51:22 sinceLastCompile=18h32m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-20 08:24:01 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=70 currentBattery=70 usedBattery=0 powered=true temp=20.396 lastCompile=2026-11-19 13:51:22 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:22 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 13:51:22 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:22 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 13:51:22 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:22 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 13:51:22 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:22 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 13:51:22 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:22 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 13:51:22 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:22 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 13:51:22 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:22 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 13:51:21 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:21 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 09:29:39 sinceLastCompile=4h21m42s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 13:51:21 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=18.15 lastCompile=2026-11-19 09:29:39 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:39 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-19 09:29:39 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:39 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-19 09:29:39 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:39 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-19 09:29:39 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:39 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-19 09:29:39 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:39 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-19 09:29:39 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:39 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-19 09:29:38 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:38 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-19 09:29:38 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:38 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-16 09:29:41 sinceLastCompile=2d23h59m57s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-19 09:29:38 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=24.657 lastCompile=2026-11-16 09:29:41 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:41 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-16 09:29:41 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:41 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-16 09:29:41 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:41 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-16 09:29:41 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:41 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-16 09:29:41 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:41 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-16 09:29:40 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:40 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-16 09:29:40 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:40 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-16 09:29:40 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:40 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-15 09:58:25 sinceLastCompile=23h31m14s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-16 09:29:40 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=72 currentBattery=72 usedBattery=0 powered=true temp=25.862 lastCompile=2026-11-15 09:58:25 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:25 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=70 currentBattery=73 usedBattery=-3 powered=true temp=27.356 lastCompile=2026-11-15 09:58:25 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:25 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=70 currentBattery=73 usedBattery=-3 powered=true temp=27.356 lastCompile=2026-11-15 09:58:25 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:25 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=70 currentBattery=73 usedBattery=-3 powered=true temp=27.356 lastCompile=2026-11-15 09:58:25 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:25 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=70 currentBattery=73 usedBattery=-3 powered=true temp=27.356 lastCompile=2026-11-15 09:58:25 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:22 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=70 currentBattery=73 usedBattery=-3 powered=true temp=27.356 lastCompile=2026-11-15 09:58:21 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:21 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=70 currentBattery=73 usedBattery=-3 powered=true temp=27.356 lastCompile=2026-11-15 09:58:21 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:21 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=70 currentBattery=73 usedBattery=-3 powered=true temp=27.356 lastCompile=2026-11-15 09:58:20 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:58:19 pkg=com.android.systemui status=Compile result=20 screenOn=false startBattery=70 currentBattery=73 usedBattery=-1 powered=true temp=27.356 lastCompile=2026-11-15 09:56:59 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:56:59 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=-1 powered=true temp=26.913 lastCompile=2026-11-12 09:16:26 sinceLastCompile=3d40m33s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-15 09:56:59 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=70 currentBattery=71 usedBattery=0 powered=true temp=26.913 lastCompile=2026-11-12 09:16:26 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:26 pkg=com.xiaomi.aiservice status=Compile result=10 screenOn=false startBattery=88 currentBattery=92 usedBattery=-4 powered=true temp=21.793 lastCompile=2026-11-12 09:16:25 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:25 pkg=com.android.vpndialogs status=Compile result=10 screenOn=false startBattery=88 currentBattery=92 usedBattery=-4 powered=true temp=21.793 lastCompile=2026-11-12 09:16:25 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:25 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=88 currentBattery=92 usedBattery=-4 powered=true temp=21.793 lastCompile=2026-11-12 09:16:25 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:25 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=88 currentBattery=92 usedBattery=-4 powered=true temp=21.793 lastCompile=2026-11-12 09:16:25 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:25 pkg=io.github.a13e300.fusefixer status=Compile result=10 screenOn=false startBattery=88 currentBattery=92 usedBattery=-4 powered=true temp=21.793 lastCompile=2026-11-12 09:16:25 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:25 pkg=com.android.systemui status=Compile result=20 screenOn=false startBattery=88 currentBattery=92 usedBattery=-2 powered=true temp=21.793 lastCompile=2026-11-12 09:16:10 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:10 pkg=com.byyoung.setting status=Compile result=10 screenOn=false startBattery=88 currentBattery=90 usedBattery=-2 powered=true temp=21.42 lastCompile=2026-11-12 09:16:10 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:10 pkg=com.coolapk.market status=Compile result=10 screenOn=false startBattery=88 currentBattery=90 usedBattery=-2 powered=true temp=21.42 lastCompile=2026-11-12 09:16:10 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:10 pkg=dev.lumen.screen status=Compile result=10 screenOn=false startBattery=88 currentBattery=90 usedBattery=-2 powered=true temp=21.42 lastCompile=2026-11-06 23:55:09 sinceLastCompile=5d9h21m deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:10 pkg=com.android.shell status=Compile result=10 screenOn=false startBattery=88 currentBattery=90 usedBattery=-2 powered=true temp=21.42 lastCompile=2026-11-06 23:55:09 sinceLastCompile=13m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-12 09:16:10 pkg=com.njh.biubiu status=Compile result=20 screenOn=false startBattery=88 currentBattery=90 usedBattery=0 powered=true temp=21.42 lastCompile=2026-11-06 23:55:09 sinceLastCompile=13m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-09 12:54:27 pkg=com.android.shell status=NotCompile result=30 screenOn=false startBattery=70 currentBattery=74 usedBattery=-1 powered=false temp=26.117 lastCompile=2026-11-06 23:55:09 sinceLastCompile=13m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-09 12:54:27 pkg=com.njh.biubiu status=Compile result=40 screenOn=false startBattery=70 currentBattery=74 usedBattery=-1 powered=false temp=26.117 lastCompile=2026-11-06 23:55:09 sinceLastCompile=13m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-09 12:52:44 pkg=dev.lumen.screen status=Compile result=20 screenOn=false startBattery=70 currentBattery=71 usedBattery=0 powered=true temp=26.121 lastCompile=2026-11-06 23:55:09 sinceLastCompile=13m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-06 23:55:09 pkg=com.modify.installer status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=25.098 lastCompile=2026-11-06 23:55:09 sinceLastCompile=13m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+    2026-11-06 23:55:09 pkg=com.miui.aod status=Compile result=10 screenOn=false startBattery=100 currentBattery=100 usedBattery=0 powered=true temp=25.098 lastCompile=2026-11-06 23:55:09 sinceLastCompile=13m38s deviceWorkingState { audio=false downloading=false dexopting=false}
+==== Boot Dexopt Results ====
+  Total packages: 0
+  [no results recorded]
+  Summary: 0 total, 0 performed, 0 skipped, 0 failed, 0 cancelled
+==== ArtDexoptJobManager Monitor Records (7/7) ====
+  [1] reason=bg-dexopt, start=2026-11-16 09:59:42.224, end=2026-11-16 10:02:17.071, duration=154s, exit=JOB_COMPLETED, battery=100%, temp=25.008℃, charging=true, screen=off
+  [2] reason=bg-dexopt, start=2026-11-19 09:58:12.179, end=2026-11-19 10:01:19.733, duration=187s, exit=JOB_COMPLETED, battery=100%, temp=23.652℃, charging=true, screen=off
+  [3] reason=bg-dexopt, start=2026-11-19 10:09:24.435, end=2026-11-19 10:10:07.728, duration=43s, exit=JOB_COMPLETED, battery=100%, temp=23.097℃, charging=true, screen=off
+  [4] reason=bg-dexopt, start=2026-11-20 08:48:00.631, end=2026-11-20 08:51:20.007, duration=199s, exit=JOB_COMPLETED, battery=100%, temp=20.23℃, charging=true, screen=off
+  [5] reason=bg-dexopt, start=2026-11-21 10:50:17.100, end=2026-11-21 10:55:19.690, duration=302s, exit=JOB_COMPLETED, battery=89%, temp=20.958℃, charging=true, screen=off
+  [6] reason=bg-dexopt, start=2026-11-21 11:30:03.626, end=2026-11-21 11:31:03.018, duration=59s, exit=JOB_COMPLETED, battery=96%, temp=17.944℃, charging=true, screen=off
+  [7] reason=bg-dexopt, start=2026-11-23 10:20:48.982, end=2026-11-23 10:27:17.239, duration=388s, exit=JOB_COMPLETED, battery=100%, temp=22.077℃, charging=true, screen=off
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    [com.miui.uireporter,com.miui.misightservice,com.xiaomi.otrpbroker,com.android.inputdevices,com.android.dynsystem,com.miui.powerkeeper,com.android.server.telecom,com.xiaomi.aiasst.vision,com.miui.notification,com.miui.thirdappassistant,com.android.keychain,com.miui.audiomonitor,com.xiaomi.mtb,com.android.providers.settings,com.miui.wmsvc,com.android.provision,com.bsp.catchlog,com.miui.cit,com.xiaomi.aon,miui.systemui.plugin,com.miui.securitycore,com.android.settings,com.android.systemui,com.xiaomi.trustservice,com.android.localtransport,com.android.location.fused,com.miui.touchassistant,com.miui.securitycenter,com.miui.qr,com.miui.contentcatcher,com.xiaomi.mi_connect_service,android,com.android.DeviceAsWebcam,com.miui.face,com.qualcomm.qti.services.systemhelper,com.xiaomi.touchservice,com.miui.bugreport,com.qualcomm.qti.xrvd.service,com.miui.aod,com.xiaomi.digitalkey,com.xiaomi.devauth,com.xiaomi.joyose,com.xiaomi.misettings,com.xiaomi.mirror,com.xiaomi.barrage,com.wapi.wapicertmanage]:
+      dev.lumen.screen
+    [com.android.bluetooth,com.xiaomi.bluetooth]:
+      dev.lumen.screen
+    [com.miui.huanji,com.miui.backup]:
+      dev.lumen.screen
+    com.xiaomi.finddevice:
+      dev.lumen.screen
+    com.xiaomi.aicr:
+      dev.lumen.screen
+    [app id 10140 not installed]:
+      dev.lumen.screen
+    com.miui.packageinstaller:
+      dev.lumen.screen
+    com.xiaomi.gamecenter.sdk.service:
+      dev.lumen.screen
+    com.xiaomi.minigame:
+      dev.lumen.screen
+    com.android.settings.intelligence:
+      dev.lumen.screen
+    com.miui.voiceassist:
+      dev.lumen.screen
+    [app id 10158 not installed]:
+      dev.lumen.screen
+    com.miui.hybrid:
+      dev.lumen.screen
+    com.xiaomi.mis:
+      dev.lumen.screen
+    com.miui.securityadd:
+      dev.lumen.screen
+    com.xiaomi.market:
+      dev.lumen.screen
+    com.xiaomi.account:
+      dev.lumen.screen
+    com.miui.greenguard:
+      dev.lumen.screen
+    com.miui.systemAdSolution:
+      dev.lumen.screen
+    [app id 10183 not installed]:
+      dev.lumen.screen
+    com.xiaomi.payment:
+      dev.lumen.screen
+    com.miui.core:
+      dev.lumen.screen
+    com.xiaomi.xmsf:
+      dev.lumen.screen
+    com.android.email:
+      dev.lumen.screen
+    com.mipay.wallet:
+      dev.lumen.screen
+    com.netease.uuremote:
+      dev.lumen.screen
+    com.miui.player:
+      dev.lumen.screen
+    com.xiaomi.gamecenter:
+      dev.lumen.screen
+    com.miui.video:
+      dev.lumen.screen
+    com.android.providers.downloads.ui:
+      dev.lumen.screen
+    com.coolapk.market:
+      dev.lumen.screen
+    com.iflytek.inputmethod.miui:
+      dev.lumen.screen
+    com.android.calendar:
+      dev.lumen.screen
+    com.android.soundrecorder:
+      dev.lumen.screen
+    com.tencent.mm:
+      dev.lumen.screen
+    icu.nullptr.applistdetector:
+      dev.lumen.screen
+    dev.lumen.screen:
+      com.google.android.documentsui
+      com.android.contacts
+      com.miui.voiceassist
+      [app id 10158 not installed]
+      com.android.virtualization.terminal
+      com.android.email
+      com.mipay.wallet
+      com.netease.uuremote
+      com.miui.player
+      com.miui.miservice
+      com.xiaomi.gamecenter
+      com.android.deskclock
+      com.miui.calculator
+      com.xiaomi.scanner
+      com.miui.weather2
+      com.miui.video
+      com.miui.voiceassistProxy
+      com.ss.android.ugc.aweme
+      com.android.providers.downloads.ui
+      com.omarea.vtools
+      com.coolapk.market
+      github.tornaco.android.thanos
+      com.android.calendar
+      com.miui.gallery
+      com.android.soundrecorder
+      cn.wps.moffice_eng
+      io.github.vvb2060.magisk
+      bin.mt.plus.canary
+      com.xayah.databackup.foss
+      com.onyx.galaxy.note
+      com.tencent.mm
+      com.tencent.mobileqq
+      com.tencent.qqmusicpad
+      moe.shizuku.privileged.api
+      org.telegram.messenger
+      org.telegram.messenger.web
+      com.microsoft.emmx
+      org.frknkrc44.hma_oss
+      icu.nullptr.applistdetector
+      io.github.a13e300.fusefixer
+      dev.lumen.demo
+      com.baidu.netdisk
+      com.topmiaohan.sulist
+      com.byyoung.setting
+      com.quark.browser
+      io.github.a13e300.ksuwebui
+      com.sohu.inputmethod.sogou
+      com.xiaoji.egggame
+      me.neko.fckvip
+      io.github.jqssun.displayextend
+      tv.danmaku.bilibilihd
+      com.follow.clash
+      com.ednovas.clash
+      com.droiddeck.launcher
+      top.hookvip.pro
+      com.njh.biubiu
+      com.limelight.qiin
+      com.example.appui
+      com.larus.nova
+      io.github.ccch1mneyyy.dsh_app
+      com.tencent.weread
+    com.baidu.netdisk:
+      dev.lumen.screen
+    com.topmiaohan.sulist:
+      dev.lumen.screen
+    com.quark.browser:
+      dev.lumen.screen
+    com.sohu.inputmethod.sogou:
+      dev.lumen.screen
+    com.xiaoji.egggame:
+      dev.lumen.screen
+    io.github.jqssun.displayextend:
+      dev.lumen.screen
+    com.njh.biubiu:
+      dev.lumen.screen
+  queryable via interaction:
+    User 0:
+      [com.miui.uireporter,com.miui.misightservice,com.xiaomi.otrpbroker,com.android.inputdevices,com.android.dynsystem,com.miui.powerkeeper,com.android.server.telecom,com.xiaomi.aiasst.vision,com.miui.notification,com.miui.thirdappassistant,com.android.keychain,com.miui.audiomonitor,com.xiaomi.mtb,com.android.providers.settings,com.miui.wmsvc,com.android.provision,com.bsp.catchlog,com.miui.cit,com.xiaomi.aon,miui.systemui.plugin,com.miui.securitycore,com.android.settings,com.android.systemui,com.xiaomi.trustservice,com.android.localtransport,com.android.location.fused,com.miui.touchassistant,com.miui.securitycenter,com.miui.qr,com.miui.contentcatcher,com.xiaomi.mi_connect_service,android,com.android.DeviceAsWebcam,com.miui.face,com.qualcomm.qti.services.systemhelper,com.xiaomi.touchservice,com.miui.bugreport,com.qualcomm.qti.xrvd.service,com.miui.aod,com.xiaomi.digitalkey,com.xiaomi.devauth,com.xiaomi.joyose,com.xiaomi.misettings,com.xiaomi.mirror,com.xiaomi.barrage,com.wapi.wapicertmanage]:
+        dev.lumen.screen
+      com.google.android.gms:
+        dev.lumen.screen
+      com.sohu.inputmethod.sogou:
+        dev.lumen.screen
+  queryable via uses-library:
+
+Dexopt state:
+  [dev.lumen.screen]
+    path: /data/app/~~vIe5fzvXTp3hlD9YwB2Qmw==/dev.lumen.screen-JklLK7RS8uDLSh1IEnAmZw==/base.apk
+      arm64: [status=verify] [reason=bg-dexopt-ex] [primary-abi]
+        [location is /data/app/~~vIe5fzvXTp3hlD9YwB2Qmw==/dev.lumen.screen-JklLK7RS8uDLSh1IEnAmZw==/oat/arm64/base.odex]
+    base APK odex file size: base.odex: 144Kb base.vdex: 323Kb 

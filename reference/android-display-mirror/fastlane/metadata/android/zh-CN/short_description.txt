@@ -1,0 +1,1 @@
+支持 AirPlay、Moonlight 与 DisplayLink 的投屏管理器。

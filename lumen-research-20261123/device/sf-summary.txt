@@ -1,0 +1,11 @@
+=== SurfaceFlinger build config ===
+Build configuration: [sf PRESENT_TIME_OFFSET=0 FORCE_HWC_FOR_RBG_TO_YUV=1 MAX_VIRT_DISPLAY_DIM=4096 RUNNING_WITHOUT_SYNC_FRAMEWORK=0 NUM_FRAMEBUFFER_SURFACE_BUFFERS=3]
+
+Display identification data:
+Display 4630947200012256898 (HWC display 0): port=130 pnpId=QCM screenPartStatus=UNSUPPORTED displayName=""
+
+Wide-Color information:
+Device supports wide color: 1
+DisplayColorSetting: Unknown 257
+=== HWC displays ===
+Display 4630947200012256898 (HWC display 0): port=130 pnpId=QCM screenPartStatus=UNSUPPORTED displayName=""

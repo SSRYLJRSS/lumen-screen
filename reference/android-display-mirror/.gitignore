@@ -1,0 +1,14 @@
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/app/build
+/hidden-api-stub/bin
+
+/app/libs/airplaylib.aar
+/app/libs/airplaylib-sources.jar

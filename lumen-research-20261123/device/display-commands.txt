@@ -1,0 +1,14 @@
+### cmd display help
+cmd: Failure calling service display: Failed transaction (2147483646)
+
+### wm size
+cmd: Failure calling service window: Failed transaction (2147483646)
+
+### wm density
+cmd: Failure calling service window: Failed transaction (2147483646)
+
+### service list display
+97	color_display: [android.hardware.display.IColorDisplayManager]
+121	display: [android.hardware.display.IDisplayManager]
+122	displayfeature: [miui.hardware.display.IDisplayFeatureManager]
+347	vendor.qti.hardware.display.config.IDisplayConfig/default: [vendor.qti.hardware.display.config.IDisplayConfig]

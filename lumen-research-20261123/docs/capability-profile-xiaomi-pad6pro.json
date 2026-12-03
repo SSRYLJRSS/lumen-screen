@@ -1,0 +1,109 @@
+{
+  "schema": "lumen.capabilities/v1",
+  "generatedAt": "2026-11-23T16:00:00+08:00",
+  "note": "Sample profile from Xiaomi Pad 6 Pro / HyperOS 4.0.5.27 / Android 17. Generic app must probe at runtime; do not hardcode these values for other devices.",
+  "device": {
+    "model": "23046RP50C",
+    "device": "liuqin",
+    "platform": "taro",
+    "soc": "SM8475",
+    "manufacturer": "Xiaomi",
+    "androidRelease": "17",
+    "sdk": 37,
+    "hyperos": "OS4.0.5.27.XMYCNXM",
+    "hyperosCode": 4,
+    "displayDensity": 360,
+    "memoryClassMb": 11795
+  },
+  "surfaceFlinger": {
+    "maxVirtualDisplayDimension": 4096,
+    "source": "ro.surface_flinger.max_virtual_display_dimension + dumpsys SurfaceFlinger --help MAX_VIRT_DISPLAY_DIM"
+  },
+  "displays": [
+    {
+      "id": 0,
+      "name": "内置屏幕",
+      "type": "INTERNAL",
+      "realWidth": 1800,
+      "realHeight": 2880,
+      "defaultModeId": 2,
+      "activeModeId": 4,
+      "modes": [
+        {"id": 1, "width": 1800, "height": 2880, "fps": 120.00001},
+        {"id": 2, "width": 1800, "height": 2880, "fps": 144.00002},
+        {"id": 3, "width": 1800, "height": 2880, "fps": 90.0},
+        {"id": 4, "width": 1800, "height": 2880, "fps": 60.000004},
+        {"id": 5, "width": 1800, "height": 2880, "fps": 50.0},
+        {"id": 6, "width": 1800, "height": 2880, "fps": 48.000004},
+        {"id": 7, "width": 1800, "height": 2880, "fps": 30.000002}
+      ],
+      "hdrTypes": [1, 2, 3, 4],
+      "canHostTasks": true
+    },
+    {
+      "id": 2,
+      "name": "Mi Monitor",
+      "type": "EXTERNAL",
+      "note": "Historical connection; current disconnected. 30 modes total.",
+      "nativeMode": {"width": 2560, "height": 1440, "fps": 60},
+      "modesHighlight": [
+        {"width": 3840, "height": 2160, "fps": 30},
+        {"width": 3840, "height": 2160, "fps": 25},
+        {"width": 3840, "height": 2160, "fps": 24},
+        {"width": 2560, "height": 1440, "fps": 60},
+        {"width": 1920, "height": 1080, "fps": 120},
+        {"width": 1920, "height": 1080, "fps": 100},
+        {"width": 1920, "height": 1080, "fps": 60}
+      ],
+      "canHostTasks": true
+    }
+  ],
+  "encoders": [
+    {
+      "mime": "video/avc",
+      "name": "c2.qti.avc.encoder",
+      "hardware": true,
+      "maxWidth": 4096,
+      "maxHeight": 2176,
+      "performancePoints": ["4K30", "3840x2160@60", "1080p240", "720p480"],
+      "measuredFps": {"3840x2160": "17-38", "1920x1080": "67-148", "1280x720": "134-295"}
+    },
+    {
+      "mime": "video/hevc",
+      "name": "c2.qti.hevc.encoder",
+      "hardware": true,
+      "maxWidth": 4096,
+      "maxHeight": 2176,
+      "performancePoints": ["4K30", "3840x2160@60", "1080p240", "720p480"],
+      "measuredFps": {"3840x2160": "17-38", "1920x1080": "64-141", "1280x720": "133-293"}
+    },
+    {
+      "mime": "video/av1",
+      "name": "c2.android.av1.encoder",
+      "hardware": false,
+      "maxWidth": 1280,
+      "maxHeight": 720,
+      "measuredFps": {"1280x720": "20-35"}
+    }
+  ],
+  "recommendedPresets": [
+    {"name": "4K 质量", "virtual": "3840x2160", "encode": "3840x2160@30", "status": "test required; measured encoder 17-38fps"},
+    {"name": "2K 均衡", "virtual": "2560x1440", "encode": "2560x1440@60", "status": "recommended default"},
+    {"name": "1080p 高刷", "virtual": "1920x1080", "encode": "1920x1080@120", "status": "encoder supports 1080p up to 148fps"}
+  ],
+  "virtualDisplay": {
+    "trustedProjectionNullVerified": true,
+    "historicalDisplayId": 14,
+    "historicalSize": "2560x1440",
+    "historicalOwner": "com.android.shell",
+    "historicalCanHostTasks": true,
+    "max4KTested": false,
+    "testNote": "4K（3840x2160）创建尚未在本机 smoke test；按 SF max 4096 与编码器 4096x2176 判定为候选，需实际创建验证。"
+  },
+  "network": {
+    "wifiP2p": true,
+    "wifiDisplayHalRunning": true,
+    "mediaRouterWifiDisplayProvider": false,
+    "interfaces": {"wlan0": "10.152.189.39/24", "virp2p": "192.168.49.3/24"}
+  }
+}

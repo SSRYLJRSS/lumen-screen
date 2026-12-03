@@ -1,0 +1,137 @@
+MEDIA ROUTER SERVICE (dumpsys media_router)
+
+Global state
+  mCurrentUserId=0
+
+User 0
+  Client android (pid 2924)
+    mTrusted=true
+    mRouteTypes=0x0
+    mActiveScan=false
+    mSelectedRouteId=default_audio_route
+  Client com.android.systemui (pid 5082)
+    mTrusted=true
+    mRouteTypes=0x0
+    mActiveScan=false
+    mSelectedRouteId=default_audio_route
+  Client com.milink.service (pid 26683)
+    mTrusted=true
+    mRouteTypes=0x0
+    mActiveScan=false
+    mSelectedRouteId=default_audio_route
+  Client com.google.android.gms (pid 31940)
+    mTrusted=false
+    mRouteTypes=0x0
+    mActiveScan=false
+    mSelectedRouteId=default_audio_route
+  State
+  mRouterState=MediaRouterClientState{ routes=[] }
+  Handler
+    mRunning=true
+    mDiscoveryMode=0
+    mSelectedRouteRecord=null
+    mConnectionPhase=-1
+    mConnectionTimeoutReason=0
+    mConnectionTimeoutStartTime=<n/a>
+  Watcher
+    mUserId=0
+    mRunning=true
+    mProviders.size()=1
+  Provider com.google.android.gms/.cast.media.CastRemoteDisplayProviderService_Persistent
+    Proxy
+      mUserId=0
+      mRunning=true
+      mBound=false
+      mActiveConnection=null
+      mConnectionReady=false
+      mDiscoveryMode=0
+      mSelectedDisplayId=null
+      mDisplayState=null
+    <no routes>
+
+MediaRouter2ServiceImpl
+  mNextRouterOrManagerId=11
+  mCurrentActiveUserId=0
+  UserRecords:
+    UserRecord
+      user id=0
+      Router Records:
+      <no router records>
+      Manager Records:
+        ManagerRecord
+          mOwnerPackageName=com.android.systemui
+          mTargetPackageName=com.android.systemui
+          mManagerId=1
+          mOwnerUid=1000
+          mOwnerPid=5082
+          mScanningState=NOT_SCANNING
+        ManagerRecord
+          mOwnerPackageName=com.android.systemui
+          mTargetPackageName=null
+          mManagerId=2
+          mOwnerUid=1000
+          mOwnerPid=5082
+          mScanningState=NOT_SCANNING
+        ManagerRecord
+          mOwnerPackageName=com.android.systemui
+          mTargetPackageName=com.tencent.qqmusicpad
+          mManagerId=3
+          mOwnerUid=1000
+          mOwnerPid=5082
+          mScanningState=NOT_SCANNING
+        ManagerRecord
+          mOwnerPackageName=com.milink.service
+          mTargetPackageName=null
+          mManagerId=4
+          mOwnerUid=10180
+          mOwnerPid=26683
+          mScanningState=NOT_SCANNING
+        ManagerRecord
+          mOwnerPackageName=com.android.systemui
+          mTargetPackageName=tv.danmaku.bilibilihd
+          mManagerId=5
+          mOwnerUid=1000
+          mOwnerPid=5082
+          mScanningState=NOT_SCANNING
+        ManagerRecord
+          mOwnerPackageName=com.google.android.gms
+          mTargetPackageName=com.google.android.gms
+          mManagerId=10
+          mOwnerUid=10249
+          mOwnerPid=31940
+          mScanningState=NOT_SCANNING
+      Composite discovery preference:
+        RouteDiscoveryPreference
+          mShouldPerformActiveScan=false
+          mPreferredFeatures=[]
+          mPackageOrder=[]
+          mAllowedPackages=[]
+          mExtras=null
+      Packages actively scanning: 
+      UserHandler
+        mRunning=true
+      SystemMediaRoute2Provider - package: com.android.server.media, selected route ids: [ROUTE_ID_BUILTIN_SPEAKER;address=]
+        com.android.server.media/.SystemMediaRoute2Provider:ROUTE_ID_BUILTIN_SPEAKER;address= | 平板电脑
+        Active routing sessions:
+          RoutingSessionInfo
+            mOriginalId=SYSTEM_SESSION
+            mName=null
+            mOwnerPackageName=null
+            mClientPackageName=
+            mProviderId=com.android.server.media/.SystemMediaRoute2Provider
+            mSelectedRoutes=[com.android.server.media/.SystemMediaRoute2Provider:ROUTE_ID_BUILTIN_SPEAKER;address=]
+            mSelectableRoutes=[]
+            mDeselectableRoutes=[]
+            mTransferableRoutes=[]
+            volume(current=0, max=0, handling=FIXED(0))
+            mControlHints=null
+            mIsSystemSession=true
+            mTransferReason=0
+            mtransferInitiatorUserHandle=null
+            mtransferInitiatorPackageName=null
+            mReleaseType=RELEASE_UNSUPPORTED
+      MediaRoute2ProviderWatcher
+        ProviderServiceProxy - package: com.google.android.gms, bound: false, connection (active:false, ready:false), system media=false, pending (session creations: 0, transfers: 0)
+          <provider info not received, yet>
+          Active routing sessions:
+            <no active routing sessions>

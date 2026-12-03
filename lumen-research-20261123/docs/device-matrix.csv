@@ -1,0 +1,7 @@
+device_class,example_or_target,android_api,min_sdk,panel_resolution,panel_max_refresh,sf_max_virt_dim,encoder_max,recommended_virtual_preset,recommended_encode_preset,4k_status,verification_notes
+2K Android tablet (this device),Xiaomi Pad 6 Pro 23046RP50C,37 (Android 17 / HyperOS 4.0),29,1800x2880,144,4096,c2.qti.avc/hevc 4096x2176,4K30 / 2K60 / 1080p120,2K60; 4K30,4K30 realistic (measured 17-38fps); 4K60 not guaranteed,Need smoke test 3840x2160; external Mi Monitor 2560x1440@60 native and 4K30 max
+1080p Android phone,generic HyperOS/Android phone,33-37,29,1080x2400,120,probe at runtime,probe at runtime,4K30 if SF supports else 2K60,1080p120 / 2K60,Probe-dependent,Small screen; test touch mapping and thermal; do not hardcode
+4K Android tablet/TV,generic 4K sink,33-37,29,3840x2160,60/120,probe at runtime,probe at runtime,4K60 only if display mode+encoder performance point,4K60 / 2K120,Only if EDID mode and encoder supports,External mode list must include 3840x2160@60; 4K120 rare
+Android 13 device,generic,33,29,probe,probe,probe,probe,2K60,1080p60/120,Legacy path,No VirtualDisplayConfig; use legacy createVirtualDisplay + TRUSTED flags; test canHostTasks
+Android 10-12 device,generic,29-32,29,probe,probe,probe,probe,1080p60,1080p60,Not supported for app hosting,No TRUSTED/OWN_DISPLAY_GROUP; mirror/demo only; UI must state
+Root-only device,generic,33-37,29,probe,probe,probe,probe,per probe,per probe,per probe,Use /debug_ramdisk/su or Magisk; setuid(2000) for IDisplayManager; don't call as uid0

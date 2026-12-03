@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Lumen contributors
+// Licensed under GPL-3.0-or-later; see LICENSE.
+
+package dev.lumen.screen
+
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import dev.lumen.screen.theme.LumenTheme
+import dev.lumen.screen.ui.HomeScreen
+import rikka.shizuku.Shizuku
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // Allow calling @hide framework APIs (e.g. Display.getUniqueId) used for F3 input routing.
+        try {
+            org.lsposed.hiddenapibypass.HiddenApiBypass.addHiddenApiExemptions("L")
+        } catch (t: Throwable) {
+            // ignore
+        }
+
+        try {
+            Shizuku.addRequestPermissionResultListener { _, grantResult ->
+                val ok = grantResult == PackageManager.PERMISSION_GRANTED
+                Toast.makeText(
+                    this@MainActivity,
+                    if (ok) "Shizuku 已授权" else "Shizuku 授权被拒",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        } catch (t: Throwable) {
+            // Shizuku not installed / unavailable
+        }
+
+        setContent {
+            LumenTheme {
+                HomeScreen(this)
+            }
+        }
+    }
+}

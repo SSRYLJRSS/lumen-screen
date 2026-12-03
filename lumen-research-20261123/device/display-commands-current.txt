@@ -1,0 +1,12 @@
+### get-displays
+cmd: Failure calling service display: Failed transaction (2147483646)
+### get-supported-modes 0
+cmd: Failure calling service display: Failed transaction (2147483646)
+### get-active-mode 0
+cmd: Failure calling service display: Failed transaction (2147483646)
+### get-active-display-mode-at-start 0
+cmd: Failure calling service display: Failed transaction (2147483646)
+### get-user-preferred-display-mode 0
+cmd: Failure calling service display: Failed transaction (2147483646)
+### get-match-content-frame-rate-pref
+cmd: Failure calling service display: Failed transaction (2147483646)

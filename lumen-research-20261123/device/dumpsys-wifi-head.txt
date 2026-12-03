@@ -1,0 +1,100 @@
+Verbose logging is off
+mVerboseLoggingLevel 0
+Stay-awake conditions: 0
+mInIdleMode false
+mScanPending false
+SupportedFeatures: [WIFI_FEATURE_INFRA, WIFI_FEATURE_PASSPOINT, WIFI_FEATURE_P2P, WIFI_FEATURE_MOBILE_HOTSPOT, WIFI_FEATURE_AWARE, WIFI_FEATURE_PNO, WIFI_FEATURE_TDLS, WIFI_FEATURE_TDLS_OFFCHANNEL, WIFI_FEATURE_AP_STA, WIFI_FEATURE_LINK_LAYER_STATS, WIFI_FEATURE_RSSI_MONITOR, WIFI_FEATURE_CONFIG_NDO, WIFI_FEATURE_CONTROL_ROAMING, WIFI_FEATURE_TX_POWER_LIMIT, WIFI_FEATURE_WPA3_SAE, WIFI_FEATURE_WPA3_SUITE_B, WIFI_FEATURE_OWE, WIFI_FEATURE_LOW_LATENCY, WIFI_FEATURE_DPP, WIFI_FEATURE_CONNECTED_RAND_MAC, WIFI_FEATURE_AP_RAND_MAC, WIFI_FEATURE_MBO, WIFI_FEATURE_OCE, WIFI_FEATURE_WAPI, WIFI_FEATURE_FILS_SHA256, WIFI_FEATURE_FILS_SHA384, WIFI_FEATURE_SAE_PK, WIFI_FEATURE_DPP_ENROLLEE_RESPONDER, WIFI_FEATURE_PASSPOINT_TERMS_AND_CONDITIONS, WIFI_FEATURE_SAE_H2E, WIFI_FEATURE_WFD_R2, WIFI_FEATURE_DECORATED_IDENTITY, WIFI_FEATURE_ADDITIONAL_STA_MULTI_INTERNET, WIFI_FEATURE_WEP, WIFI_FEATURE_WPA_PERSONAL]
+SettingsStore:
+WifiState 1
+AirplaneModeOn false
+ScanAlwaysAvailable true
+WifiScoringState true
+WifiPasspointState true
+WifiMultiInternetMode 0
+WifiStateApm false
+WifiStateBt false
+WifiStateUser 0
+AirplaneModeEnhancementEnabled true
+SatelliteModeOn false
+Dump of WifiDeviceStateChangeManager
+WifiDeviceStateChangeManager - Log Begin ----
+mLastActiveScreenStateQuery: 2026-11-23T15:23:01.558216 - screenOn=true
+mLastScreenOn: true
+WifiDeviceStateChangeManager - Log End ----
+Dump of WifiActiveModeWarden
+Current wifi mode: EnabledState
+Wi-Fi is enabled
+NumActiveModeManagers: 1
+mIsMultiplePrimaryBugreportTaken: false
+WifiController:
+ total records=32
+  rec[0]: time=11-06 11:30:29.342 processed=DefaultState org=EnabledState dest=<null> what=CMD_UPDATE_AP_CONFIG 0 0 num ClientModeManagers:1 num SoftApManagers:0 ssid = "Xiaomi Pad 6 Pro" 
+ Passphrase = <non-empty> 
+ HiddenSsid = false 
+ Channels = {1=0} 
+ SecurityType = 1 
+ MaxClient = 0 
+ AutoShutdownEnabled = true 
+ ShutdownTimeoutMillis = -1 
+ ClientControlByUser = false 
+ BlockedClientList = [] 
+ AllowedClientList= [] 
+ MacRandomizationSetting = 2 
+ BridgedModeInstanceOpportunisticEnabled = true 
+ BridgedModeOpportunisticShutdownTimeoutMillis = -1 
+ Ieee80211axEnabled = true 
+ Ieee80211beEnabled = true 
+ isUserConfiguration = false 
+ vendorElements = [android.net.wifi.ScanResult$InformationElement@77e79e26], Id = 221, IdExt = 0, Bytes = 0017F206010103010000 
+ mPersistentRandomizedMacAddress = 62:66:8f:9a:12:aa 
+ mAllowedAcsChannels2g = [] 
+ mAllowedAcsChannels5g = [] 
+ mAllowedAcsChannels6g = [] 
+ mMaxChannelBandwidth = -1 
+ OWE Transition mode Iface =null 
+ mVendorData = [] 
+ mIsClientIsolationEnabled = false 
+ mIsBandOptimizationEnabled = true
+  rec[1]: time=11-06 11:30:37.916 processed=DefaultState org=EnabledState dest=<null> what=CMD_UPDATE_AP_CAPABILITY 1 0 num ClientModeManagers:1 num SoftApManagers:0 SupportedFeatures=3311 MaximumSupportedClientNumber=32 SupportedChannelListIn24g[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] SupportedChannelListIn5g[36, 40, 44, 48, 52, 56, 60, 64, 149, 153, 157, 161, 165] SupportedChannelListIn6g[] SupportedChannelListIn60g[] mCountryCodeFromDriverCN
+  rec[2]: time=11-06 11:30:37.916 processed=DefaultState org=EnabledState dest=<null> what=CMD_UPDATE_AP_CAPABILITY 2 0 num ClientModeManagers:1 num SoftApManagers:0 SupportedFeatures=3311 MaximumSupportedClientNumber=32 SupportedChannelListIn24g[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] SupportedChannelListIn5g[36, 40, 44, 48, 52, 56, 60, 64, 149, 153, 157, 161, 165] SupportedChannelListIn6g[] SupportedChannelListIn60g[] mCountryCodeFromDriverCN
+  rec[3]: time=11-06 11:30:38.964 processed=EnabledState org=EnabledState dest=<null> what=CMD_SCAN_ALWAYS_MODE_CHANGED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1010}
+  rec[4]: time=11-07 23:15:54.628 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[5]: time=11-08 07:32:06.244 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[6]: time=11-08 23:10:03.572 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[7]: time=11-09 07:15:03.278 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[8]: time=11-09 23:19:58.674 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[9]: time=11-10 07:04:59.128 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[10]: time=11-10 17:31:57.789 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[11]: time=11-12 09:03:33.017 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[12]: time=11-12 23:19:51.979 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[13]: time=11-13 07:24:51.589 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[14]: time=11-13 12:53:37.093 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[15]: time=11-15 09:49:53.304 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[16]: time=11-15 23:14:42.918 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[17]: time=11-16 07:04:42.701 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[18]: time=11-16 23:14:43.329 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[19]: time=11-17 07:14:40.680 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[20]: time=11-17 17:14:37.840 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[21]: time=11-19 09:21:58.358 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[22]: time=11-19 19:28:10.824 processed=EnabledState org=EnabledState dest=<null> what=CMD_REQUEST_ADDITIONAL_CLIENT_MODE_MANAGER 0 0 num ClientModeManagers:1 num SoftApManagers:0 com.android.server.wifi.ActiveModeWarden$AdditionalClientModeManagerRequestInfo@e19dc36
+  rec[23]: time=11-20 00:46:16.726 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[24]: time=11-20 07:17:57.327 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[25]: time=11-21 00:24:03.579 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[26]: time=11-21 07:03:33.444 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[27]: time=11-22 00:34:26.162 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[28]: time=11-22 07:24:42.836 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[29]: time=11-22 23:15:57.520 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[30]: time=11-23 07:05:57.177 processed=EnabledState org=EnabledState dest=<null> what=CMD_WIFI_TOGGLED 0 0 num ClientModeManagers:1 num SoftApManagers:0 WorkSource{1000 com.miui.powerkeeper}
+  rec[31]: time=11-23 09:43:30.636 processed=EnabledState org=EnabledState dest=<null> what=CMD_REQUEST_ADDITIONAL_CLIENT_MODE_MANAGER 0 0 num ClientModeManagers:1 num SoftApManagers:0 com.android.server.wifi.ActiveModeWarden$AdditionalClientModeManagerRequestInfo@42467fd
+ curState=EnabledState
+Dump of ClientModeManager id=19507
+current StateMachine mode: ConnectModeState
+mRole: ROLE_CLIENT_PRIMARY
+mPreviousRole: ROLE_CLIENT_SCAN_ONLY
+mTargetRoleChangeInfo: Role: ROLE_CLIENT_PRIMARY, RequestorWs: WorkSource{1000 com.android.settings}, ModeListener: null
+mClientInterfaceName: wlan0
+mIfaceIsUp: true
+mSecondaryInternet: false
+mIsDbs: false
+WifiClientModeManager:
+ total records=42

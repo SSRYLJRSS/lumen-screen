@@ -1,0 +1,6 @@
+--- status ---
+disconnected
+--- modes ---
+--- enabled ---
+disabled
+--- edid ---

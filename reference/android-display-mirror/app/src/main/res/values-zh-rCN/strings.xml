@@ -1,0 +1,190 @@
+<resources>
+    <!-- Tabs -->
+    <string name="overview">概览</string>
+    <string name="tab_sunshine">Sunshine（Moonlight）</string>
+    <string name="tab_logs">日志</string>
+    <string name="export">导出</string>
+    <string name="clear">清空</string>
+    <string name="tab_settings">设置</string>
+    <string name="tab_airplay">AirPlay</string>
+    <string name="tab_displaylink">DisplayLink</string>
+    <string name="displaylink_libs_status_imported">库已导入</string>
+    <string name="displaylink_libs_status_missing">未找到库</string>
+    <string name="displaylink_libs_status_active">已启用</string>
+    <string name="displaylink_libs_detail_imported">DisplayLink USB 显示器支持已就绪</string>
+
+    <!-- Permissions status card -->
+    <string name="permissions_granted">已就绪</string>
+    <string name="permissions_granted_detail">已授予全部权限</string>
+    <string name="permissions_not_granted">缺少权限</string>
+    <string name="permissions_not_granted_detail">部分功能将无法使用</string>
+    <string name="local_network_required">需要局域网权限</string>
+
+    <!-- Settings section headers -->
+    <string name="section_permissions">权限</string>
+    <string name="section_display">投屏</string>
+    <string name="section_mirror">镜像</string>
+
+    <string name="section_input">输入</string>
+    <string name="section_sunshine">Sunshine 设置</string>
+    <string name="section_displaylink_libraries">DisplayLink 库</string>
+
+    <string name="section_sunshine_controls">控制</string>
+    <string name="start">启动 Sunshine 服务</string>
+    <string name="stop">停止</string>
+    <!-- Sunshine status -->
+    <string name="sunshine_status_idle">Sunshine 未运行</string>
+    <string name="sunshine_status_idle_detail">点按“启动”开始投屏</string>
+    <string name="sunshine_status_waiting">等待连接</string>
+    <string name="sunshine_status_waiting_detail">请从 Moonlight 客户端连接</string>
+    <string name="sunshine_status_casting">Sunshine 运行中</string>
+    <string name="sunshine_status_casting_detail">正在向已连接的客户端投屏</string>
+
+    <!-- Display interaction -->
+    <string name="touchscreen_control">触控屏</string>
+    <string name="touchscreen_control_desc">将本机触控屏用作虚拟显示器的输入。虚拟显示器上的画面会镜像到本机。仅当本应用拥有该虚拟显示器时可用。</string>
+    <string name="touchscreen_control_desc_unavailable">请先启动虚拟显示器服务再使用此输入</string>
+    <string name="exit_vertical">退出</string>
+    <string name="back_vertical">返回</string>
+
+    <!-- Common -->
+    <string name="exit">退出</string>
+    <string name="authorize">授权</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="connect">连接</string>
+    <string name="width_label">宽度</string>
+    <string name="height_label">高度</string>
+    <string name="refresh_rate_label">刷新率</string>
+    <string name="manage_this_display">管理此显示器</string>
+    <string name="manage_system_display_settings">管理系统显示设置</string>
+    <string name="extend_app_not_installed">请先安装 Extend 应用</string>
+    <string name="touchscreen_unavailable">此显示器已无法使用触控控制。</string>
+    <!-- Permission status -->
+    <string name="status_not_started">未启动</string>
+    <string name="status_started_not_authorized_server">未授权（UID：%d）</string>
+    <string name="status_authorized_server">已授权（UID：%d）</string>
+    <string name="status_authorized">已授权</string>
+    <string name="status_not_authorized">未授权</string>
+    <string name="shizuku_uid_dropped">Shizuku 以 root 身份启动，为兼容性使用 UID %d。</string>
+
+    <!-- activity_about -->
+    <string name="version_format">版本：%1$s（Android %2$s）</string>
+    <string name="version_unknown">版本：未知</string>
+    <string name="export_log_needs_shizuku">导出日志文件需要 Shizuku 权限</string>
+    <string name="website_label">源码：github.com/jqssun/android-display-mirror</string>
+
+    <!-- fragment_home -->
+    <string name="shizuku_permission_status">Shizuku</string>
+
+    <!-- dialog_resolution_settings -->
+    <string name="resolution_explanation">此设置仅控制适配器中 DisplayLink 芯片的输出分辨率。对于 USB-C DisplayPort 连接，分辨率由 Android 自动决定。</string>
+    <string name="preset_resolution">预设</string>
+    <string name="preset_portrait">竖屏</string>
+    <string name="preset_landscape">横屏</string>
+
+    <!-- dialog_manual_client_input -->
+    <string name="ip_address">IP 地址</string>
+    <string name="port">端口</string>
+
+    <!-- activity_mirror_settings -->
+    <string name="overlay_status">在其他应用上层显示</string>
+    <string name="trusted_display">创建为可信虚拟显示器</string>
+    <string name="trusted_display_desc">将虚拟显示器创建为可信显示器。这样其他应用才能设置键盘策略等各项功能。需要 Shizuku。</string>
+    <string name="display_flags">虚拟显示器标志</string>
+    <string name="change_display_flags">更改虚拟显示器标志</string>
+    <string name="display_flags_customize">启用自定义</string>
+    <string name="display_flags_explanation">用于创建可信虚拟显示器的标志。默认按当前 Android 版本选用推荐组合。更改将在下次创建显示器时生效。被系统拒绝的组合会自动回退，详情请见日志。</string>
+    <string name="flag_public_desc">允许应用在该显示器上打开窗口，系统也可能将其他显示器的内容镜像到其上。不勾选则创建私有显示器。</string>
+    <string name="flag_presentation_desc">注册为演示显示器。应用可能会自动将内容投射到其上，实现双屏体验。</string>
+    <string name="flag_secure_desc">将显示器标记为安全。创建时需要 CAPTURE_SECURE_VIDEO_OUTPUT 权限，该权限仅保留给系统组件。</string>
+    <string name="flag_insecure_keyguard_desc">允许在锁屏界面显示时（但不安全）显示内容。仅适用于私有显示器，与 PUBLIC 互斥。</string>
+    <string name="flag_supports_touch_desc">该显示器可关联到与其唯一 ID 匹配的触控板设备。</string>
+    <string name="flag_destroy_content_desc">显示器移除后销毁其内容。未设置此标志的公共显示器会把内容移回主显示器。</string>
+    <string name="flag_system_decorations_desc">支持并始终显示系统装饰：主屏幕、导航栏和壁纸。未设置 TRUSTED 时无效。</string>
+    <string name="flag_trusted_desc">信任该显示器，允许其显示系统装饰并在无用户触摸时接收输入。</string>
+    <string name="flag_own_display_group_desc">将显示器放入新的显示组，而不是默认显示组。</string>
+    <string name="flag_always_unlocked_desc">让显示器保持解锁，其上不设锁屏。仅对不在默认显示组中的显示器有效。</string>
+    <string name="flag_touch_feedback_disabled_desc">用户触摸屏幕时不播放音效，也不执行触感反馈。</string>
+    <string name="flag_own_focus_desc">保持自身焦点和触摸模式。显示器必须为可信才能拥有自己的焦点。</string>
+    <string name="flag_device_display_group_desc">将显示器放入与其虚拟设备关联的显示组，而不是默认显示组。</string>
+    <string name="flag_steal_top_focus_disabled_desc">不从其他显示器抢占顶层焦点而使自己成为顶层焦点显示器。未设置 OWN_FOCUS 时忽略。</string>
+    <string name="mirror_only">仅镜像</string>
+    <string name="mirror_only_desc">始终使用 MediaProjection 将内置屏幕镜像到外接显示器。此时无法在该显示器上启动应用。</string>
+    <string name="cast_placeholder_message">请通过“管理此显示器”选择要投屏的应用，或改用“仅镜像”模式。</string>
+    <string name="rotate_with_content">随内容旋转</string>
+    <string name="rotate_with_content_desc">根据显示的内容旋转外接显示器上的画面。</string>
+    <string name="crop_black_borders">裁剪视频流以去除黑边</string>
+    <string name="crop_black_borders_desc">自动放大以裁掉任意投屏画面周围检测到的黑边。</string>
+    <string name="input_to_external_display">向外接显示器发送输入</string>
+    <string name="input_to_external_display_desc">将远程的键盘、鼠标、触摸和手柄输入路由到外接显示器，而不是本机屏幕。</string>
+    <string name="auto_match_aspect_ratio">匹配外接显示器宽高比</string>
+    <string name="auto_match_aspect_ratio_desc">在镜像模式下调整内置屏幕以匹配外接显示器的宽高比。</string>
+    <string name="prevent_auto_lock">防止自动锁屏</string>
+    <string name="prevent_auto_lock_desc">会修改系统屏幕超时设置。</string>
+    <string name="use_global_audio_capture">使用全局音频录制</string>
+    <string name="use_global_audio_capture_desc">通过 REMOTE_SUBMIX 捕获所有音频输出，包括不受支持的内容。</string>
+    <string name="auto_connect_sunshine">自动连接 Moonlight（Beta）</string>
+    <string name="auto_connect_sunshine_desc">主动向 Moonlight 客户端发送 JSON 连接请求。需要带自启动监听的分支版本，不兼容原版 Moonlight。</string>
+    <string name="show_sunshine_cursor">显示光标位置</string>
+    <string name="show_sunshine_cursor_desc">在本机屏幕上为 Moonlight 鼠标输入显示光标叠加层。</string>
+    <string name="sunshine_h265">使用 H.265（HEVC）</string>
+    <string name="sunshine_h265_desc">当设备支持时以 H.265 投屏。关闭则强制使用 H.264。</string>
+    <string name="sunshine_device_name">设备名称</string>
+    <string name="section_airplay_controls">控制</string>
+    <string name="section_airplay">AirPlay 设置</string>
+    <string name="airplay1_mode">兼容旧版第三方接收器</string>
+    <string name="airplay1_mode_desc">仅在搭配旧版接收器时启用，例如不支持现代 AirPlay 的 Anker Nebula Cast（AirPin 等）。</string>
+    <string name="about_airplay_notice">本应用与 Apple 公司无关。</string>
+    <string name="airplay_discover">扫描 AirPlay 接收器</string>
+    <string name="airplay_no_devices">未连接 AirPlay 接收器</string>
+    <string name="airplay_no_devices_detail">在网络中搜索接收器</string>
+    <string name="airplay_connecting">正在连接 AirPlay</string>
+    <string name="airplay_connecting_detail">正在网络中搜索接收器</string>
+    <string name="airplay_connected">AirPlay 已连接</string>
+    <string name="airplay_connected_detail">正在向接收器投屏</string>
+    <string name="airplay_devices_found_detail">选择设备后点按连接</string>
+    <string name="airplay_connect_title">输入 %s 的 PIN 码</string>
+    <string name="airplay_pin_hint">PIN 码</string>
+    <string name="airplay_manual_ip">手动输入 IP</string>
+    <string name="airplay_manual_ip_hint">IP 地址（例如 192.168.1.100）</string>
+    <string name="airplay_manual_port_hint">端口（默认 7000）</string>
+    <string name="change_displaylink_output_settings">更改 DisplayLink 输出设置</string>
+    <string name="displaylink_resolution_title">DisplayLink 输出设置</string>
+    <string name="displaylink_output_format">当前 DisplayLink 输出：%1$dx%2$d@%3$dHz</string>
+    <string name="change_airplay_output_settings">更改 AirPlay 输出设置</string>
+    <string name="airplay_resolution_title">AirPlay 输出设置</string>
+    <string name="airplay_output_format">当前 AirPlay 输出：%1$dx%2$d@%3$dHz</string>
+    <string name="airplay_resolution_explanation">此设置控制连接时向 AirPlay 接收器通告的默认输出格式。接收器可能会协商不同的视频流分辨率。</string>
+    <string name="quick_presets">自定义</string>
+    <string name="manual_input">手动输入</string>
+    <string name="manual_input_client_title">手动输入客户端</string>
+
+    <!-- MainActivity status -->
+    <string name="mirror_app_name">Mirror</string>
+    <string name="projection_service_running">正在投屏</string>
+
+    <!-- SunshineServer PIN dialog -->
+    <string name="enter_pin_title">请输入 4 位 PIN 码</string>
+    <string name="enter_pin_hint">PIN 码</string>
+    <string name="enter_pin_error">请输入 4 位 PIN 码</string>
+    <string name="encoder_error_title">编码器配置失败</string>
+
+    <!-- FetchLogAndShare -->
+    <string name="cannot_start_user_service">无法启动用于获取日志的用户服务</string>
+    <string name="no_logs_to_export">没有可导出的日志</string>
+    <string name="share_log_file">分享日志文件</string>
+    <string name="log_export_failed">导出日志失败</string>
+
+    <!-- Presenter Import -->
+    <string name="get_displaylink_presenter">获取 DisplayLink Presenter</string>
+    <string name="import_displaylink_presenter">从 DisplayLink Presenter 导入</string>
+    <string name="import_displaylink_libs_prompt">请先从 Google Play 安装 DisplayLink Presenter，再导入其库，以便为 USB 2 设备启用 USB 显示器支持。</string>
+    <string name="import_success">库导入成功</string>
+    <string name="import_failed">导入失败：%s</string>
+    <string name="presenter_not_installed">未安装 DisplayLink Presenter</string>
+    <string name="presenter_missing_libs">DisplayLink Presenter 中没有适用于 %s 的库</string>
+    <string name="presenter_missing_firmware">DisplayLink Presenter 中没有固件文件</string>
+    <string name="about_displaylink_legal_notice">本应用使用公开可用的驱动程序来支持 DisplayLink® 设备。用户在使用 DisplayLink® 相关功能时应遵守 Synaptics 的相关许可条款。本应用与 Synaptics 无关。</string>
+
+</resources>

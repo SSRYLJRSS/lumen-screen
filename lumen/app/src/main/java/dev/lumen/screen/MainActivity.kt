@@ -4,8 +4,14 @@
 
 package dev.lumen.screen
 
+import android.app.Presentation
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.display.DisplayManager
+import android.view.Display
+import android.view.SurfaceHolder
+import android.view.SurfaceView
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -15,6 +21,7 @@ import dev.lumen.screen.ui.HomeScreen
 import rikka.shizuku.Shizuku
 
 class MainActivity : ComponentActivity() {
+    private var extendPresentation: Presentation? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -53,6 +60,34 @@ class MainActivity : ComponentActivity() {
         intent.getStringExtra("diag")?.let { runDiag(it) }
     }
 
+    private fun runExtendView() {
+        try {
+            val dm = getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+            val disp = dm.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY } ?: return
+            val ctx = createDisplayContext(disp)
+            val sv = SurfaceView(ctx)
+            val pres = Presentation(ctx, disp)
+            pres.setContentView(sv)
+            sv.holder.addCallback(object : SurfaceHolder.Callback {
+                override fun surfaceCreated(h: SurfaceHolder) {
+                    Thread {
+                        dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-extend", 1280, 720, 240, h.surface)
+                        val id = dev.lumen.core.shizuku.ShizukuBridge.sLastDisplayId
+                        val out = if (id > 0) dev.lumen.core.shell.RootShell.exec("am start --display $id -n com.android.settings/.Settings") else "noid"
+                        android.util.Log.i("LumenDiag", "extendview displayId=$id am=" + out.trim().take(160))
+                    }.start()
+                }
+                override fun surfaceChanged(h: SurfaceHolder, f: Int, w: Int, hh: Int) {}
+                override fun surfaceDestroyed(h: SurfaceHolder) {}
+            })
+            pres.show()
+            extendPresentation = pres
+            android.util.Log.i("LumenDiag", "extendview presentation shown")
+        } catch (t: Throwable) {
+            android.util.Log.i("LumenDiag", "extendview ERR $t")
+        }
+    }
+
     private fun runDiag(kind: String) {
         Thread {
             val r = try {
@@ -74,6 +109,7 @@ class MainActivity : ComponentActivity() {
                             "extend id=$id ; am=" + out.trim().take(200)
                         } else "extend failed: $s"
                     }
+                    "extendview" -> { runOnUiThread { runExtendView() }; "extendview started" }
                     else -> "unknown diag: $kind"
                 }
             } catch (t: Throwable) {

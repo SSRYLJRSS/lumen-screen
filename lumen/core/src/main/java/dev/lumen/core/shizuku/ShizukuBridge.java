@@ -219,6 +219,14 @@ public final class ShizukuBridge {
         }
     }
 
+    /** Overload: create trusted VD rendering into a caller-provided Surface (e.g. external SurfaceView). */
+    public static String createTrustedVirtualDisplay(String name, int width, int height, int dpi, Surface surface) {
+        if (surface != null) {
+            sTrustedSurface = surface;
+        }
+        return createTrustedVirtualDisplay(name, width, height, dpi);
+    }
+
     private static Object buildVirtualDisplayConfig(String name, int width, int height, int dpi, Surface surface, int flags) {
         try {
             Class<?> builderCls = Class.forName("android.hardware.display.VirtualDisplayConfig$Builder");

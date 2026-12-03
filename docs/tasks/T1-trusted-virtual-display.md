@@ -40,6 +40,13 @@
 - 待办：接入 MirrorService（present surface + setDisplayIdToMirror / 在 trusted 屏 launch），失败回退 MediaProjection；WirelessService 亦可改用。
 - **任务托管实证（2026-12-03）**：diag `extend` 在 display 17 经 root `am start --display 17 -n com.android.settings/.Settings` 成功；`dumpsys activity activities` 出现 `Display #17`，Settings 任务 #711 `visible=true`、`topResumedActivity=com.android.settings/.Settings$WifiSettingsActivity`。→ trusted 屏真实承载应用任务（扩展模式成立）。
 
+## 端到端可视化扩展（2026-12-03 真机）
+- diag `extendview`：在外接屏(display 2)建 `Presentation+SurfaceView`，把 Surface 传给 `createTrustedVirtualDisplay(name,w,h,dpi,surface)` 建 `lumen-extend`（logicalId 19），root `am start --display 19 -n com.android.settings/.Settings`。
+- `dumpsys activity activities`：`Display #19` 内 `Task #716 com.android.settings visible=true`。
+- 截图（`screencap -d <SurfaceFlinger id>`）：虚拟屏 `lumen-extend`(1280×720) 显示『设置』页；外接 Mi Monitor(2560×1440) 左上 SurfaceView 区域显示同一『设置』内容。
+- 文件：builds/lumen_r15_vd.png、builds/lumen_r15_ext.png。
+- 结论：**trusted 虚拟屏承载的应用真实呈现在外接显示器，且平板可独立使用**；待优化：SurfaceView 需 scale-to-fill 铺满外接屏（当前 1280×720 居左上、余黑）。
+
 ## 风险
 - HyperOS（Android 17）可能拒绝 shell 建 TRUSTED VD（SecurityException/被拦）→ 若如此，明确记录并保持 MediaProjection 路线；不伪造。
 - 修改 hidden-api-stub 属红线改动，**未获 Lead 批准不得动手**。

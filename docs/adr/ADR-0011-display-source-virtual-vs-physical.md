@@ -13,6 +13,7 @@ ADR-0001 曾定 v1 唯一主路径 = 物理外接屏 displayId=1（虚拟屏移�
 - hyperos-features §3.2/§5：投影虚拟屏承载 Activity 被拒（uid=0 亦拒，E2）；Shizuku 无 root 改不了 flags（E3）。
 - review/00 §1.2：trusted(projection=null) 虚屏是否被拦未验证（E4）。
 - 设备具备 root（Magisk/Thanox，ADB shell su 被拒但 Shizuku server 为 root）。
+- 2026-12-03 只读实测：外接屏 displayId=2、canHostTasks=false、FLAG_PRESENTATION+FLAG_TRUSTED；内屏 id0 canHostTasks=true；无 LSPosed/Zygisk 模块框架，仅 Magisk+Shizuku；`cmd display set-user-preferred-display-mode 1920 1080 120 2 false` 无法改变外接屏 active（仍 2560×1440@60）→ 物理 id2 刷新/分辨率不可调。
 
 ## 待决（Phase 0 决定）
 E0 状态考古 / E1 扩展模式可达性 / E2 trusted 虚屏承载 / E3 Presentation / E4 旧版对照 / E5 root hook / E6 单应用捕获 / E-refresh 档位。

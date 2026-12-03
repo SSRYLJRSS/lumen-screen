@@ -86,15 +86,17 @@ public final class DisplayConfig {
      */
     public static String setModePref(Context ctx, int displayId, int modeId, int width, int height, float refresh) {
         String r = ShizukuBridge.setPreferredMode(displayId, modeId, width, height, refresh);
-        String act = "";
-        try {
-            act = Shell.exec("cmd display get-active-mode " + displayId).trim().replace("\n", " ");
-        } catch (Throwable ignored) {
+        // Read back the REAL active mode: never report success while the panel is still at 60Hz/1440p.
+        DisplayRepository.Active after = DisplayRepository.active(ctx, displayId);
+        boolean matches = Math.abs(after.width - width) <= 1
+                && Math.abs(after.height - height) <= 1
+                && Math.abs(after.refresh - refresh) <= 1.0f;
+        String act = after.width + "x" + after.height + "@"
+                + String.format(java.util.Locale.US, "%.0f", after.refresh);
+        if (matches) {
+            return "OK 已生效 → " + act;
         }
-        if (act.length() > 160) {
-            act = act.substring(0, 160);
-        }
-        return r + (act.isEmpty() ? "" : " | 当前 active: " + act);
+        return "ERR 未生效：物理显示 " + displayId + " 不能切到此模式（系统限制，当前 " + act + "）| 诊断:" + r;
     }
 
     public static String resetModePref(Context ctx, int displayId) {

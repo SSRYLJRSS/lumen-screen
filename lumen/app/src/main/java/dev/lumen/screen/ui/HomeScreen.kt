@@ -111,6 +111,9 @@ fun HomeScreen(context: Context) {
     var mode by remember { mutableStateOf(0) } // 0 扩展 · 1 镜像
     var mirrorOn by remember { mutableStateOf(false) }
     var mirrorTargetId by remember { mutableStateOf<Int?>(null) }
+    // Route C: self-owned canvas size (0 = follow external display metrics).
+    var canvasW by remember { mutableStateOf(0) }
+    var canvasH by remember { mutableStateOf(0) }
     var pending by remember { mutableStateOf<Pending?>(null) }
     var remaining by remember { mutableStateOf(0) }
 
@@ -192,12 +195,13 @@ fun HomeScreen(context: Context) {
             svc.putExtra("code", res.resultCode)
             svc.putExtra("data", data)
             svc.putExtra("displayId", id)
-            displays.firstOrNull { it.id == id }?.let { d0 ->
-                svc.putExtra("width", d0.width)
-                svc.putExtra("height", d0.height)
-                svc.putExtra("dpi", d0.densityDpi)
-                svc.putExtra("refreshHz", d0.refresh)
-            }
+            val d0 = displays.firstOrNull { it.id == id }
+            val cw = if (canvasW > 0) canvasW else (d0?.width ?: 0)
+            val ch = if (canvasH > 0) canvasH else (d0?.height ?: 0)
+            val cdpi = d0?.densityDpi ?: 0
+            if (cw > 0 && ch > 0) { svc.putExtra("width", cw); svc.putExtra("height", ch) }
+            if (cdpi > 0) svc.putExtra("dpi", cdpi)
+            if (d0 != null) svc.putExtra("refreshHz", d0.refresh)
             runCatching { context.startForegroundService(svc) }
             mirrorOn = true
             log = "镜像已开启 → 显示 $id"
@@ -283,7 +287,10 @@ fun HomeScreen(context: Context) {
                     onRestoreInput = { runCmd { InputRouter.restoreAll(context) } },
                     onToggleBall = { val e = ext; if (e != null) toggleBall(e.id) },
                     onGoApps = { tab = 2 },
-                    onGoDisplay = { tab = 1 }
+                    onGoDisplay = { tab = 1 },
+                    canvasW = canvasW,
+                    canvasH = canvasH,
+                    onCanvasPreset = { w, h -> canvasW = w; canvasH = h }
                 )
                 1 -> if (sel != null) DisplayTab(
                     d = sel, active = active, displays = displays,
@@ -501,7 +508,10 @@ private fun HomeTab(
     onRestoreInput: () -> Unit,
     onToggleBall: () -> Unit,
     onGoApps: () -> Unit,
-    onGoDisplay: () -> Unit
+    onGoDisplay: () -> Unit,
+    canvasW: Int,
+    canvasH: Int,
+    onCanvasPreset: (Int, Int) -> Unit
 ) {
     val ext = displays.firstOrNull { it.external && !it.virtual }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
@@ -534,6 +544,16 @@ private fun HomeTab(
             }
             Spacer(Modifier.height(18.dp))
             Segmented(listOf("扩展桌面", "镜像同屏"), mode, Modifier.fillMaxWidth()) { onModeChange(it) }
+            if (mode == 1) {
+                Spacer(Modifier.height(12.dp))
+                Text("画布分辨率", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(6.dp))
+                val presets = listOf("跟随外接屏" to (0 to 0), "1920×1080" to (1920 to 1080), "1280×720" to (1280 to 720))
+                val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
+                Segmented(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx ->
+                    val p = presets[idx].second; onCanvasPreset(p.first, p.second)
+                }
+            }
             Spacer(Modifier.height(16.dp))
             PrimaryButton(
                 text = when {

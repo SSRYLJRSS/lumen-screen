@@ -701,16 +701,27 @@ private fun HomeTab(
             }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
-                onClick = { if (wirelessOn) onWirelessStop() else onWireless() },
+                onClick = {
+                    val i = Intent("android.settings.CAST_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    runCatching { exCtx.startActivity(i) }.onFailure {
+                        Toast.makeText(exCtx, "无法打开系统投屏：$it", Toast.LENGTH_SHORT).show()
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 shape = RoundedCornerShape(24.dp)
             ) {
-                Text(if (wirelessOn) "停止无线投屏" else "无线投屏（局域网）", style = MaterialTheme.typography.labelLarge)
+                Text("无线投屏（搜索电视 / 显示器）", style = MaterialTheme.typography.labelLarge)
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("局域网网页接收（兜底）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                TextButton(onClick = { if (wirelessOn) onWirelessStop() else onWireless() }) {
+                    Text(if (wirelessOn) "停止" else "开启", style = MaterialTheme.typography.labelMedium)
+                }
             }
             if (wirelessOn) {
                 val ip = localIpv4()
                 val url = "http://$ip:8099/"
-                Spacer(Modifier.height(6.dp))
                 Text("接收端浏览器打开 $url 观看", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 val ctx = LocalContext.current
                 TextButton(onClick = {

@@ -227,6 +227,22 @@ public final class ShizukuBridge {
         return createTrustedVirtualDisplay(name, width, height, dpi);
     }
 
+    /** Best-effort release of the last trusted virtual display created by this process. */
+    public static void releaseTrustedVirtualDisplay() {
+        try {
+            Object dm = displayManagerProxy();
+            Object cb = sTrustedCallback;
+            if (dm == null || cb == null) return;
+            for (Method m : dm.getClass().getMethods()) {
+                if (m.getName().equals("releaseVirtualDisplay") && m.getParameterTypes().length == 1) {
+                    m.invoke(dm, cb);
+                    break;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static Object buildVirtualDisplayConfig(String name, int width, int height, int dpi, Surface surface, int flags) {
         try {
             Class<?> builderCls = Class.forName("android.hardware.display.VirtualDisplayConfig$Builder");

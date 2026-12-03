@@ -47,6 +47,13 @@
 - 文件：builds/lumen_r15_vd.png、builds/lumen_r15_ext.png。
 - 结论：**trusted 虚拟屏承载的应用真实呈现在外接显示器，且平板可独立使用**；待优化：SurfaceView 需 scale-to-fill 铺满外接屏（当前 1280×720 居左上、余黑）。
 
+## ExtendService（正式扩展投屏，2026-12-03）
+- 新增 `app/src/main/java/dev/lumen/screen/mirror/ExtendService.kt`（`specialUse` 前台服务）：按外接屏**真实分辨率**(实测 2560×1440@360dpi)建 trusted VD → `Presentation` 全屏 `SurfaceView` 填满 → root `am start --display N -n <component>` 托管目标应用；`onDestroy` dismiss + `ShizukuBridge.releaseTrustedVirtualDisplay()`。
+- UI 入口：「投屏」页 `扩展投屏（平板独立·示例）` 按钮启动 ExtendService。
+- 实测：点击按钮 → `LumenExtend displayId=21 / presentation shown on 2 2560x1440@360dpi`；外接屏**全屏**显示 Settings；`Display #0 topResumed=dev.lumen.screen/.MainActivity`（平板独立），`Display #20/21 topResumed=com.android.settings`。
+- 截图：builds/lumen_r16_ext2.png（外接全屏 Settings）、lumen_r16_tab2.png（平板 Lumen）、lumen_r16_ext_uitap.png（UI 点击）。
+- 待办：应用选择器（当前示例固定 Settings 演示）。
+
 ## 风险
 - HyperOS（Android 17）可能拒绝 shell 建 TRUSTED VD（SecurityException/被拦）→ 若如此，明确记录并保持 MediaProjection 路线；不伪造。
 - 修改 hidden-api-stub 属红线改动，**未获 Lead 批准不得动手**。

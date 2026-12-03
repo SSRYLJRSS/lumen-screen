@@ -77,6 +77,7 @@ import dev.lumen.core.display.LaunchOnDisplay
 import dev.lumen.core.input.InputRouter
 import dev.lumen.core.shizuku.ShizukuBridge
 import dev.lumen.core.shell.RootShell
+import dev.lumen.screen.mirror.ExtendService
 import dev.lumen.screen.mirror.MirrorService
 import dev.lumen.screen.mirror.WirelessService
 import dev.lumen.screen.overlay.FloatingBallService
@@ -684,6 +685,17 @@ private fun HomeTab(
                 onClick = onPrimary,
                 enabled = ext != null
             )
+            Spacer(Modifier.height(10.dp))
+            val exCtx = LocalContext.current
+            OutlinedButton(
+                onClick = {
+                    val svc = Intent(exCtx, ExtendService::class.java)
+                    svc.putExtra("component", "com.android.settings/.Settings")
+                    runCatching { exCtx.startForegroundService(svc) }
+                },
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                shape = RoundedCornerShape(24.dp)
+            ) { Text("扩展投屏（平板独立·示例）", style = MaterialTheme.typography.labelLarge) }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = { if (wirelessOn) onWirelessStop() else onWireless() },

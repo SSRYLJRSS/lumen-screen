@@ -110,6 +110,12 @@ class MainActivity : ComponentActivity() {
                         } else "extend failed: $s"
                     }
                     "extendview" -> { runOnUiThread { runExtendView() }; "extendview started" }
+                    "extendservice" -> {
+                        val svc = android.content.Intent(this, dev.lumen.screen.mirror.ExtendService::class.java)
+                        svc.putExtra("component", "com.android.settings/.Settings")
+                        startForegroundService(svc)
+                        "extendservice start requested"
+                    }
                     else -> "unknown diag: $kind"
                 }
             } catch (t: Throwable) {

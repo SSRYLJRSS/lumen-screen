@@ -192,6 +192,12 @@ fun HomeScreen(context: Context) {
             svc.putExtra("code", res.resultCode)
             svc.putExtra("data", data)
             svc.putExtra("displayId", id)
+            displays.firstOrNull { it.id == id }?.let { d0 ->
+                svc.putExtra("width", d0.width)
+                svc.putExtra("height", d0.height)
+                svc.putExtra("dpi", d0.densityDpi)
+                svc.putExtra("refreshHz", d0.refresh)
+            }
             runCatching { context.startForegroundService(svc) }
             mirrorOn = true
             log = "镜像已开启 → 显示 $id"

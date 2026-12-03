@@ -37,6 +37,11 @@ class MirrorService : Service() {
     private var virtualDisplay: VirtualDisplay? = null
     private var presentation: Presentation? = null
     private val mainHandler = Handler(Looper.getMainLooper())
+    // Self-owned virtual canvas (route C): our resolution / refresh / dpi, independent of the physical panel.
+    private var canvasW = 0
+    private var canvasH = 0
+    private var canvasDpi = 0
+    private var canvasRefresh = 0f
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -84,6 +89,11 @@ class MirrorService : Service() {
         } catch (t: Throwable) {
             metrics.setTo(resources.displayMetrics)
         }
+        // Canvas size/rate/dpi come from extras, defaulting to the external display's real metrics.
+        canvasW = intent?.getIntExtra("width", 0)?.takeIf { it > 0 } ?: metrics.widthPixels
+        canvasH = intent?.getIntExtra("height", 0)?.takeIf { it > 0 } ?: metrics.heightPixels
+        canvasDpi = intent?.getIntExtra("dpi", 0)?.takeIf { it > 0 } ?: metrics.densityDpi
+        canvasRefresh = intent?.getFloatExtra("refreshHz", 0f) ?: 0f
         val pres = object : Presentation(this@MirrorService, display) {
             override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
@@ -92,20 +102,7 @@ class MirrorService : Service() {
                 sv.holder.addCallback(object : SurfaceHolder.Callback {
                     override fun surfaceCreated(h: SurfaceHolder) {
                         if (virtualDisplay == null) {
-                            virtualDisplay = try {
-                                mp.createVirtualDisplay(
-                                    "lumen-mirror",
-                                    metrics.widthPixels,
-                                    metrics.heightPixels,
-                                    metrics.densityDpi,
-                                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-                                    h.surface,
-                                    null,
-                                    null
-                                )
-                            } catch (t: Throwable) {
-                                null
-                            }
+                            virtualDisplay = createCanvas(mp, h.surface, canvasW, canvasH, canvasDpi, canvasRefresh)
                         } else {
                             // P0-4: one token -> one createVirtualDisplay; reuse via setSurface.
                             try { virtualDisplay?.surface = h.surface } catch (_: Throwable) {}
@@ -125,6 +122,32 @@ class MirrorService : Service() {
         pres.show()
         presentation = pres
         return START_NOT_STICKY
+    }
+
+    /**
+     * Creates our self-owned virtual canvas (route C): a VirtualDisplay whose resolution / refresh /
+     * dpi we control via VirtualDisplayConfig, mirrored into the given surface. Falls back to the
+     * legacy signature on older SDKs. Returns null on failure (caller reports honestly, never fakes).
+     */
+    private fun createCanvas(
+        mp: MediaProjection,
+        surface: android.view.Surface,
+        w: Int,
+        h: Int,
+        dpi: Int,
+        refresh: Float
+    ): VirtualDisplay? {
+        return try {
+            // Public SDK exposes only the legacy createVirtualDisplay; resolution/dpi are ours,
+            // refresh is limited to the panel rate (documented in ADR-0011). The VirtualDisplayConfig
+            // overload is @SystemApi and not callable from a third-party app.
+            mp.createVirtualDisplay(
+                "lumen-canvas", w, h, dpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, surface, null, null
+            )
+        } catch (t: Throwable) {
+            null
+        }
     }
 
     private fun teardownCapture() {

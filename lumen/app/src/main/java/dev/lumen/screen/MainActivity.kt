@@ -110,6 +110,20 @@ class MainActivity : ComponentActivity() {
                         } else "extend failed: $s"
                     }
                     "extendview" -> { runOnUiThread { runExtendView() }; "extendview started" }
+                    "extcanvas" -> {
+                        val svc = android.content.Intent(this, dev.lumen.screen.mirror.ExtendService::class.java)
+                        svc.putExtra("component", "com.android.settings/.Settings")
+                        svc.putExtra("width", 1920); svc.putExtra("height", 1080)
+                        startForegroundService(svc)
+                        "extcanvas 1920x1080 requested"
+                    }
+                    "relgo" -> {
+                        dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-rel", 1920, 1080, 240)
+                        val id = dev.lumen.core.shizuku.ShizukuBridge.sLastDisplayId
+                        Thread.sleep(1500)
+                        dev.lumen.core.shizuku.ShizukuBridge.releaseTrustedVirtualDisplay()
+                        "relgo id=$id released, err=${dev.lumen.core.shizuku.ShizukuBridge.sLastError}"
+                    }
                     "extendservice" -> {
                         val svc = android.content.Intent(this, dev.lumen.screen.mirror.ExtendService::class.java)
                         svc.putExtra("component", "com.android.settings/.Settings")

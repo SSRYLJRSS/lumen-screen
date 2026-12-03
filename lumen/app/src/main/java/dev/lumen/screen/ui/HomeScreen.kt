@@ -179,6 +179,8 @@ fun HomeScreen(context: Context) {
         if (e0 != null && displayId == e0.id) {
             val svc = Intent(context, ExtendService::class.java)
             svc.putExtra("component", app.pkg + "/" + app.cls)
+            if (canvasW > 0 && canvasH > 0) { svc.putExtra("width", canvasW); svc.putExtra("height", canvasH) }
+            if (canvasDpi > 0) svc.putExtra("dpi", canvasDpi)
             runCatching { context.startForegroundService(svc) }
             log = "扩展投屏：" + app.label + "（平板独立）"
         } else {

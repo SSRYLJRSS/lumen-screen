@@ -52,6 +52,8 @@
 - UI 入口：「投屏」页 `扩展投屏（平板独立·示例）` 按钮启动 ExtendService。
 - 实测：点击按钮 → `LumenExtend displayId=21 / presentation shown on 2 2560x1440@360dpi`；外接屏**全屏**显示 Settings；`Display #0 topResumed=dev.lumen.screen/.MainActivity`（平板独立），`Display #20/21 topResumed=com.android.settings`。
 - 截图：builds/lumen_r16_ext2.png（外接全屏 Settings）、lumen_r16_tab2.png（平板 Lumen）、lumen_r16_ext_uitap.png（UI 点击）。
+- **自定义分辨率/DPI（2026-12-03）**：`launchTo` 将 `canvasW/H/Dpi` 作为 extras 传入 ExtendService（0=跟随外接屏=铺满）；ExtendService 用 `getIntExtra` 覆盖。实测 `extcanvas` 传 1920×1080 → `presentation shown on 2 1920x1080@360dpi`（display 25），外接屏左上 1920×1080 区域显示、余黑 → 分辨率可调生效。截图 builds/lumen_r18_ext_canvas.png。
+- **释放验证（2026-12-03）**：diag `relgo` 建 trusted VD(display 24) 后调 `ShizukuBridge.releaseTrustedVirtualDisplay()`，显示数 2→2（无残留），说明 `IDisplayManager.releaseVirtualDisplay(callback)` 反射释放有效；「停止扩展投屏」经 stopService→onDestroy 走同一释放路径。
 - **应用选择器（2026-12-03 已实现）**：`launchTo` 对物理外接屏改为启动 `ExtendService`（`component=pkg/cls`，启动前 `am force-stop pkg` 保证新建）；「我的→应用投屏」列表点某应用「投屏」即扩展投屏。实测选 `Applist Detector` → `LumenExtend displayId=22`，外接全屏显示该应用；`Display #0=MainActivity`（平板独立）、`Display #22=applistdetector`。截图 builds/lumen_r17_ext_app.png。另增「停止扩展投屏」按钮（stopService→onDestroy 释放 VD）。
 
 ## 风险

@@ -60,6 +60,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
@@ -533,6 +534,25 @@ private fun EmptyTab(msg: String) {
     }
 }
 
+private fun localIpv4(): String {
+    try {
+        val ifaces = java.net.NetworkInterface.getNetworkInterfaces()
+        for (ni in ifaces) {
+            if (!ni.isUp || ni.isLoopback) continue
+            val addrs = ni.inetAddresses
+            while (addrs.hasMoreElements()) {
+                val a = addrs.nextElement()
+                if (!a.isLoopbackAddress && a is java.net.Inet4Address) {
+                    val h = a.hostAddress
+                    if (h != null && !h.startsWith("127.")) return h
+                }
+            }
+        }
+    } catch (_: Throwable) {
+    }
+    return "127.0.0.1"
+}
+
 @Composable
 private fun SubPage(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize()) {
@@ -673,8 +693,16 @@ private fun HomeTab(
                 Text(if (wirelessOn) "停止无线投屏" else "无线投屏（局域网）", style = MaterialTheme.typography.labelLarge)
             }
             if (wirelessOn) {
+                val ip = localIpv4()
+                val url = "http://$ip:8099/"
                 Spacer(Modifier.height(6.dp))
-                Text("接收端浏览器打开 http://<平板局域网IP>:8099/ 观看", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("接收端浏览器打开 $url 观看", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val ctx = LocalContext.current
+                TextButton(onClick = {
+                    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    cm.setPrimaryClip(ClipData.newPlainText("lumen", url))
+                    Toast.makeText(ctx, "地址已复制", Toast.LENGTH_SHORT).show()
+                }) { Text("复制地址", style = MaterialTheme.typography.labelMedium) }
             }
             if (ext != null) {
                 Spacer(Modifier.height(12.dp))

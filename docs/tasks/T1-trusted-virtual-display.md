@@ -52,7 +52,7 @@
 - UI 入口：「投屏」页 `扩展投屏（平板独立·示例）` 按钮启动 ExtendService。
 - 实测：点击按钮 → `LumenExtend displayId=21 / presentation shown on 2 2560x1440@360dpi`；外接屏**全屏**显示 Settings；`Display #0 topResumed=dev.lumen.screen/.MainActivity`（平板独立），`Display #20/21 topResumed=com.android.settings`。
 - 截图：builds/lumen_r16_ext2.png（外接全屏 Settings）、lumen_r16_tab2.png（平板 Lumen）、lumen_r16_ext_uitap.png（UI 点击）。
-- 待办：应用选择器（当前示例固定 Settings 演示）。
+- **应用选择器（2026-12-03 已实现）**：`launchTo` 对物理外接屏改为启动 `ExtendService`（`component=pkg/cls`，启动前 `am force-stop pkg` 保证新建）；「我的→应用投屏」列表点某应用「投屏」即扩展投屏。实测选 `Applist Detector` → `LumenExtend displayId=22`，外接全屏显示该应用；`Display #0=MainActivity`（平板独立）、`Display #22=applistdetector`。截图 builds/lumen_r17_ext_app.png。另增「停止扩展投屏」按钮（stopService→onDestroy 释放 VD）。
 
 ## 风险
 - HyperOS（Android 17）可能拒绝 shell 建 TRUSTED VD（SecurityException/被拦）→ 若如此，明确记录并保持 MediaProjection 路线；不伪造。

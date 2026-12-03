@@ -62,7 +62,11 @@ class ExtendService : Service() {
                         Thread {
                             ShizukuBridge.createTrustedVirtualDisplay("lumen-extend", w, h, dpi, holder.surface)
                             displayId = ShizukuBridge.sLastDisplayId
-                            val out = if (displayId > 0) RootShell.exec("am start --display $displayId -n $component") else "noid"
+                            val pkg = component.substringBefore('/')
+                            val out = if (displayId > 0) {
+                                RootShell.exec("am force-stop " + pkg)
+                                RootShell.exec("am start --display $displayId -n $component")
+                            } else "noid"
                             Log.i("LumenExtend", "displayId=$displayId comp=$component am=" + out.trim().take(160))
                         }.start()
                     }

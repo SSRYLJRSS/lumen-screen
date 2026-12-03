@@ -175,7 +175,15 @@ fun HomeScreen(context: Context) {
         context.getSharedPreferences("lumen", Context.MODE_PRIVATE).edit()
             .putString("lastPkg", app.pkg).putString("lastCls", app.cls).putString("lastLabel", app.label).apply()
         lastPkg = app.pkg; lastCls = app.cls; lastLabel = app.label
-        runCmd { LaunchOnDisplay.launch(context, displayId, app.pkg, app.cls) }
+        val e0 = displays.firstOrNull { it.external && !it.virtual }
+        if (e0 != null && displayId == e0.id) {
+            val svc = Intent(context, ExtendService::class.java)
+            svc.putExtra("component", app.pkg + "/" + app.cls)
+            runCatching { context.startForegroundService(svc) }
+            log = "扩展投屏：" + app.label + "（平板独立）"
+        } else {
+            runCmd { LaunchOnDisplay.launch(context, displayId, app.pkg, app.cls) }
+        }
     }
 
     fun toggleBall(extId: Int) {
@@ -696,6 +704,9 @@ private fun HomeTab(
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 shape = RoundedCornerShape(24.dp)
             ) { Text("扩展投屏（平板独立·示例）", style = MaterialTheme.typography.labelLarge) }
+            TextButton(onClick = { runCatching { exCtx.stopService(Intent(exCtx, ExtendService::class.java)) } }) {
+                Text("停止扩展投屏", style = MaterialTheme.typography.labelMedium)
+            }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = { if (wirelessOn) onWirelessStop() else onWireless() },

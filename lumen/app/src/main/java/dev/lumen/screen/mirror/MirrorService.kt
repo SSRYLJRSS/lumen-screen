@@ -41,7 +41,6 @@ class MirrorService : Service() {
     private var canvasW = 0
     private var canvasH = 0
     private var canvasDpi = 0
-    private var canvasRefresh = 0f
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -93,7 +92,6 @@ class MirrorService : Service() {
         canvasW = intent?.getIntExtra("width", 0)?.takeIf { it > 0 } ?: metrics.widthPixels
         canvasH = intent?.getIntExtra("height", 0)?.takeIf { it > 0 } ?: metrics.heightPixels
         canvasDpi = intent?.getIntExtra("dpi", 0)?.takeIf { it > 0 } ?: metrics.densityDpi
-        canvasRefresh = intent?.getFloatExtra("refreshHz", 0f) ?: 0f
         val pres = object : Presentation(this@MirrorService, display) {
             override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
@@ -104,7 +102,7 @@ class MirrorService : Service() {
                         // Pin the buffer to the canvas so a canvas smaller than the panel still fills.
                         try { h.setFixedSize(canvasW, canvasH) } catch (_: Throwable) {}
                         if (virtualDisplay == null) {
-                            virtualDisplay = createCanvas(mp, h.surface, canvasW, canvasH, canvasDpi, canvasRefresh)
+                            virtualDisplay = createCanvas(mp, h.surface, canvasW, canvasH, canvasDpi)
                             if (virtualDisplay == null) {
                                 android.util.Log.i("LumenMirror", "createVirtualDisplay failed")
                                 toast("镜像启动失败：请检查录屏授权")
@@ -143,8 +141,7 @@ class MirrorService : Service() {
         surface: android.view.Surface,
         w: Int,
         h: Int,
-        dpi: Int,
-        refresh: Float
+        dpi: Int
     ): VirtualDisplay? {
         return try {
             // Public SDK exposes only the legacy createVirtualDisplay; resolution/dpi are ours,

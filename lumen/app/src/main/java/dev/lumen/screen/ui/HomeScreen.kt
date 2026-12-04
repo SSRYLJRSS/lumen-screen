@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -218,7 +220,6 @@ fun HomeScreen(context: Context) {
             val cdpi = if (canvasDpi > 0) canvasDpi else (d0?.densityDpi ?: 0)
             if (cw > 0 && ch > 0) { svc.putExtra("width", cw); svc.putExtra("height", ch) }
             if (cdpi > 0) svc.putExtra("dpi", cdpi)
-            if (d0 != null) svc.putExtra("refreshHz", d0.refresh)
             runCatching { context.startForegroundService(svc) }
             mirrorOn = true
             log = "镜像已开启 → 显示 $id"
@@ -523,7 +524,7 @@ private fun SmallNavCard(title: String, subtitle: String, modifier: Modifier, on
 private fun BottomBar(tab: Int, onSelect: (Int) -> Unit) {
     val items = listOf("home" to "投屏", "settings" to "设置")
     Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
-        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+        Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             items.forEachIndexed { i, (icon, label) ->
                 val sel = tab == i
                 val tint = if (sel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
@@ -935,7 +936,7 @@ private fun AppsTab(
     val filtered = remember(q, apps) {
         if (q.isBlank()) apps else apps.filter { it.label.contains(q, true) || it.pkg.contains(q, true) }
     }
-    Column(Modifier.fillMaxSize().padding(20.dp)) {
+    Column(Modifier.fillMaxSize().padding(20.dp).imePadding()) {
         Text("应用投屏", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
         Text(
             if (extId == null) "未连接外接显示器：接好后可把单个应用投到外接屏"

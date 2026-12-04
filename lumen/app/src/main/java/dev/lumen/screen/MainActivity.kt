@@ -17,6 +17,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import dev.lumen.screen.theme.LumenTheme
 import dev.lumen.screen.ui.HomeScreen
 import rikka.shizuku.Shizuku
@@ -25,6 +26,7 @@ class MainActivity : ComponentActivity() {
     private var extendPresentation: Presentation? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         // Allow calling @hide framework APIs (e.g. Display.getUniqueId) used for F3 input routing.
         try {

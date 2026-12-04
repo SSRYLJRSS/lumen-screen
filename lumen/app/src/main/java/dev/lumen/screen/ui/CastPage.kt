@@ -8,6 +8,7 @@ import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -153,7 +154,8 @@ fun CastTab(
                     Text(
                         if (ext != null) "${ext.width}×${ext.height} · ${"%.0f".format(ext.refresh)}Hz · ${ext.densityDpi}dpi"
                         else "用 USB-C 扩展坞连接 HDMI 显示器",
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                 }
                 if (ext != null) LumenIcon("cast", MaterialTheme.colorScheme.primary, size = 24.dp)
@@ -178,14 +180,14 @@ fun CastTab(
                 Spacer(Modifier.height(6.dp))
                 val presets = CanvasPresets.resolution(ext)
                 val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
-                SegC(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx -> val p = presets[idx].second; onCanvasPreset(p.first, p.second) }
+                ChipRow(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx -> val p = presets[idx].second; onCanvasPreset(p.first, p.second) }
                 if (ext != null && CanvasPresets.isFallback(ext)) Text("未能读取外接屏支持模式，暂用常用分辨率候选", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 Text("DPI（清晰度）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
                 val dpiPresets = CanvasPresets.dpi(ext)
                 val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
-                SegC(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
+                ChipRow(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
                 Spacer(Modifier.height(6.dp))
                 Text("外接屏刷新率以实际为准；部分机型受系统限制。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -210,14 +212,14 @@ fun CastTab(
                 Spacer(Modifier.height(6.dp))
                 val presets = CanvasPresets.resolution(ext)
                 val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
-                SegC(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx -> val p = presets[idx].second; onCanvasPreset(p.first, p.second) }
+                ChipRow(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx -> val p = presets[idx].second; onCanvasPreset(p.first, p.second) }
                 if (ext != null && CanvasPresets.isFallback(ext)) Text("未能读取外接屏支持模式，暂用常用分辨率候选", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 Text("DPI（清晰度）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
                 val dpiPresets = CanvasPresets.dpi(ext)
                 val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
-                SegC(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
+                ChipRow(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
                 Spacer(Modifier.height(6.dp))
                 Text("小分辨率会自动放大铺满外接屏。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -290,6 +292,31 @@ private fun StatusDotC(color: Color, size: androidx.compose.ui.unit.Dp = 10.dp) 
 private fun PbtnC(text: String, onClick: () -> Unit, enabled: Boolean = true) {
     Button(onClick = onClick, enabled = enabled, shape = RoundedCornerShape(26.dp), modifier = Modifier.fillMaxWidth().height(52.dp)) {
         Text(text, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+@Composable
+private fun ChipRow(options: List<String>, selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
+    Row(
+        modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        options.forEachIndexed { i, label ->
+            val sel = i == selected
+            Surface(
+                color = if (sel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(11.dp),
+                modifier = Modifier.clickable { onSelect(i) }
+            ) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (sel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                )
+            }
+        }
     }
 }
 

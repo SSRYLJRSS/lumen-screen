@@ -6,6 +6,7 @@ package dev.lumen.core.display;
 
 import android.content.Context;
 import android.hardware.display.DisplayManager;
+import android.util.DisplayMetrics;
 import android.view.Display;
 
 import java.util.ArrayList;
@@ -140,7 +141,12 @@ public final class DisplayRepository {
                 i.refresh = d.getRefreshRate();
             }
             try {
-                i.densityDpi = ctx.createDisplayContext(d).getResources().getDisplayMetrics().densityDpi;
+                DisplayMetrics dmMetrics = new DisplayMetrics();
+                d.getRealMetrics(dmMetrics);
+                i.densityDpi = dmMetrics.densityDpi;
+                if (i.densityDpi <= 0) {
+                    i.densityDpi = ctx.createDisplayContext(d).getResources().getDisplayMetrics().densityDpi;
+                }
             } catch (Throwable t) {
                 i.densityDpi = 0;
             }

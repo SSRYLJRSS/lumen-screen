@@ -74,10 +74,9 @@ fun LumenIcon(name: String, tint: Color, modifier: Modifier = Modifier, size: Dp
                 drawRoundRect(tint, topLeft = Offset(0.14f * w, 0.20f * h), size = Size(0.48f * w, 0.34f * h),
                     cornerRadius = CornerRadius(w * 0.06f), style = stroke)
                 drawCircle(tint, radius = 0.045f * w, center = Offset(0.22f * w, 0.74f * h))
-                ln(0.30f, 0.74f, 0.30f, 0.74f)
                 drawArc(tint, 270f, 90f, false, topLeft = Offset(0.17f * w, 0.55f * h),
                     size = Size(0.40f * w, 0.40f * h), style = stroke)
-                ln(0.62f, 0.62f, 0.62f, 0.40f * h + 0.0f)
+                ln(0.62f, 0.40f, 0.62f, 0.62f)
             }
             "keyboard" -> {
                 drawRoundRect(tint, topLeft = Offset(0.12f * w, 0.30f * h), size = Size(0.76f * w, 0.40f * h),

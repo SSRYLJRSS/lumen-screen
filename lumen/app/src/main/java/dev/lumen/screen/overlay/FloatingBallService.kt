@@ -173,8 +173,13 @@ class FloatingBallService : Service() {
                         longPress = null
                     }
                     if (moved) {
-                        lp.x = initX + dx
-                        lp.y = initY + dy
+                        val b = if (android.os.Build.VERSION.SDK_INT >= 30)
+                            wm.currentWindowMetrics.bounds
+                        else android.graphics.Rect(0, 0, resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels)
+                        val maxX = (b.width() - size).coerceAtLeast(0)
+                        val maxY = (b.height() - size).coerceAtLeast(0)
+                        lp.x = (initX + dx).coerceIn(0, maxX)
+                        lp.y = (initY + dy).coerceIn(0, maxY)
                         try {
                             wm.updateViewLayout(v, lp)
                         } catch (_: Exception) {

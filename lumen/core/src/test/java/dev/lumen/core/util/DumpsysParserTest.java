@@ -34,4 +34,11 @@ public class DumpsysParserTest {
         assertEquals("", DumpsysParser.parseUniqueId(DUMP, 9));
         assertFalse(DumpsysParser.parseCanHostTasks(DUMP, 9));
     }
+
+    @Test
+    public void parseTypeExternalAndInternal() {
+        assertEquals(2, DumpsysParser.parseType(DUMP, 2));
+        assertEquals(1, DumpsysParser.parseType(DUMP, 0));
+        assertEquals(-1, DumpsysParser.parseType(DUMP, 9));
+    }
 }

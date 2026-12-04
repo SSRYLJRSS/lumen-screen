@@ -47,4 +47,29 @@ public final class DumpsysParser {
         }
         return false;
     }
+
+    /** Parses the AOSP display type keyword for {@code displayId}. Returns -1 when not found. */
+    public static int parseType(String dump, int displayId) {
+        if (dump == null) {
+            return -1;
+        }
+        Pattern pId = Pattern.compile("displayId\\s+" + displayId + "\\s*,");
+        Pattern pType = Pattern.compile("type\\s+(INTERNAL|EXTERNAL|WIFI|OVERLAY|VIRTUAL|UNKNOWN)");
+        for (String line : dump.split("\n")) {
+            if (pId.matcher(line).find()) {
+                Matcher m = pType.matcher(line);
+                if (m.find()) {
+                    switch (m.group(1)) {
+                        case "INTERNAL": return 1;
+                        case "EXTERNAL": return 2;
+                        case "WIFI": return 3;
+                        case "OVERLAY": return 4;
+                        case "VIRTUAL": return 5;
+                        default: return 0;
+                    }
+                }
+            }
+        }
+        return -1;
+    }
 }

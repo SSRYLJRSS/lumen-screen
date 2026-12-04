@@ -1,6 +1,23 @@
 # Changelog
 
-Lumen（流明）· 开源小米平板有线投屏 / 扩展显示 App · GPL-3.0
+Lumen（流明）· 开源 Android（HyperOS）有线投屏 / 扩展显示 App · GPL-3.0
+
+## [v0.22.0] - 2026-12-04
+### Fixed（机型通用性）
+- 显示类型判定按 AOSP 常量修正：`TYPE_EXTERNAL=2 / TYPE_WIFI=3 / TYPE_OVERLAY=4 / TYPE_VIRTUAL=5`（原误把 `type==4` 当虚拟）；外接屏选择改为**类型优先**（getType 反射→dumpsys 兜底→未知不误选），并统一到 `DisplayRepository.findExternal/pickExternal` 单一来源。
+- 包名不再硬编码（`pm grant` 取 `ctx.getPackageName()`），改名/换 flavor 不再失效。
+- 调试入口（`diag`）仅 debug 可触发；文案去除"小米平板""固定 60Hz/2560×1440"等单机假设，改为实测/中性。
+- 新增纯 JVM 单测 `DisplayClassifierTest` / `DumpsysParser.parseType`。
+### Build
+- versionCode 22 / 0.22.0。
+
+## [v0.21.0] - 2026-12-01
+### Changed
+- 2 底栏布局重构：投屏 / 设置分页，模式驱动内容，新增 `CastPage` 与顶部模式下拉。
+
+## [v0.20.0] - 2026-11-28
+### Changed
+- 无线投屏入口改用系统 Cast 屏幕选择（P2 R1）。
 
 ## [v0.19.0] - 2026-11-06
 ### Changed

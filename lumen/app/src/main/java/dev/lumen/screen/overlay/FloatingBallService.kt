@@ -65,20 +65,10 @@ class FloatingBallService : Service() {
         addBall()
     }
 
-    /** P1-9: never pick a virtual display; prefer a presentation (external) display. */
+    /** Single source of truth: never pick a virtual / wifi / overlay / internal display. */
     private fun resolveExternalId(): Int {
         return try {
-            val dm = getSystemService(DISPLAY_SERVICE) as android.hardware.display.DisplayManager
-            dm.displays.firstOrNull { d ->
-                if (d.displayId == 0) return@firstOrNull false
-                val type = try {
-                    android.view.Display::class.java.getMethod("getType").invoke(d) as? Int ?: -1
-                } catch (_: Throwable) {
-                    -1
-                }
-                if (type == 4) return@firstOrNull false // virtual
-                (d.flags and android.view.Display.FLAG_PRESENTATION) != 0 || type == 2
-            }?.displayId ?: -1
+            dev.lumen.core.display.DisplayRepository.findExternal(this)?.id ?: -1
         } catch (_: Throwable) {
             -1
         }

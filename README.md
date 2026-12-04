@@ -1,8 +1,8 @@
 # Lumen（流明）
 
-> 面向小米平板（HyperOS 4+ / Android 17）的开源**有线投屏**应用：
+> 面向澎湃 HyperOS / Android 的手机与平板（USB-C DP Alt Mode）的开源**有线投屏**应用：
 > **USB‑C DP Alt Mode → 扩展坞 → HDMI 显示器**。
-> 许可 **GPL‑3.0** · 包名 `dev.lumen.screen` · 当前版本 **v0.20.0-m1**（可安装 debug APK）。
+> 许可 **GPL‑3.0** · 包名 `dev.lumen.screen` · 当前版本 **v0.22.0**（构建产物不入库，见 Releases / 本地构建）。
 
 ## 现在是什么状态
 

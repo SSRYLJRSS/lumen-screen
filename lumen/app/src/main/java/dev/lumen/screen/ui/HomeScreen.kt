@@ -142,8 +142,8 @@ fun HomeScreen(context: Context) {
             lastCls = sp.getString("lastCls", "") ?: ""
             lastLabel = sp.getString("lastLabel", "") ?: ""
             if (selId == null || d.none { it.id == selId }) {
-                selId = (d.firstOrNull { it.external && !it.virtual }
-                    ?: d.firstOrNull { !it.virtual })?.id
+                selId = DisplayRepository.pickExternal(d)?.id
+                    ?: d.firstOrNull { !it.virtual }?.id
             }
             loading = false
         }
@@ -175,7 +175,7 @@ fun HomeScreen(context: Context) {
         context.getSharedPreferences("lumen", Context.MODE_PRIVATE).edit()
             .putString("lastPkg", app.pkg).putString("lastCls", app.cls).putString("lastLabel", app.label).apply()
         lastPkg = app.pkg; lastCls = app.cls; lastLabel = app.label
-        val e0 = displays.firstOrNull { it.external && !it.virtual }
+        val e0 = DisplayRepository.pickExternal(displays)
         if (e0 != null && displayId == e0.id) {
             val svc = Intent(context, ExtendService::class.java)
             svc.putExtra("component", app.pkg + "/" + app.cls)
@@ -233,7 +233,7 @@ fun HomeScreen(context: Context) {
             val svc = Intent(context, WirelessService::class.java)
             svc.putExtra("code", res.resultCode)
             svc.putExtra("data", data)
-            val e0 = displays.firstOrNull { it.external && !it.virtual }
+            val e0 = DisplayRepository.pickExternal(displays)
             val w = if (canvasW > 0) canvasW else (e0?.width ?: 1280)
             val h = if (canvasH > 0) canvasH else (e0?.height ?: 720)
             val dp = if (canvasDpi > 0) canvasDpi else (e0?.densityDpi ?: 320)
@@ -298,7 +298,7 @@ fun HomeScreen(context: Context) {
         }
     }
 
-    val ext = displays.firstOrNull { it.external && !it.virtual }
+    val ext = DisplayRepository.pickExternal(displays)
     val sel = displays.firstOrNull { it.id == selId } ?: ext ?: displays.firstOrNull { !it.virtual }
     val bg = MaterialTheme.colorScheme.background
 
@@ -634,7 +634,7 @@ private fun HomeTab(
     onAudioExternal: () -> Unit,
     onAudioBuiltin: () -> Unit
 ) {
-    val ext = displays.firstOrNull { it.external && !it.virtual }
+    val ext = DisplayRepository.pickExternal(displays)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -689,7 +689,7 @@ private fun HomeTab(
             val dpiPresets = listOf("跟随外接屏" to 0, "240" to 240, "320" to 320, "480" to 480)
             val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
             Segmented(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
-            Text("刷新率：外接 2560×1440 固定 60Hz（HyperOS 锁定）；选 1080p 可尝试更高刷新（实验）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+            Text("刷新率与分辨率以外接屏实测为准；部分机型外接屏刷新率受系统限制，本页仅调整投屏画布。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
             Spacer(Modifier.height(16.dp))
             PrimaryButton(
                 text = when {
@@ -1045,7 +1045,7 @@ private fun SettingsTab(
                 }
             }) { Text("GitHub：github.com/SSRYLJRSS/lumen-screen", style = MaterialTheme.typography.labelMedium, color = AccentBlue) }
             Spacer(Modifier.height(8.dp))
-            Text("小米平板有线投屏 / 扩展显示。系统层思路参考 android-display-extend（GPL-3.0）。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("手机 / 平板 有线投屏 · 扩展显示。系统层思路参考 android-display-extend（GPL-3.0）。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(24.dp))
     }

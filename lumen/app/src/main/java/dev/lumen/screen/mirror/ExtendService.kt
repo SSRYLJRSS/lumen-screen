@@ -71,10 +71,11 @@ class ExtendService : Service() {
             return START_NOT_STICKY
         }
 
+        // Single source of truth for the external target (physical TYPE_EXTERNAL only; never
+        // a virtual / wifi / overlay / internal display).
+        val extInfo = dev.lumen.core.display.DisplayRepository.findExternal(this)
         val dm = getSystemService(DISPLAY_SERVICE) as DisplayManager
-        val disp = dm.displays.firstOrNull {
-            it.displayId != Display.DEFAULT_DISPLAY && (it.flags and Display.FLAG_PRESENTATION) != 0
-        } ?: dm.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY }
+        val disp = extInfo?.let { dm.getDisplay(it.id) }
         if (disp == null) {
             toast("未检测到外接显示器")
             stopSelf()

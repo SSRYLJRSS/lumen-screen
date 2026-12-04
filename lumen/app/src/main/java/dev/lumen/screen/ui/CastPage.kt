@@ -88,7 +88,7 @@ fun CastTab(
     onAudioExternal: () -> Unit,
     onAudioBuiltin: () -> Unit
 ) {
-    val ext = displays.firstOrNull { it.external && !it.virtual }
+    val ext = DisplayRepository.pickExternal(displays)
     var menuOpen by remember { mutableStateOf(false) }
     val modeName = if (mode == 1) "镜像投屏" else "虚拟屏投屏"
 
@@ -186,7 +186,7 @@ fun CastTab(
                 val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
                 SegC(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
                 Spacer(Modifier.height(6.dp))
-                Text("外接屏固定 60Hz（HyperOS 锁定）。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("外接屏刷新率以实际为准；部分机型受系统限制。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(16.dp))
             PbtnC(

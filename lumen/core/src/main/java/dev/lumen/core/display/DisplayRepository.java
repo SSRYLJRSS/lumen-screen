@@ -14,6 +14,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.lumen.core.shell.Shell;
+import dev.lumen.core.util.DisplayClassifier;
+import dev.lumen.core.util.DumpsysParser;
 
 /** Enumerates logical displays via the framework DisplayManager (no Shizuku needed). */
 public final class DisplayRepository {
@@ -39,12 +41,16 @@ public final class DisplayRepository {
         public int id;
         public String name = "";
         public boolean external;
+        public boolean virtual;
+        /** Raw AOSP Display type (DisplayClassifier.TYPE_*), or -1 if unknown. */
+        public int type = -1;
+        /** Whether the display advertises Display.FLAG_PRESENTATION. */
+        public boolean presentation;
         public int width;
         public int height;
         public float refresh;
         public int densityDpi;
         public String uniqueId = "";
-        public boolean virtual;
         public List<ModeInfo> modes = new ArrayList<>();
 
         @Override
@@ -97,25 +103,32 @@ public final class DisplayRepository {
         if (dm == null) {
             return out;
         }
+        String dump = null;
+        boolean dumpTried = false;
         for (Display d : dm.getDisplays()) {
             Info i = new Info();
             i.id = d.getDisplayId();
             i.name = String.valueOf(d.getName());
-            int type = -1;
-            try {
-                Object t = Display.class.getMethod("getType").invoke(d);
-                if (t instanceof Integer) {
-                    type = (Integer) t;
-                }
-            } catch (Throwable ignored) {
-            }
+            int type = readType(d);
             boolean present = (d.getFlags() & Display.FLAG_PRESENTATION) != 0;
-            // Hidden constants read reflectively: TYPE_EXTERNAL = 2, TYPE_VIRTUAL = 4.
-            // Virtual displays must NOT be offered as F2/F3 targets: binding input to one strands
-            // the pointer on an invisible screen.
-            i.virtual = (type == 4)
-                    || (type < 0 && !present && d.getDisplayId() != Display.DEFAULT_DISPLAY);
-            i.external = (type == 2) || (present && !i.virtual);
+            if (type < 0) {
+                if (!dumpTried) {
+                    dumpTried = true;
+                    try {
+                        dump = Shell.exec("dumpsys display");
+                    } catch (Throwable ignored) {
+                    }
+                }
+                type = DumpsysParser.parseType(dump, i.id);
+            }
+            i.type = type;
+            i.presentation = present;
+            // AOSP: TYPE_INTERNAL=1, TYPE_EXTERNAL=2, TYPE_WIFI=3, TYPE_OVERLAY=4, TYPE_VIRTUAL=5.
+            // Only a real TYPE_EXTERNAL display is a valid F2/F3 target. Virtual / wifi / overlay /
+            // internal / unknown-type displays are never offered (binding input to a virtual display
+            // strands the pointer on an invisible screen).
+            i.virtual = DisplayClassifier.isVirtual(type);
+            i.external = DisplayClassifier.isExternal(type);
             Display.Mode m = d.getMode();
             if (m != null) {
                 i.width = m.getPhysicalWidth();
@@ -147,5 +160,46 @@ public final class DisplayRepository {
             out.add(i);
         }
         return out;
+    }
+
+    /** Hidden {@code Display.getType()}: reflection; returns -1 when unavailable. */
+    private static int readType(Display d) {
+        try {
+            Object t = Display.class.getMethod("getType").invoke(d);
+            if (t instanceof Integer) {
+                return (Integer) t;
+            }
+        } catch (Throwable ignored) {
+        }
+        return -1;
+    }
+
+    /**
+     * Single source of truth for the F2/F3 target display: the best physical external monitor.
+     * Returns null when none can be determined; callers must treat that as "no external display"
+     * and must NOT fall back to a non-external display.
+     */
+    public static Info findExternal(Context ctx) {
+        return pickExternal(list(ctx));
+    }
+
+    /**
+     * Selects the best physical external display from an already-enumerated list (see
+     * {@link DisplayClassifier#selectExternal}). Returns null when none is usable. UI code that
+     * already holds {@code list(ctx)} should reuse this instead of re-implementing the predicate.
+     */
+    public static Info pickExternal(List<Info> all) {
+        int n = all.size();
+        int[] types = new int[n];
+        boolean[] pres = new boolean[n];
+        int[] ids = new int[n];
+        for (int k = 0; k < n; k++) {
+            Info i = all.get(k);
+            types[k] = i.type;
+            pres[k] = i.presentation;
+            ids[k] = i.id;
+        }
+        int idx = DisplayClassifier.selectExternal(types, pres, ids);
+        return idx < 0 ? null : all.get(idx);
     }
 }

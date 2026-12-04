@@ -18,7 +18,7 @@ import dev.lumen.core.shell.Shell;
 public final class Permissions {
     private static volatile boolean granted = false;
     private static final String PERM = "android.permission.WRITE_SECURE_SETTINGS";
-    private static final String CMD = "pm grant dev.lumen.screen " + PERM;
+    private static volatile String cachedPkg;
 
     private Permissions() {
     }
@@ -40,10 +40,21 @@ public final class Permissions {
         if (granted && ctx == null) {
             return "grant:cached";
         }
+        // Resolve the real package name lazily (never hardcode the applicationId; a rename / flavor
+        // / rebrand must not break the grant). Fail safely if we cannot obtain it.
+        String pkg = cachedPkg;
+        if (pkg == null && ctx != null) {
+            pkg = ctx.getPackageName();
+            cachedPkg = pkg;
+        }
+        if (pkg == null || pkg.isEmpty()) {
+            return "grant:FAILED（无法确定应用包名：ctx 为空）";
+        }
         // Try to grant via Shizuku shell, then root. Shell already tries Shizuku first.
+        String cmd = "pm grant " + pkg + " " + PERM;
         String out;
         try {
-            out = Shell.exec(CMD);
+            out = Shell.exec(cmd);
         } catch (Throwable t) {
             out = "ERR " + t;
         }

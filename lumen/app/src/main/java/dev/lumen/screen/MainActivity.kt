@@ -7,6 +7,7 @@ package dev.lumen.screen
 import android.app.Presentation
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.hardware.display.DisplayManager
 import android.view.Display
@@ -51,19 +52,25 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        intent?.getStringExtra("diag")?.let { runDiag(it) }
+        intent?.getStringExtra("diag")?.let { if (isDebuggable()) runDiag(it) }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        intent.getStringExtra("diag")?.let { runDiag(it) }
+        intent.getStringExtra("diag")?.let { if (isDebuggable()) runDiag(it) }
     }
+
+    private fun isDebuggable(): Boolean =
+        (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
     private fun runExtendView() {
         try {
             val dm = getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
             val disp = dm.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY } ?: return
+            val dmode = disp.mode
+            val dw = dmode?.physicalWidth?.takeIf { it > 0 } ?: 1280
+            val dh = dmode?.physicalHeight?.takeIf { it > 0 } ?: 720
             val ctx = createDisplayContext(disp)
             val sv = SurfaceView(ctx)
             val pres = Presentation(ctx, disp)
@@ -71,7 +78,7 @@ class MainActivity : ComponentActivity() {
             sv.holder.addCallback(object : SurfaceHolder.Callback {
                 override fun surfaceCreated(h: SurfaceHolder) {
                     Thread {
-                        dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-extend", 1280, 720, 240, h.surface)
+                        dev.lumen.core.shizuku.ShizukuBridge.createTrustedVirtualDisplay("lumen-extend", dw, dh, 240, h.surface)
                         val id = dev.lumen.core.shizuku.ShizukuBridge.sLastDisplayId
                         val out = if (id > 0) dev.lumen.core.shell.RootShell.exec("am start --display $id -n com.android.settings/.Settings") else "noid"
                         android.util.Log.i("LumenDiag", "extendview displayId=$id am=" + out.trim().take(160))

@@ -1,6 +1,6 @@
 # Lumen（流明）
 
-> 开源、免费的小米平板（HyperOS）**USB-C 有线投屏 / 扩展显示** App —— 经 DP Alt Mode → 扩展坞 → HDMI 显示器，把平板投到真实显示器，支持显示参数调节、单应用投屏、悬浮球一键切换键鼠焦点。
+> 开源、免费的 Android（HyperOS）**USB-C 有线投屏 / 扩展显示** App —— 经 DP Alt Mode → 扩展坞 → HDMI 显示器，把平板投到真实显示器，支持显示参数调节、单应用投屏、悬浮球一键切换键鼠焦点。
 
 **许可证：GPL-3.0-or-later** · 无 Windows/PC 端组件 · 需要 Shizuku（键鼠切换）与 root（显示参数/启动应用）
 
@@ -17,7 +17,7 @@
 ## 状态
 
 - ✅ 设计阶段文档齐全：PRD、技术架构设计（含 ADR）、UI 规范、开发计划与任务拆分、AI 协作开发规范。
-- ✅ G1 硬件验证通过（小米平板 6 Pro：DP Alt Mode，外接屏 `canHoldTasks=true`，扩展实测成功）。
+- ✅ G1 硬件验证通过（参考机型 小米平板 6 Pro：DP Alt Mode，外接屏 `canHoldTasks=true`，扩展实测成功）。
 - ✅ G2 构建骨架通过（三模块）。
 - 🚧 M1 功能实现进行中：F1 / F2 / F3 主体已实现并构建通过，**待真机 G3 验收**。
 

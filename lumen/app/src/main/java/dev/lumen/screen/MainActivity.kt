@@ -134,6 +134,16 @@ class MainActivity : ComponentActivity() {
                         startForegroundService(svc)
                         "extendservice start requested"
                     }
+                    "audiocli" -> {
+                        val out = dev.lumen.core.shell.RootShell.exec("CLASSPATH=" + packageCodePath + " app_process /system/bin dev.lumen.core.audio.AudioCli " + (intent?.getStringExtra("arg") ?: "ext"))
+                        out.trim()
+                    }
+                    "audiomethods" -> {
+                        val out = dev.lumen.core.shell.RootShell.exec("CLASSPATH=" + packageCodePath + " app_process /system/bin dev.lumen.core.audio.AudioCli methods")
+                        out.trim()
+                    }
+                    "audioext" -> dev.lumen.core.display.AudioRoute.toExternal(this)
+                    "audiobuiltin" -> dev.lumen.core.display.AudioRoute.toBuiltin(this)
                     else -> "unknown diag: $kind"
                 }
             } catch (t: Throwable) {

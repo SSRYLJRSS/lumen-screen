@@ -101,8 +101,15 @@ class MirrorService : Service() {
                 setContentView(sv)
                 sv.holder.addCallback(object : SurfaceHolder.Callback {
                     override fun surfaceCreated(h: SurfaceHolder) {
+                        // Pin the buffer to the canvas so a canvas smaller than the panel still fills.
+                        try { h.setFixedSize(canvasW, canvasH) } catch (_: Throwable) {}
                         if (virtualDisplay == null) {
                             virtualDisplay = createCanvas(mp, h.surface, canvasW, canvasH, canvasDpi, canvasRefresh)
+                            if (virtualDisplay == null) {
+                                android.util.Log.i("LumenMirror", "createVirtualDisplay failed")
+                                toast("镜像启动失败：请检查录屏授权")
+                                mainHandler.post { teardownCapture() }
+                            }
                         } else {
                             // P0-4: one token -> one createVirtualDisplay; reuse via setSurface.
                             try { virtualDisplay?.surface = h.surface } catch (_: Throwable) {}
@@ -169,6 +176,10 @@ class MirrorService : Service() {
         }
         presentation = null
         stopSelf()
+    }
+
+    private fun toast(msg: String) {
+        try { android.widget.Toast.makeText(applicationContext, msg, android.widget.Toast.LENGTH_LONG).show() } catch (_: Throwable) {}
     }
 
     private fun startForegroundCompat() {

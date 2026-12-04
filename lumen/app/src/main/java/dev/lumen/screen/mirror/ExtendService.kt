@@ -22,53 +22,120 @@ import android.view.Display
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.Toast
+import dev.lumen.core.input.InputRouter
 import dev.lumen.core.shell.RootShell
 import dev.lumen.core.shizuku.ShizukuBridge
 
 /**
  * Extend mode: create a Shizuku TRUSTED non-projection virtual display (canHostTasks) and render it
  * onto the external display via a full-screen Presentation+SurfaceView, then host a target app on it
- * (tablet stays independent). Canvas defaults to the external display real metrics so it fills.
+ * (tablet stays independent).
+ *
+ * P0 fixes (2026-12-04):
+ *  - teardownSession() at the top of onStartCommand: switching target / re-entry never stacks a 2nd
+ *    Presentation nor leaks a VirtualDisplay (fixes "不关整个 App 就不能切换").
+ *  - Verify Shizuku.available() && hasPermission() BEFORE showing anything: on failure we never leave
+ *    a black Presentation on the external screen (fixes one black-screen cause).
+ *  - The SurfaceView buffer is pinned to the chosen canvas via setFixedSize; the compositor scales it
+ *    to the full panel, so a canvas smaller than the panel still fills (fixes black-band/black area).
  */
 class ExtendService : Service() {
     private val mainHandler = Handler(Looper.getMainLooper())
-    private var presentation: Presentation? = null
-    private var surfaceView: SurfaceView? = null
-    private var displayId = -1
+    @Volatile private var presentation: Presentation? = null
+    @Volatile private var surfaceView: SurfaceView? = null
+    @Volatile private var displayId = -1
+    /** Monotonic session id so a late surfaceCreated/thread from an old session can self-cancel. */
+    @Volatile private var sessionSeq = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForegroundCompat()
         val component = intent?.getStringExtra("component")
-        if (component.isNullOrBlank()) { stopSelf(); return START_NOT_STICKY }
+        if (component.isNullOrBlank()) {
+            teardownSession()
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
+        // Invalidate any in-flight old session first, then tear down the previous one.
+        val mySession = ++sessionSeq
+        teardownSession()
+
+        if (!(ShizukuBridge.available() && ShizukuBridge.hasPermission())) {
+            Log.i(TAG, "Shizuku not ready: available=" + ShizukuBridge.available() + " perm=" + ShizukuBridge.hasPermission())
+            toast("Shizuku 未运行或未授权：请先启动 Shizuku 并授权 Lumen")
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
         val dm = getSystemService(DISPLAY_SERVICE) as DisplayManager
-        val disp = dm.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY && (it.flags and Display.FLAG_PRESENTATION) != 0 }
-            ?: dm.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY }
-        if (disp == null) { stopSelf(); return START_NOT_STICKY }
+        val disp = dm.displays.firstOrNull {
+            it.displayId != Display.DEFAULT_DISPLAY && (it.flags and Display.FLAG_PRESENTATION) != 0
+        } ?: dm.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY }
+        if (disp == null) {
+            toast("未检测到外接显示器")
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
         val metrics = DisplayMetrics()
         try { disp.getRealMetrics(metrics) } catch (t: Throwable) { metrics.setTo(resources.displayMetrics) }
-        val w = intent?.getIntExtra("width", 0)?.takeIf { it > 0 } ?: metrics.widthPixels
-        val h = intent?.getIntExtra("height", 0)?.takeIf { it > 0 } ?: metrics.heightPixels
-        val dpi = intent?.getIntExtra("dpi", 0)?.takeIf { it > 0 } ?: metrics.densityDpi
+        val panelW = metrics.widthPixels
+        val panelH = metrics.heightPixels
+        val panelDpi = metrics.densityDpi
+        val cw = intent?.getIntExtra("width", 0)?.takeIf { it > 0 } ?: panelW
+        val ch = intent?.getIntExtra("height", 0)?.takeIf { it > 0 } ?: panelH
+        val cdpi = intent?.getIntExtra("dpi", 0)?.takeIf { it > 0 } ?: panelDpi
+
         mainHandler.post {
+            if (mySession != sessionSeq) return@post
             try {
                 val ctx = createDisplayContext(disp)
+                val root = FrameLayout(ctx)
                 val sv = SurfaceView(ctx)
+                root.addView(
+                    sv,
+                    FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+                )
                 val pres = Presentation(ctx, disp)
-                pres.setContentView(sv, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                pres.setContentView(
+                    root,
+                    ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+                )
                 sv.holder.addCallback(object : SurfaceHolder.Callback {
                     override fun surfaceCreated(holder: SurfaceHolder) {
+                        // Pin the buffer to the canvas; the view stays panel-sized so it scales to fill.
+                        try { holder.setFixedSize(cw, ch) } catch (_: Throwable) {}
                         Thread {
-                            ShizukuBridge.createTrustedVirtualDisplay("lumen-extend", w, h, dpi, holder.surface)
-                            displayId = ShizukuBridge.sLastDisplayId
-                            if (displayId > 0) activeDisplayId = displayId
-                            val pkg = component.substringBefore('/')
-                            val out = if (displayId > 0) {
+                            if (mySession != sessionSeq) return@Thread
+                            ShizukuBridge.createTrustedVirtualDisplay("lumen-extend", cw, ch, cdpi, holder.surface)
+                            val id = ShizukuBridge.sLastDisplayId
+                            if (id <= 0) {
+                                Log.i(TAG, "createTrustedVirtualDisplay failed: " + ShizukuBridge.sLastError)
+                                toast("创建虚拟屏失败：请检查 Shizuku 是否已授权")
+                                mainHandler.post { teardownSession(); stopSelf() }
+                                return@Thread
+                            }
+                            displayId = id
+                            activeDisplayId = id
+                            if (component == "##desktop##") {
+                                val out = RootShell.exec("am start --display " + id + " -a android.intent.action.MAIN -c android.intent.category.HOME")
+                                Log.i(TAG, "displayId=" + id + " whole-desktop am=" + out.trim().take(160))
+                            } else {
+                                val pkg = component.substringBefore('/')
                                 RootShell.exec("am force-stop " + pkg)
-                                RootShell.exec("am start --display $displayId -n $component")
-                            } else "noid"
-                            Log.i("LumenExtend", "displayId=$displayId comp=$component am=" + out.trim().take(160))
+                                val out = RootShell.exec("am start --display " + id + " -n " + component)
+                                Log.i(TAG, "displayId=" + id + " comp=" + component + " am=" + out.trim().take(160))
+                            }
                         }.start()
                     }
                     override fun surfaceChanged(holder: SurfaceHolder, f: Int, ww: Int, hh: Int) {}
@@ -77,12 +144,30 @@ class ExtendService : Service() {
                 pres.show()
                 presentation = pres
                 surfaceView = sv
-                Log.i("LumenExtend", "presentation shown on ${disp.displayId} ${w}x${h}@${dpi}dpi")
+                Log.i(TAG, "presentation shown on " + disp.displayId + " canvas=" + cw + "x" + ch + " panel=" + panelW + "x" + panelH + "@" + panelDpi + "dpi")
             } catch (t: Throwable) {
-                Log.i("LumenExtend", "ERR $t")
+                Log.i(TAG, "ERR " + t)
+                toast("扩展投屏失败：" + (t.message ?: ""))
+                teardownSession()
+                stopSelf()
             }
         }
         return START_NOT_STICKY
+    }
+
+    /** Dismiss the current Presentation, release the trusted VD, and reset input. Idempotent. */
+    private fun teardownSession() {
+        try { presentation?.dismiss() } catch (_: Throwable) {}
+        presentation = null
+        surfaceView = null
+        try { ShizukuBridge.releaseTrustedVirtualDisplay() } catch (_: Throwable) {}
+        displayId = -1
+        activeDisplayId = -1
+        try { InputRouter.restoreAll(applicationContext) } catch (_: Throwable) {}
+    }
+
+    private fun toast(msg: String) {
+        try { mainHandler.post { Toast.makeText(applicationContext, msg, Toast.LENGTH_LONG).show() } } catch (_: Throwable) {}
     }
 
     private fun startForegroundCompat() {
@@ -102,16 +187,13 @@ class ExtendService : Service() {
     }
 
     override fun onDestroy() {
-        try { presentation?.dismiss() } catch (_: Throwable) {}
-        presentation = null
-        surfaceView = null
-        try { ShizukuBridge.releaseTrustedVirtualDisplay() } catch (_: Throwable) {}
-        activeDisplayId = -1
-        try { dev.lumen.core.input.InputRouter.restoreAll(applicationContext) } catch (_: Throwable) {}
+        ++sessionSeq
+        teardownSession()
         super.onDestroy()
     }
 
     companion object {
+        private const val TAG = "LumenExtend"
         private const val CH_ID = "lumen_extend"
         private const val NOTI_ID = 97
         /** Display id of the current trusted virtual display, or -1. Used to route input to it. */

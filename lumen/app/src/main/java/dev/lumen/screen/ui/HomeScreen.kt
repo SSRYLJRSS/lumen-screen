@@ -314,10 +314,21 @@ fun HomeScreen(context: Context) {
                         onLaunch = { app -> val e = ext; if (e != null) launchTo(e.id, app) else log = "未连接外接显示器" },
                         onRelaunch = { val e = ext; if (e != null && lastPkg.isNotEmpty()) launchTo(e.id, AppRepository.App().also { it.pkg = lastPkg; it.cls = lastCls; it.label = lastLabel }) }
                     )
-                } else HomeTab(
+                } else CastTab(
                     displays = displays, loading = loading, hasRoot = hasRoot, shizukuOk = shizukuOk,
                     inputDevs = inputDevs, mode = mode, mirrorOn = mirrorOn, ballOn = ballOn,
                     onModeChange = { m -> mode = m; if (m == 0 && mirrorOn) stopMirror() },
+                    onWholeDesktop = {
+                        val e = ext
+                        if (e != null) {
+                            val svc = Intent(context, ExtendService::class.java)
+                            svc.putExtra("component", "##desktop##")
+                            if (canvasW > 0 && canvasH > 0) { svc.putExtra("width", canvasW); svc.putExtra("height", canvasH) }
+                            if (canvasDpi > 0) svc.putExtra("dpi", canvasDpi)
+                            runCatching { context.startForegroundService(svc) }
+                            log = "整桌面投到虚拟屏（实验）"
+                        }
+                    },
                     onPrimary = {
                         if (mode == 1) {
                             val e = ext
@@ -1027,6 +1038,12 @@ private fun SettingsTab(
             InfoLine("应用", "Lumen（流明）")
             InfoLine("版本", version)
             InfoLine("许可", "GPL-3.0-or-later")
+            Spacer(Modifier.height(4.dp))
+            TextButton(onClick = {
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/SSRYLJRSS/lumen-screen")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }) { Text("GitHub：github.com/SSRYLJRSS/lumen-screen", style = MaterialTheme.typography.labelMedium, color = AccentBlue) }
             Spacer(Modifier.height(8.dp))
             Text("小米平板有线投屏 / 扩展显示。系统层思路参考 android-display-extend（GPL-3.0）。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

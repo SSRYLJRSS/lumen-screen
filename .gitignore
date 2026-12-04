@@ -33,3 +33,8 @@ Thumbs.db
 *.log
 
 # NOTE: 源码与文档全部入库；APK/压缩包等大文件仅本地保留。
+builds/*.png
+builds/*.xml
+builds/*.txt
+builds/*.sh
+_archive/builds-dev-20261204/

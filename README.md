@@ -6,7 +6,7 @@
 
 ## 现在是什么状态
 
-- 已产出可运行 APK：[`builds/Lumen-v0.20.0-m1-debug.apk`](builds/Lumen-v0.20.0-m1-debug.apk)。
+- 构建产物（APK）不入库；Debug APK 请在本地 `cd lumen && ./gradlew.bat :app:assembleDebug` 生成，或见 GitHub Releases。
 - 依据 `lumen-research-20261123` 调查报告（手机/平板环境实测）修复了 P0/P1 缺陷，并按「克制极简 · 类 Apple」重做了整体 UI（见下「本轮更新」）。
 - 源码工程在 [`lumen/`](lumen/)（三模块 Gradle：:app / :core / :hidden-api-stub，自带 gradlew）。
 

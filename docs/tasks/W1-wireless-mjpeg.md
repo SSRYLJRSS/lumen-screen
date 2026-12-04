@@ -27,7 +27,7 @@
 - `GET /` 响应首部 `--frame / Content-Type: image/jpeg / Content-Length:38137` 后紧接 `FFD8 FFE0 ... JFIF`（有效 JPEG）；持续推流。
 - logcat：VirtualDisplay `lumen-wireless` ON，2560×1440，logicalId 13。
 - 截图：builds/lumen_r11_wireless.png（显示『停止无线投屏』与地址）。
-- UI 显示**真实局域网地址** `http://192.168.0.195:8099/`（与设备 `inet 192.168.0.195` 一致）并提供『复制地址』按钮；截图 builds/lumen_r12_wireless_ip.png。
+- UI 显示**真实局域网地址** `http://<设备局域网IP>:8099/`（与设备 `inet <设备局域网IP>` 一致）并提供『复制地址』按钮；截图 builds/lumen_r12_wireless_ip.png。
 
 ## 非目标
 - H.264/WebRTC（后续）、系统级 Miracast/Cast（ADR-0012 已否）。

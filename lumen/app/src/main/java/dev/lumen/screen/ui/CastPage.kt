@@ -176,13 +176,14 @@ fun CastTab(
             LumenCardC {
                 Text("画布分辨率", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                val presets = listOf("跟随外接屏" to (0 to 0), "1920×1080" to (1920 to 1080), "2560×1440" to (2560 to 1440), "3840×2160" to (3840 to 2160), "1280×720" to (1280 to 720))
+                val presets = CanvasPresets.resolution(ext)
                 val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
                 SegC(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx -> val p = presets[idx].second; onCanvasPreset(p.first, p.second) }
+                if (ext != null && CanvasPresets.isFallback(ext)) Text("未能读取外接屏支持模式，暂用常用分辨率候选", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 Text("DPI（清晰度）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                val dpiPresets = listOf("跟随外接屏" to 0, "240" to 240, "320" to 320, "480" to 480)
+                val dpiPresets = CanvasPresets.dpi(ext)
                 val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
                 SegC(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
                 Spacer(Modifier.height(6.dp))
@@ -207,13 +208,14 @@ fun CastTab(
             LumenCardC {
                 Text("虚拟屏分辨率", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                val presets = listOf("跟随外接屏" to (0 to 0), "1920×1080" to (1920 to 1080), "2560×1440" to (2560 to 1440), "3840×2160" to (3840 to 2160), "1280×720" to (1280 to 720))
+                val presets = CanvasPresets.resolution(ext)
                 val cur = presets.indexOfFirst { it.second.first == canvasW && it.second.second == canvasH }.let { if (it < 0) 0 else it }
                 SegC(presets.map { it.first }, cur, Modifier.fillMaxWidth()) { idx -> val p = presets[idx].second; onCanvasPreset(p.first, p.second) }
+                if (ext != null && CanvasPresets.isFallback(ext)) Text("未能读取外接屏支持模式，暂用常用分辨率候选", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 Text("DPI（清晰度）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                val dpiPresets = listOf("跟随外接屏" to 0, "240" to 240, "320" to 320, "480" to 480)
+                val dpiPresets = CanvasPresets.dpi(ext)
                 val dcur = dpiPresets.indexOfFirst { it.second == canvasDpi }.let { if (it < 0) 0 else it }
                 SegC(dpiPresets.map { it.first }, dcur, Modifier.fillMaxWidth()) { idx -> onCanvasDpi(dpiPresets[idx].second) }
                 Spacer(Modifier.height(6.dp))
